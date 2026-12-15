@@ -367,3 +367,20 @@ test('remark-notes: multiple paragraphs in note', async () => {
 })
 
 console.log('\n✅ All edge case tests completed!')
+
+test('remark-notes: marker followed by trailing spaces does not render a stray line break', async () => {
+  const markdown = '> [!note]  \n> Body text'
+
+  const file = await unified()
+    .use(remarkParse)
+    .use(remarkNotes, { injectStyles: false })
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeStringify)
+    .process(markdown)
+
+  const output = String(file)
+
+  assert.ok(!output.includes('<br'), 'Marker line break should be dropped')
+  assert.ok(output.includes('Body text'), 'Body text should be kept')
+})

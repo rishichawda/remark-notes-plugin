@@ -71,9 +71,18 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
           // Remove the [!type] marker and any trailing whitespace
           firstTextNode.value = firstTextNode.value.replace(/^\[!\w+\]\s*/, '')
 
-          // If the text node is now empty and it's the only child, remove the paragraph
-          if (firstTextNode.value === '' && firstPara.children.length === 1) {
-            children.shift()
+          if (firstTextNode.value === '') {
+            // Marker line is now empty: drop the empty text node and the hard
+            // line break that follows it ("[!note]" plus two trailing spaces)
+            firstPara.children.shift()
+            if (firstPara.children[0]?.type === 'break') {
+              firstPara.children.shift()
+            }
+
+            // If the paragraph has nothing left, remove it
+            if (firstPara.children.length === 0) {
+              children.shift()
+            }
           }
         }
       }
