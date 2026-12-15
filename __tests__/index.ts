@@ -62,3 +62,19 @@ for (const type of FIXTURE_TYPES) {
     assert.deepEqual(actualHast, expectedHast, `${type} fixture should match expected output`)
   })
 }
+
+test('remark-notes: icons are hidden from assistive technology', async () => {
+  for (const type of ['note', 'tip', 'important', 'quote', 'bonus']) {
+    const file = await unified()
+      .use(remarkParse)
+      .use(remarkNotes, { injectStyles: false })
+      .use(remarkRehype)
+      .use(rehypeStringify)
+      .process(`> [!${type}]\n> Body`)
+
+    const svg = String(file).match(/<svg[^>]*>/)?.[0] ?? ''
+
+    assert.ok(svg.includes('aria-hidden="true"'), `${type} icon should have aria-hidden="true"`)
+    assert.ok(svg.includes('focusable="false"'), `${type} icon should have focusable="false"`)
+  }
+})

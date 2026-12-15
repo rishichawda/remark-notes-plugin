@@ -28,7 +28,9 @@ export const noteIcon: Element = {
   properties: {
     viewBox: '0 0 24 24',
     fill: 'none',
-    xmlns: 'http://www.w3.org/2000/svg'
+    xmlns: 'http://www.w3.org/2000/svg',
+    ariaHidden: 'true',
+    focusable: 'false'
   },
   children: [
     {
@@ -120,7 +122,9 @@ export const tipIcon: Element = {
   properties: {
     viewBox: '-0.5 0 25 25',
     fill: 'none',
-    xmlns: 'http://www.w3.org/2000/svg'
+    xmlns: 'http://www.w3.org/2000/svg',
+    ariaHidden: 'true',
+    focusable: 'false'
   },
   children: [
     {
@@ -184,7 +188,9 @@ export const importantIcon: Element = {
   properties: {
     viewBox: '0 0 24 24',
     fill: 'none',
-    xmlns: 'http://www.w3.org/2000/svg'
+    xmlns: 'http://www.w3.org/2000/svg',
+    ariaHidden: 'true',
+    focusable: 'false'
   },
   children: [
     {
@@ -233,7 +239,9 @@ export const quoteIcon: Element = {
   properties: {
     viewBox: '0 0 24 24',
     fill: 'none',
-    xmlns: 'http://www.w3.org/2000/svg'
+    xmlns: 'http://www.w3.org/2000/svg',
+    ariaHidden: 'true',
+    focusable: 'false'
   },
   children: [
     {
@@ -284,7 +292,9 @@ export const bonusIcon: Element = {
   properties: {
     viewBox: '0 0 24 24',
     fill: 'none',
-    xmlns: 'http://www.w3.org/2000/svg'
+    xmlns: 'http://www.w3.org/2000/svg',
+    ariaHidden: 'true',
+    focusable: 'false'
   },
   children: [
     {
