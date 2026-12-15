@@ -15,12 +15,12 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
   const classPrefix = options.classPrefix ?? ''
   const injectStyles = options.injectStyles ?? true
 
-  let hasInjectedStyles = false
-
   return (tree: Node) => {
-    // Inject styles at the beginning of the document (only once) if enabled
+    // Inject styles at the beginning of every document (once per document) if enabled.
+    // The transformer runs per document, so a processor reused across documents
+    // (a static site build, for example) still gives each document its styles.
     // Using proper mdast node instead of HTML string for MDX compatibility
-    if (injectStyles && !hasInjectedStyles) {
+    if (injectStyles) {
       const root = tree as Parent
       if (root.children) {
         // Create a proper mdast node that will be transformed to <style> tag
@@ -35,7 +35,6 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
             value: styles
           }]
         } as any)
-        hasInjectedStyles = true
       }
     }
 

@@ -61,3 +61,16 @@ test('remark-notes: injected CSS content should not be empty', async () => {
   assert.ok(styleMatch, 'Should be able to extract style content')
   assert.ok(styleMatch[1].length > 0, 'Style content should not be empty')
 })
+test('remark-notes: styles are injected into every document processed by the same processor', async () => {
+  const processor = unified()
+    .use(remarkParse)
+    .use(remarkNotes)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeStringify, { allowDangerousHtml: true })
+
+  const first = String(await processor.process('> [!note]\n> First document'))
+  const second = String(await processor.process('> [!tip]\n> Second document'))
+
+  assert.strictEqual((first.match(/<style>/g) || []).length, 1, 'First document should carry the styles')
+  assert.strictEqual((second.match(/<style>/g) || []).length, 1, 'Second document should carry the styles too')
+})
