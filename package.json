@@ -40,7 +40,8 @@
     "test:custom-prefix": "node --loader ts-node/esm __tests__/custom-prefix.ts",
     "test:validation": "node --loader ts-node/esm __tests__/validation.ts",
     "test:edge-cases": "node --loader ts-node/esm __tests__/edge-cases.ts",
-    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases",
+    "test:package-deps": "node --loader ts-node/esm __tests__/package-deps.ts",
+    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps",
     "generate:fixtures": "node --loader ts-node/esm __tests__/generate-fixtures.ts"
   },
   "keywords": [
@@ -51,13 +52,13 @@
     "astro"
   ],
   "dependencies": {
-    "hast": "^1.0.0",
-    "mdast": "^3.0.0",
+    "@types/hast": "^3.0.4",
+    "@types/unist": "^3.0.3",
     "unified": "^11.0.4",
-    "unist": "^0.0.1",
     "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
+    "@types/mdast": "^4.0.4",
     "@types/node": "^20.10.5",
     "autoprefixer": "^10.4.21",
     "cssnano": "^7.0.6",
