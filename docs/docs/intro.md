@@ -12,20 +12,20 @@ import TabItem from '@theme/TabItem';
 `remark-notes-plugin` turns markdown blockquotes into styled note components.
 
 ```markdown
-> [!tip]
-> Share best practices and pro tips with your readers.
+> [!tip] Pro tip
+> Share best practices with your readers.
 ```
 
 ```html
-<blockquote class="remark-note remark-note-tip">
-  <div class="remark-note-header">
-    <span class="remark-note-icon"><!-- SVG icon --></span>
-    <span class="remark-note-title">tip</span>
+<aside class="remark-note remark-note-tip" role="note" data-remark-note="tip">
+  <div class="remark-note-header" data-remark-part="header">
+    <span class="remark-note-icon" data-remark-part="icon"><!-- SVG icon --></span>
+    <span class="remark-note-title" data-remark-part="title">Pro tip</span>
   </div>
-  <div class="remark-note-content">
-    <p>Share best practices and pro tips with your readers.</p>
+  <div class="remark-note-content" data-remark-part="content">
+    <p>Share best practices with your readers.</p>
   </div>
-</blockquote>
+</aside>
 ```
 
 ## Install
@@ -202,7 +202,7 @@ Styles inject automatically — no CSS import needed. To control that, see [Cust
 
 Every framework here has more detail — alternate routers, extra config options, Hugo's build wiring — on [Framework Integration](./frameworks).
 
-## The 5 note types
+## The 6 note types
 
 ```markdown
 > [!note]
@@ -214,6 +214,9 @@ Every framework here has more detail — alternate routers, extra config options
 > [!important]
 > Highlight critical information that demands attention.
 
+> [!warning]
+> Flag risks and behavior that breaks existing setups.
+
 > [!quote]
 > Showcase quotes and testimonials beautifully.
 
@@ -224,5 +227,37 @@ Every framework here has more detail — alternate routers, extra config options
 - **note** — general information and context
 - **tip** — best practices and suggestions
 - **important** — critical information that demands attention
+- **warning** — risks and breaking behavior
 - **quote** — quotations and testimonials
 - **bonus** — extra, optional value
+
+Markers are case-insensitive. `info`, `hint`, `caution`, `attention`, `danger`, `error` and `cite` are aliases for `note`, `tip`, `warning` and `quote` (see the [API Reference](./api-reference#validnotetype)).
+
+## Titles
+
+Text after the marker on the same line is the title and can contain inline markdown:
+
+```markdown
+> [!warning] Breaks **existing** configs
+> The body starts on the next line.
+```
+
+Without one, the title is the type name. The `titles` option sets a default per type, for example to translate them.
+
+## Looks
+
+The default look is a soft tinted card. Nine more ship as opt-in stylesheets. See [Customization → Looks](./customization#looks).
+
+## Upgrading from 2.x
+
+> [!warning] Breaking changes
+> 3.0 changes the markup and the stylesheet. Check your own CSS against this list.
+
+- Notes render as `<aside role="note">`, not `<blockquote>`. CSS that targets `blockquote.remark-note` must target `.remark-note` or `[data-remark-note]`.
+- Text after the marker on the same line is the title. It was body text before.
+- `warning` is a new type, so `> [!warning]` is now a note and no longer a plain blockquote.
+- `important` is purple, `quote` and `bonus` have new colors, and every type has a new icon.
+- `--rn-accent` is gone. Use `--rn-rule` and `--rn-text` (see [Customization](./customization#theming-with-custom-properties)).
+- The stylesheet selects `data-remark-note` and `data-remark-part`, not `[class*="remark-note"]`, so `classPrefix` only renames the classes.
+- The CSS is in `@layer remark-notes` at zero specificity, so your own unlayered rules win in any load order.
+- `hast-util-sanitize` is a new runtime dependency.

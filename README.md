@@ -1,28 +1,39 @@
-# remark-notes-plugin 📝
+# remark-notes-plugin
 
-A powerful TypeScript remark plugin that transforms markdown blockquotes into beautifully styled note elements. Add professional-looking notes, tips, quotes, and more to your markdown documentation with minimal effort!
+A remark plugin that turns markdown blockquotes into styled note callouts, with a custom title, six types, light and dark themes and ten looks.
 
 ![Test Status](https://img.shields.io/github/actions/workflow/status/rishichawda/remark-notes-plugin/test.yml?branch=main&label=tests)
 ![npm](https://img.shields.io/npm/v/remark-notes-plugin)
 ![License](https://img.shields.io/npm/l/remark-notes-plugin)
-![Website](https://img.shields.io/website?url=https%3A%2F%2Frishichawda.github.io%2Fremark-notes-plugin)
 
-## ✨ Features
+[Documentation](https://rishichawda.github.io/remark-notes-plugin/) · [npm](https://www.npmjs.com/package/remark-notes-plugin) · [Issues](https://github.com/rishichawda/remark-notes-plugin/issues)
 
-- 🎨 **5 Beautiful Note Types** - Note, Tip, Important, Quote, and Bonus
-- 🎯 **Semantic HTML Output** - Clean and accessible HTML structure
-- 💅 **Customizable Styling** - Easy to override CSS classes
-- 🔧 **Easy Integration** - Works with any remark-based markdown processor
+```markdown
+> [!tip] Pro tip
+> Put the marker on the first line of a blockquote. Text after it becomes the title.
+```
 
-## 📦 Installation
+```html
+<aside class="remark-note remark-note-tip" role="note" data-remark-note="tip">
+  <div class="remark-note-header" data-remark-part="header">
+    <span class="remark-note-icon" data-remark-part="icon"><svg>…</svg></span>
+    <span class="remark-note-title" data-remark-part="title">Pro tip</span>
+  </div>
+  <div class="remark-note-content" data-remark-part="content">
+    <p>Put the marker on the first line of a blockquote. Text after it becomes the title.</p>
+  </div>
+</aside>
+```
+
+## Install
 
 ```bash
 npm install remark-notes-plugin
 ```
 
-## 🚀 Usage
+Requires Node.js 22 or later. The package is ESM and ships its own TypeScript types.
 
-### Basic Usage
+## Quickstart
 
 ```typescript
 import { unified } from 'unified'
@@ -31,197 +42,155 @@ import remarkRehype from 'remark-rehype'
 import rehypeStringify from 'rehype-stringify'
 import remarkNotes from 'remark-notes-plugin'
 
-const markdown = `
-> [!note]
-> This is a note about something important.
-
-> [!tip]
-> Here's a helpful tip for you.
-
-> [!important]
-> This is a very important message!
-
-> [!quote]
-> Here's a memorable quote.
-
-> [!bonus]
-> Here's some extra content for you!
-`
-
 const file = await unified()
   .use(remarkParse)
   .use(remarkNotes)
   .use(remarkRehype)
   .use(rehypeStringify)
-  .process(markdown)
+  .process('> [!note]\n> This is a note.')
 
 console.log(String(file))
 ```
 
-### Configuration Options
+The plugin must run before `remark-rehype`. The default stylesheet is injected into each document as a `<style>` element, so there is nothing else to import. The documentation has setup for Next.js, Astro, Gatsby, Docusaurus, VitePress, Eleventy and Hugo.
+
+## Note types
+
+| Type | Use it for | Aliases |
+|---|---|---|
+| `note` | General information | `info` |
+| `tip` | Suggestions and best practices | `hint` |
+| `important` | Information the reader must not miss | |
+| `warning` | Risks and breaking behavior | `caution`, `attention`, `danger`, `error` |
+| `quote` | Quotations and references | `cite` |
+| `bonus` | Optional extra material | |
+
+Markers are case-insensitive. An unknown marker, or a marker directly followed by `-` or `+` (`[!tip]-`, reserved for folding), leaves the blockquote untouched.
+
+## Titles
+
+The text after the marker on the same line is the title, and it can contain inline markdown:
+
+```markdown
+> [!warning] Breaks **existing** configs
+> The body starts on the next line.
+```
+
+Without one, the title is the type name (aliases show the canonical name: `[!caution]` shows `warning`). Set your own defaults, for example to translate them, with the `titles` option.
+
+## Options
 
 ```typescript
-import remarkNotes from 'remark-notes-plugin'
-
-// Default configuration (styles are auto-injected)
-unified().use(remarkNotes)
-
-// Custom class prefix
-unified().use(remarkNotes, { 
-  classPrefix: 'my-callout' 
+unified().use(remarkNotes, {
+  classPrefix: 'docs',
+  injectStyles: false,
+  titles: { tip: 'Astuce', warning: 'Attention' },
+  variant: 'band',
+  icons: { tip: { body: 'M…', mark: 'M…' } },
 })
-// Generates classes like: my-callout-remark-note, my-callout-remark-note-tip, etc.
-
-// Disable automatic style injection (import CSS manually)
-unified().use(remarkNotes, { 
-  injectStyles: false 
-})
-// Then import: import 'remark-notes-plugin/styles.css'
-
-// Both options
-unified().use(remarkNotes, { 
-  classPrefix: 'custom',
-  injectStyles: false 
-})
 ```
 
-## 📝 Note Types
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `classPrefix` | `string` | `''` | Prepended to every generated class name (`remark-note` becomes `docs-remark-note`). The shipped CSS does not use classes, so the prefix does not affect styling. |
+| `injectStyles` | `boolean` | `true` | Inject the core stylesheet once per document. Set `false` to import `remark-notes-plugin/styles.css` yourself. |
+| `titles` | `Partial<Record<Type, string>>` | `{}` | Default title for each canonical type. An inline title wins. |
+| `variant` | `'tint'` or a look name | none | Sets `data-variant` on each note. Looks other than `tint` need their stylesheet (see below). |
+| `icons` | `false` or `Partial<Record<Type, { body: string; mark?: string }>>` | built in | Replace icons per type, or `false` to remove them. `body` and `mark` are SVG path data on a 24 by 24 grid. |
 
-The plugin supports five distinct types of notes, each with its own unique style:
+## Looks
 
-1. **Note** - For general information and remarks
-   ```markdown
-   > [!note]
-   > Your note content here
-   ```
-
-2. **Tip** - For helpful tips and tricks
-   ```markdown
-   > [!tip]
-   > Your tip content here
-   ```
-
-3. **Important** - For critical information and warnings
-   ```markdown
-   > [!important]
-   > Your important message here
-   ```
-
-4. **Quote** - For quotations and references
-   ```markdown
-   > [!quote]
-   > Your quote content here
-   ```
-
-5. **Bonus** - For additional, supplementary content
-   ```markdown
-   > [!bonus]
-   > Your bonus content here
-   ```
-
-## 🎨 Styling
-
-By default, styles are automatically injected into your document. You can customize this behavior:
-
-### Automatic Style Injection (Default)
-
-Styles are included automatically when you use the plugin with default settings:
+The core stylesheet is the default look, `tint`. Nine more ship as opt-in files: `layered`, `marginalia`, `eyebrow`, `band`, `pill`, `neo`, `terminal`, `gradient` and `glass`. Set the option and import the file next to the core stylesheet:
 
 ```typescript
-unified().use(remarkNotes) // Styles auto-injected
+unified().use(remarkNotes, { variant: 'band' })
 ```
-
-### Manual Style Import
-
-If you prefer to manage styles yourself (e.g., for SSR or custom build tools), disable auto-injection:
 
 ```typescript
-unified().use(remarkNotes, { injectStyles: false })
+import 'remark-notes-plugin/styles.css' // only when injectStyles is false
+import 'remark-notes-plugin/looks/band.css'
 ```
 
-Then manually import the CSS:
+`layered`, `eyebrow`, `neo` and `gradient` fill the note with `--rn-surface`, and `neo` draws its border in `--rn-ink` (see Theming). `glass` is made for a note that sits over an image or a gradient. The `eyebrow` watermark always draws the built-in icon, even with a custom `icons` option.
 
-```typescript
-import 'remark-notes-plugin/styles.css'
-```
+## Theming
 
-### Customizing Styles
+The stylesheet reads these custom properties and never sets them, so a value on any ancestor (`:root`, a prose wrapper) or on a note applies to every note:
 
-The plugin uses a modular class structure that makes it easy to customize the appearance:
-
-#### Base Classes
-
-- `.remark-note` - Base container for all note types
-- `.remark-note-header` - Note header container
-- `.remark-note-icon` - Icon styling
-- `.remark-note-title` - Note title styling
-- `.remark-note-content` - Note content container
-
-#### Type-Specific Classes
-
-- `.remark-note-note` - Note type styling
-- `.remark-note-tip` - Tip type styling
-- `.remark-note-important` - Important type styling
-- `.remark-note-quote` - Quote type styling
-- `.remark-note-bonus` - Bonus type styling
-
-#### Custom Class Prefix
-
-You can add a custom prefix to all CSS classes:
-
-```typescript
-unified().use(remarkNotes, { classPrefix: 'my-callout' })
-```
-
-This generates classes like:
-
-- `.my-callout-remark-note`
-- `.my-callout-remark-note-tip`
-- `.my-callout-remark-note-header`
-- etc.
-
-#### Customization Example
+| Property | Controls |
+|---|---|
+| `--rn-rule` | Border, tint and icon color |
+| `--rn-text` | Title and icon text color |
+| `--rn-on-rule` | Text on solid fills (the warning header in `band` and `pill`, the label in `neo`) |
+| `--rn-surface` | Page background that fills use (`layered`, `eyebrow`, `neo`, `gradient`) |
+| `--rn-ink` | Border color in `neo` |
 
 ```css
-/* Example: Customize the Note type */
-.remark-note-note {
-  background-color: #your-color;
-  border-color: #your-border-color;
-}
-
-.remark-note-note .remark-note-title {
-  color: #your-text-color;
+:root {
+  --rn-rule: #0b7285;
+  --rn-text: #0a5461;
 }
 ```
 
-## 🛠️ Development
+To theme one type, set the per-type tokens on the note itself: `--rn-light-rule`, `--rn-light-text`, `--rn-dark-rule` and `--rn-dark-text`.
 
-This project is written in TypeScript. To contribute or modify:
+```css
+[data-remark-note="tip"] {
+  --rn-light-rule: #2f9e44;
+  --rn-light-text: #237032;
+}
+```
+
+Dark mode follows `prefers-color-scheme`, and also `data-theme="dark"` or a `dark` class on any ancestor. `data-theme="light"` overrides the OS preference. Forced-colors mode keeps the border in system colors, and print drops the tint.
+
+All rules live in `@layer remark-notes` at zero specificity, so a plain selector in your own CSS wins without `!important`. To style the markup directly, select `[data-remark-note]`, `[data-remark-note="tip"]` or `[data-remark-part="title"]`.
+
+Browser support: the stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data). It has been tested in Chrome only.
+
+## Sanitizing
+
+`rehype-sanitize` with its default schema removes the markup and leaves the injected CSS as visible text. Use the exported schema, turn off style injection and import the stylesheet instead:
+
+```typescript
+import rehypeSanitize from 'rehype-sanitize'
+import remarkNotes, { remarkNotesSanitizeSchema } from 'remark-notes-plugin'
+
+unified()
+  .use(remarkParse)
+  .use(remarkNotes, { injectStyles: false })
+  .use(remarkRehype)
+  .use(rehypeSanitize, remarkNotesSanitizeSchema)
+  .use(rehypeStringify)
+```
+
+The schema keeps the note markup, restricts every attribute value to what the plugin writes, and strips `<style>`.
+
+## Upgrading from 2.x
+
+- Notes render as `<aside role="note">`, not `<blockquote>`. CSS that targets `blockquote.remark-note` must target `.remark-note` or `[data-remark-note]`.
+- Text after the marker on the same line is the title. It was body text before.
+- `warning` is a new type, so `> [!warning]` is now a note and no longer a plain blockquote. `caution`, `danger`, `error`, `attention`, `info`, `hint` and `cite` are aliases.
+- `important` is purple, and `quote` and `bonus` have new colors. Each type has a new icon.
+- `--rn-accent` is gone. Use `--rn-rule` and `--rn-text`.
+- The stylesheet no longer matches `[class*="remark-note"]`. It selects `data-remark-note` and `data-remark-part`, so `classPrefix` only renames the classes.
+- The CSS is in `@layer remark-notes`, and rules have zero specificity. Your own unlayered rules now win regardless of load order.
+- `hast-util-sanitize` is a new runtime dependency.
+
+## Development
 
 ```bash
-# Install dependencies
-yarn
-
-# Build the project
-yarn build
-
-# Run tests
-yarn test
-
-# Watch mode for development
-yarn watch
+yarn            # install dependencies
+yarn build      # compile the plugin and build the stylesheets
+yarn test:all   # run the test suites
+yarn watch      # rebuild on change
 ```
 
-## 🤝 Contributing
+The repository uses Yarn 4 through Corepack (`corepack enable`).
 
-Contributions are welcome! Feel free to:
+## Contributing
 
-- Report bugs
-- Suggest new features
-- Submit pull requests
+Bug reports, feature ideas and pull requests are welcome. A pull request should pass `yarn test:all` and update the documentation when it changes behavior.
 
-Please ensure your pull request passes all tests and includes appropriate documentation.
+## License
 
----
-
-⭐️ If you find this plugin useful, please consider giving it a star on GitHub! ⭐️
+MIT
