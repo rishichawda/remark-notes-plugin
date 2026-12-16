@@ -24,6 +24,12 @@ test('remark-notes: the looks directory only holds known looks', () => {
   }
 })
 
+test('remark-notes: every variant except the default has a look stylesheet', () => {
+  for (const variant of nonDefault) {
+    assert.ok(existsSync(join(LOOKS_DIR, `${variant}.css`)), `looks/${variant}.css is missing`)
+  }
+})
+
 test('remark-notes: every look is exported and built', () => {
   assert.match(pkg.exports['./looks/*.css'], /^\.\/.+\/looks\/\*\.css$/, 'the exports map should expose every look file')
   assert.ok(pkg.scripts['build:css'].includes('looks/*.css'), 'build:css should build the looks')
