@@ -54,6 +54,8 @@ console.log(String(file))
 
 The plugin must run before `remark-rehype`. The default stylesheet is injected into each document as a `<style>` element, so there is nothing else to import. The documentation has setup for Next.js, Astro, Gatsby, Docusaurus, VitePress, Eleventy and Hugo.
 
+For bundlers that target the browser, `remark-notes-plugin/browser` gives the same output, never injects styles and imports no Node built-ins.
+
 ## Note types
 
 | Type | Use it for | Aliases |
