@@ -16,6 +16,7 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
   const classPrefix = options.classPrefix ?? ''
   const injectStyles = options.injectStyles ?? true
   const titles = options.titles ?? {}
+  const variant = options.variant
 
   return (tree: Node) => {
     // Inject styles at the beginning of every document (once per document) if enabled.
@@ -76,7 +77,7 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
         : [{ type: 'text', value: titles[noteType] || noteType }]
 
       // Create the note structure using proper mdast nodes (with hast-converted SVG icons)
-      const noteContainer = createNoteStructure(noteType, title, children, classPrefix);
+      const noteContainer = createNoteStructure(noteType, title, children, classPrefix, variant);
 
       // Replace the blockquote with the container
       (parent as Parent).children[index] = noteContainer;

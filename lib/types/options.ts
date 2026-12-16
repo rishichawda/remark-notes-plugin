@@ -111,4 +111,21 @@ export interface RemarkNotesOptions {
      * ```
      */
     titles?: Partial<Record<ValidNoteType, string>>
+
+    /**
+     * Visual look for every note, written to `data-variant` on the note element
+     *
+     * `'tint'` is the default look in the core stylesheet. Every other look is an
+     * opt-in stylesheet you import yourself (for example
+     * `remark-notes-plugin/looks/band.css`); without its stylesheet the attribute
+     * has no visual effect. When the option is not set, no attribute is written.
+     *
+     * @default undefined
+     *
+     * @example
+     * ```typescript
+     * { variant: 'band' }
+     * ```
+     */
+    variant?: 'tint' | 'layered' | 'marginalia' | 'eyebrow' | 'band' | 'pill' | 'neo' | 'terminal' | 'gradient' | 'glass'
 }

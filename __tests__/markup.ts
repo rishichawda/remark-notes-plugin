@@ -1,0 +1,71 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { unified } from 'unified'
+import remarkParse from 'remark-parse'
+import remarkRehype from 'remark-rehype'
+import rehypeParse from 'rehype-parse'
+import rehypeStringify from 'rehype-stringify'
+import remarkNotes from '../index.js'
+import type { RemarkNotesOptions } from '../index.js'
+
+async function render(markdown: string, options: RemarkNotesOptions = {}): Promise<string> {
+  const file = await unified()
+    .use(remarkParse)
+    .use(remarkNotes, { injectStyles: false, ...options })
+    .use(remarkRehype)
+    .use(rehypeStringify)
+    .process(markdown)
+  return String(file)
+}
+
+// Parse the output and return the first element with the given tag name.
+function firstElement(html: string, tagName: string): any {
+  const find = (node: any): any => {
+    if (node.type === 'element' && node.tagName === tagName) return node
+    for (const child of node.children ?? []) {
+      const found = find(child)
+      if (found) return found
+    }
+  }
+  return find(unified().use(rehypeParse, { fragment: true }).parse(html))
+}
+
+test('remark-notes: the note is an aside with role="note"', async () => {
+  const html = await render('> [!tip]\n> Body')
+  const aside = firstElement(html, 'aside')
+
+  assert.ok(aside, 'output should contain an <aside>')
+  assert.equal(aside.properties.role, 'note')
+  assert.deepEqual(aside.properties.className, ['remark-note', 'remark-note-tip'])
+  assert.ok(!html.includes('<blockquote'), 'output should not contain a <blockquote>')
+})
+
+test('remark-notes: the aside carries the canonical type in data-remark-note', async () => {
+  const html = await render('> [!caution]\n> Body')
+
+  assert.equal(firstElement(html, 'aside').properties.dataRemarkNote, 'warning')
+})
+
+test('remark-notes: header, icon, title and content are marked with data-remark-part', async () => {
+  const html = await render('> [!note]\n> Body')
+  const parts = [...html.matchAll(/data-remark-part="([a-z]+)"/g)].map((m) => m[1])
+
+  assert.deepEqual(parts, ['header', 'icon', 'title', 'content'])
+})
+
+test('remark-notes: data attributes do not change with classPrefix', async () => {
+  const html = await render('> [!tip]\n> Body', { classPrefix: 'my' })
+  const aside = firstElement(html, 'aside')
+
+  assert.deepEqual(aside.properties.className, ['my-remark-note', 'my-remark-note-tip'])
+  assert.equal(aside.properties.dataRemarkNote, 'tip')
+  assert.ok(html.includes('data-remark-part="header"'))
+})
+
+test('remark-notes: data-variant appears only when the variant option is set', async () => {
+  const without = await render('> [!tip]\n> Body')
+  const withVariant = await render('> [!tip]\n> Body', { variant: 'band' })
+
+  assert.ok(!without.includes('data-variant'))
+  assert.equal(firstElement(withVariant, 'aside').properties.dataVariant, 'band')
+})

@@ -24,13 +24,15 @@ import { ICON_HAST_MAP, ValidNoteType } from './icons-hast.js'
  * @param title - The inline nodes shown as the note title
  * @param children - The content nodes (markdown) to include in the note
  * @param classPrefix - The prefix for all CSS class names (default: 'remark-note')
+ * @param variant - Optional look name written to `data-variant`
  * @returns A mdast node that will be transformed to the note HTML structure
  */
 export function createNoteStructure(
   noteType: ValidNoteType,
   title: PhrasingContent[],
   children: Node[],
-  classPrefix: string = ''
+  classPrefix: string = '',
+  variant?: string
 ): any {
   // Build class names: prefix is prepended to standard 'remark-note' names
   // Default: 'remark-note-icon', With prefix 'my': 'my-remark-note-icon'
@@ -46,7 +48,8 @@ export function createNoteStructure(
     data: {
       hName: 'span',
       hProperties: {
-        className: [makeClass('icon')]
+        className: [makeClass('icon')],
+        dataRemarkPart: 'icon'
       },
       hChildren: [iconHast]  // Embed hast node directly
     },
@@ -58,7 +61,8 @@ export function createNoteStructure(
     data: {
       hName: 'span',
       hProperties: {
-        className: [makeClass('title')]
+        className: [makeClass('title')],
+        dataRemarkPart: 'title'
       }
     },
     children: title
@@ -70,7 +74,8 @@ export function createNoteStructure(
     data: {
       hName: 'div',
       hProperties: {
-        className: [makeClass('header')]
+        className: [makeClass('header')],
+        dataRemarkPart: 'header'
       }
     },
     children: [iconNode, titleNode]
@@ -82,20 +87,25 @@ export function createNoteStructure(
     data: {
       hName: 'div',
       hProperties: {
-        className: [makeClass('content')]
+        className: [makeClass('content')],
+        dataRemarkPart: 'content'
       }
     },
     children: children
   }
 
-  // Build the structure: wrap everything in a blockquote container with data hints
-  // Using blockquote for semantic HTML since the source is a blockquote
+  // Build the structure: wrap everything in an <aside role="note"> container.
+  // The shipped CSS selects the data attributes, so class names (and classPrefix)
+  // never affect styling. data-variant is written only when a variant is requested.
   const noteContainer: any = {
     type: 'paragraph', // Use a standard mdast type
     data: {
-      hName: 'blockquote',  // Transform to blockquote for semantic HTML
+      hName: 'aside',
       hProperties: {
-        className: [baseClass, makeClass(noteType)]
+        className: [baseClass, makeClass(noteType)],
+        role: 'note',
+        dataRemarkNote: noteType,
+        ...(variant ? { dataVariant: variant } : {})
       }
     },
     children: [headerNode, contentNode]

@@ -18,11 +18,11 @@ async function render(markdown: string, options: RemarkNotesOptions = {}): Promi
 }
 
 function titleOf(html: string): string {
-  return html.match(/<span class="remark-note-title">([\s\S]*?)<\/span>/)?.[1] ?? ''
+  return html.match(/<span class="remark-note-title"[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? ''
 }
 
 function contentOf(html: string): string {
-  return html.match(/<div class="remark-note-content">([\s\S]*?)<\/div>\s*<\/blockquote>/)?.[1].trim() ?? ''
+  return html.match(/<div class="remark-note-content"[^>]*>([\s\S]*?)<\/div>\s*<\/aside>/)?.[1].trim() ?? ''
 }
 
 test('remark-notes: text after the marker is the title', async () => {

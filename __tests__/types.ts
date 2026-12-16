@@ -32,7 +32,7 @@ test('remark-notes: warning is a canonical type', async () => {
   const html = await render('> [!warning]\n> Careful')
 
   assert.ok(html.includes('remark-note-warning'), 'container should carry the warning class')
-  assert.match(html, /<span class="remark-note-title">warning<\/span>/)
+  assert.match(html, /<span class="remark-note-title"[^>]*>warning<\/span>/)
 })
 
 const ALIASES: Record<string, string> = {
@@ -51,7 +51,7 @@ for (const [alias, canonical] of Object.entries(ALIASES)) {
 
     assert.ok(html.includes(`remark-note-${canonical}`), `class should be the canonical ${canonical}`)
     assert.ok(!html.includes(`remark-note-${alias}`), 'class should not use the alias')
-    assert.match(html, new RegExp(`<span class="remark-note-title">${canonical}</span>`), 'default title is the canonical name')
+    assert.match(html, new RegExp(`<span class="remark-note-title"[^>]*>${canonical}</span>`), 'default title is the canonical name')
   })
 }
 
