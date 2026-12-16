@@ -1,0 +1,96 @@
+/*
+ * Pill + thread: a pill label, and a body that hangs off a thin thread which
+ * thickens with severity. Opt in with the variant option set to 'pill' and import
+ * this file next to the core stylesheet. Warning gets a solid pill and a heavier thread.
+ */
+
+@layer remark-notes {
+  @layer core, looks, modes;
+
+  @layer looks {
+    :where([data-remark-note][data-variant="pill"]) {
+      --rn-icon-sw: 1.5;
+      --rn-icon-body-fill: none;
+      --_rn-pill-ink: var(--_rn-text);
+      --_rn-thread-width: 2px;
+
+      padding-block: 2px;
+      padding-inline: 0;
+      border: none;
+      border-radius: 0;
+      background: none;
+    }
+
+    :where([data-remark-note="warning"][data-variant="pill"]) {
+      --_rn-pill-ink: var(--_rn-on-rule);
+      --_rn-thread-width: 3px;
+    }
+
+    :where([data-remark-note][data-variant="pill"] [data-remark-part="header"]) {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-block: 0 10px;
+      padding: 3px 11px 3px 8px;
+      border: 1px solid color-mix(in oklab, var(--_rn-rule) 34%, transparent);
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--_rn-rule) 10%, transparent);
+    }
+
+    :where([data-remark-note="warning"][data-variant="pill"] [data-remark-part="header"]) {
+      background: var(--_rn-rule);
+    }
+
+    :where([data-remark-note][data-variant="pill"] [data-remark-part="icon"]) {
+      align-items: normal;
+      flex: initial;
+      height: auto;
+    }
+
+    :where([data-remark-note][data-variant="pill"] [data-remark-part="icon"] svg) {
+      width: 14px;
+      height: 14px;
+      color: var(--_rn-pill-ink);
+    }
+
+    :where([data-remark-note][data-variant="pill"] [data-remark-part="title"]) {
+      color: var(--_rn-pill-ink);
+      font-size: 12.5px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+
+    :where([data-remark-note][data-variant="pill"] [data-remark-part="content"]) {
+      margin-inline-start: 12px;
+      padding-inline-start: 16px;
+      border-inline-start: var(--_rn-thread-width) solid color-mix(in oklab, var(--_rn-rule) 40%, transparent);
+    }
+  }
+
+  @layer modes {
+    @media (forced-colors: active) {
+      :where([data-remark-note][data-variant="pill"]) {
+        --_rn-pill-ink: CanvasText;
+      }
+
+      :where([data-remark-note][data-variant="pill"] [data-remark-part="header"]) {
+        background: Canvas;
+        border-color: CanvasText;
+      }
+
+      :where([data-remark-note][data-variant="pill"] [data-remark-part="content"]) {
+        border-inline-start-color: CanvasText;
+      }
+    }
+
+    @media print {
+      :where([data-remark-note][data-variant="pill"]) {
+        --_rn-pill-ink: var(--_rn-text);
+      }
+
+      :where([data-remark-note][data-variant="pill"] [data-remark-part="header"]) {
+        background: none;
+      }
+    }
+  }
+}

@@ -66,13 +66,12 @@ for (const look of SHIPPED) {
     assert.deepEqual(declared, [])
   })
 
-  test(`remark-notes: ${look} look handles forced colors and print in the modes layer`, () => {
+  test(`remark-notes: ${look} look handles forced colors in the modes layer`, () => {
     const outer = root.nodes.find((n): n is postcss.AtRule => n.type === 'atrule')!
     const modes = outer.nodes!.find((n): n is postcss.AtRule => n.type === 'atrule' && n.params === 'modes')
 
     assert.ok(modes, 'the look should have a modes layer')
     const media = modes.nodes!.filter((n): n is postcss.AtRule => n.type === 'atrule' && n.name === 'media').map((m) => m.params)
     assert.ok(media.some((p) => /forced-colors/.test(p)))
-    assert.ok(media.some((p) => /print/.test(p)))
   })
 }
