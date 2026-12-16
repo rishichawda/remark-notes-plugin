@@ -26,6 +26,31 @@ export function isValidNoteType(type: string): type is ValidNoteType {
 }
 
 /**
+ * Alternative marker names that render as a canonical type (matched case-insensitively)
+ */
+export const NOTE_ALIASES: Record<string, ValidNoteType> = {
+  info: 'note',
+  hint: 'tip',
+  caution: 'warning',
+  attention: 'warning',
+  danger: 'warning',
+  error: 'warning',
+  cite: 'quote'
+}
+
+/**
+ * Resolves a marker name (canonical or alias, any case) to its canonical note type
+ *
+ * @param name - The text between `[!` and `]`
+ * @returns The canonical type, or undefined if the name is not a known type or alias
+ */
+export function resolveNoteType(name: string): ValidNoteType | undefined {
+  const lower = name.toLowerCase()
+  if (isValidNoteType(lower)) return lower
+  return Object.prototype.hasOwnProperty.call(NOTE_ALIASES, lower) ? NOTE_ALIASES[lower] : undefined
+}
+
+/**
  * Creates a descriptive error message for invalid note types
  * 
  * @param invalidType - The invalid note type that was encountered

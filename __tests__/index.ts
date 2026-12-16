@@ -14,7 +14,7 @@ import rehypeParse from 'rehype-parse'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 
-const FIXTURE_TYPES = ['note', 'tip', 'important', 'quote', 'bonus']
+const FIXTURE_TYPES = ['note', 'tip', 'important', 'warning', 'quote', 'bonus']
 const FIXTURE_DIR = join(__dirname, '__fixtures__')
 
 function parseHtmlToHast(html: string) {
@@ -64,7 +64,7 @@ for (const type of FIXTURE_TYPES) {
 }
 
 test('remark-notes: icons are hidden from assistive technology', async () => {
-  for (const type of ['note', 'tip', 'important', 'quote', 'bonus']) {
+  for (const type of ['note', 'tip', 'important', 'warning', 'quote', 'bonus']) {
     const file = await unified()
       .use(remarkParse)
       .use(remarkNotes, { injectStyles: false })

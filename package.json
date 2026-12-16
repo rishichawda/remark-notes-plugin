@@ -40,8 +40,9 @@
     "test:custom-prefix": "node --loader ts-node/esm __tests__/custom-prefix.ts",
     "test:validation": "node --loader ts-node/esm __tests__/validation.ts",
     "test:edge-cases": "node --loader ts-node/esm __tests__/edge-cases.ts",
+    "test:types": "node --loader ts-node/esm __tests__/types.ts",
     "test:package-deps": "node --loader ts-node/esm __tests__/package-deps.ts",
-    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps",
+    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types",
     "generate:fixtures": "node --loader ts-node/esm __tests__/generate-fixtures.ts"
   },
   "keywords": [

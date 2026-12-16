@@ -3,7 +3,7 @@ import type { Node, Parent } from 'unist'
 import type { Blockquote, Paragraph, Text } from 'mdast'
 import { styles } from './lib/styles.js'
 import { createNoteStructure } from './lib/node-structure.js'
-import { isValidNoteType } from './lib/validation.js'
+import { resolveNoteType } from './lib/validation.js'
 import type { RemarkNotesOptions } from './lib/types/options.js'
 
 // Export types for public API
@@ -50,14 +50,14 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
 
       const textNode = firstChild as Text
 
-      // Match [!type] pattern
-      const match = textNode.value.match(/^\[!(\w+)\]/)
+      // Match the [!type] marker. A fold sign right after it ([!tip]- or [!tip]+) is
+      // reserved for a future fold feature, so those blockquotes stay untouched.
+      const match = textNode.value.match(/^\[!(\w+)\](?![-+])/)
       if (!match) return
 
-      const noteType = match[1].toLowerCase()
-
-      // Validate note type - skip transformation if invalid (graceful degradation)
-      if (!isValidNoteType(noteType)) return
+      // Resolve aliases to the canonical type; skip transformation if unknown (graceful degradation)
+      const noteType = resolveNoteType(match[1])
+      if (!noteType) return
 
       // Clone children to preserve original markdown structure
       const children = [...node.children]
