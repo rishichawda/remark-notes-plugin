@@ -164,3 +164,16 @@ test('remark-notes: the tint percentages grow with severity', () => {
   assert.deepEqual(tokens('important'), ['28%', '9%'])
   assert.deepEqual(tokens('warning'), ['46%', '11%'])
 })
+
+test('remark-notes: --rn-rule and --rn-text are host inputs the stylesheet never declares', () => {
+  // A custom property set on the note itself would shadow the same token set on an
+  // ancestor (.prose, :root), so the stylesheet may only read them, with a fallback.
+  const declared: string[] = []
+  root.walkDecls((decl) => {
+    if (decl.prop === '--rn-rule' || decl.prop === '--rn-text') declared.push(`${decl.parent && (decl.parent as postcss.Rule).selector}: ${decl.prop}`)
+  })
+
+  assert.deepEqual(declared, [])
+  assert.ok(styles.includes('var(--rn-rule,'), 'the rule color reads --rn-rule with a mode fallback')
+  assert.ok(styles.includes('var(--rn-text,'), 'the text color reads --rn-text with a mode fallback')
+})
