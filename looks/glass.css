@@ -53,6 +53,13 @@
   }
 
   @layer modes {
+    @media (prefers-reduced-transparency: reduce) {
+      :where([data-remark-note][data-variant="glass"]) {
+        background: color-mix(in oklab, var(--_rn-rule) 10%, var(--_rn-surface));
+        backdrop-filter: none;
+      }
+    }
+
     @media (forced-colors: active) {
       :where([data-remark-note][data-variant="glass"]) {
         border-color: CanvasText;

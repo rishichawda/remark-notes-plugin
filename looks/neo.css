@@ -16,9 +16,10 @@
       --rn-icon-join: miter;
       --rn-icon-body-fill: none;
       --_rn-neo-offset: 4px;
+      --_rn-neo-border: 3px;
 
       padding: 14px 18px 16px;
-      border: 3px solid var(--_rn-ink);
+      border: var(--_rn-neo-border) solid var(--_rn-ink);
       border-radius: 6px;
       background: var(--_rn-surface);
       box-shadow: var(--_rn-neo-offset) var(--_rn-neo-offset) 0 var(--_rn-rule);
@@ -30,6 +31,15 @@
 
     :where([data-remark-note="warning"][data-variant="neo"]) {
       --_rn-neo-offset: 7px;
+    }
+
+    /* Half the border and shadow on narrow screens, so the offset shadow stays inside the column. */
+    @media (max-width: 480px) {
+      :where([data-remark-note][data-variant="neo"]) {
+        --_rn-neo-border: 1.5px;
+
+        box-shadow: calc(var(--_rn-neo-offset) / 2) calc(var(--_rn-neo-offset) / 2) 0 var(--_rn-rule);
+      }
     }
 
     :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {

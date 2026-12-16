@@ -81,3 +81,31 @@ for (const look of SHIPPED) {
     assert.ok(media.some((p) => /forced-colors/.test(p)))
   })
 }
+
+const lookSource = (look: string) => readFileSync(join(LOOKS_DIR, `${look}.css`), 'utf8')
+
+test('remark-notes: neo halves its border and shadow on narrow screens', () => {
+  assert.match(lookSource('neo'), /@media \(max-width: 480px\)[\s\S]*--_rn-neo-offset\) \/ 2/)
+})
+
+test('remark-notes: gradient keeps a solid border where oklch gradients are unsupported', () => {
+  const css = lookSource('gradient')
+  const root = postcss.parse(css)
+  let supports = 0
+  root.walkAtRules('supports', (rule) => {
+    supports++
+    assert.match(rule.params, /oklch/)
+    assert.match(rule.toString(), /border-color: transparent/)
+  })
+  assert.equal(supports, 1)
+  // The base rule carries the fallback, so the gradient must not be set outside @supports.
+  root.walkDecls('background', (decl) => {
+    if (decl.parent?.parent?.type !== 'atrule' || (decl.parent.parent as postcss.AtRule).name !== 'supports') {
+      assert.ok(!/gradient/.test(decl.value), 'gradient background outside @supports')
+    }
+  })
+})
+
+test('remark-notes: glass drops its blur under reduced transparency', () => {
+  assert.match(lookSource('glass'), /@media \(prefers-reduced-transparency: reduce\)[\s\S]*backdrop-filter: none/)
+})

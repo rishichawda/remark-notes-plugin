@@ -15,11 +15,19 @@
       --rn-icon-body-fill: color-mix(in oklab, var(--_rn-text) 18%, transparent);
 
       padding: 14px 18px;
-      border: 2px solid transparent;
+      border: 2px solid var(--_rn-rule);
       border-radius: 14px;
-      background:
-        linear-gradient(var(--_rn-surface), var(--_rn-surface)) padding-box,
-        linear-gradient(135deg in oklch, var(--_rn-rule), var(--_rn-partner)) border-box;
+      background: var(--_rn-surface);
+    }
+
+    /* Without gradient interpolation in oklch the note keeps the solid border above. */
+    @supports (background: linear-gradient(135deg in oklch, red, blue)) {
+      :where([data-remark-note][data-variant="gradient"]) {
+        border-color: transparent;
+        background:
+          linear-gradient(var(--_rn-surface), var(--_rn-surface)) padding-box,
+          linear-gradient(135deg in oklch, var(--_rn-rule), var(--_rn-partner)) border-box;
+      }
     }
 
     :where([data-remark-note="note"][data-variant="gradient"]) {
