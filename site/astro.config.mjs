@@ -1,6 +1,13 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import remarkNotes from 'remark-notes-plugin';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { buildSidebar, siteExists } from './src/lib/sidebar.mjs';
+
+// The site map lives in src/data/nav.json; the sidebar keeps only the pages that exist.
+const nav = JSON.parse(readFileSync(new URL('./src/data/nav.json', import.meta.url), 'utf8'));
+const sidebar = buildSidebar(nav, siteExists(fileURLToPath(new URL('.', import.meta.url))));
 
 export default defineConfig({
   site: 'https://rishichawda.github.io',
@@ -8,6 +15,11 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'remark notes',
+      sidebar,
+      // Starlight's SiteTitle slot: the six-bar mark and the display name.
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+      },
       // Self-hosted variable fonts (Fontsource, all SIL OFL 1.1), then the brand tokens,
       // then the site styles that use them.
       customCss: [

@@ -1,0 +1,32 @@
+---
+// Replaces Starlight's SiteTitle: the mark plus the display name, linking to the site
+// root. siteTitleHref comes from Starlight's route data and already includes the
+// configured base path. The npm package name is not used here: the display name is
+// "remark notes".
+import Mark from './Mark.astro';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title sl-flex">
+  <Mark size={26} />
+  <span translate="no">{siteTitle}</span>
+</a>
+
+<style>
+  .site-title {
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--site-text);
+    text-decoration: none;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .site-title span {
+    font-family: var(--site-font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: var(--site-tracking-display);
+    overflow: hidden;
+  }
+</style>
