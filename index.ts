@@ -1,9 +1,10 @@
 import { visit } from 'unist-util-visit'
 import type { Node, Parent } from 'unist'
-import type { Blockquote, Paragraph, Text } from 'mdast'
+import type { Blockquote, PhrasingContent, Text } from 'mdast'
 import { styles } from './lib/styles.js'
 import { createNoteStructure } from './lib/node-structure.js'
 import { resolveNoteType } from './lib/validation.js'
+import { takeTitle } from './lib/title.js'
 import type { RemarkNotesOptions } from './lib/types/options.js'
 
 // Export types for public API
@@ -14,6 +15,7 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
   // Extract options with defaults
   const classPrefix = options.classPrefix ?? ''
   const injectStyles = options.injectStyles ?? true
+  const titles = options.titles ?? {}
 
   return (tree: Node) => {
     // Inject styles at the beginning of every document (once per document) if enabled.
@@ -62,33 +64,19 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
       // Clone children to preserve original markdown structure
       const children = [...node.children]
 
-      // Process the first paragraph to remove the note marker
-      if (children.length > 0 && children[0].type === 'paragraph') {
-        const firstPara = children[0] as Paragraph
-        const firstTextNode = firstPara.children[0] as Text
-
-        if (firstTextNode && firstTextNode.type === 'text') {
-          // Remove the [!type] marker and any trailing whitespace
-          firstTextNode.value = firstTextNode.value.replace(/^\[!\w+\]\s*/, '')
-
-          if (firstTextNode.value === '') {
-            // Marker line is now empty: drop the empty text node and the hard
-            // line break that follows it ("[!note]" plus two trailing spaces)
-            firstPara.children.shift()
-            if (firstPara.children[0]?.type === 'break') {
-              firstPara.children.shift()
-            }
-
-            // If the paragraph has nothing left, remove it
-            if (firstPara.children.length === 0) {
-              children.shift()
-            }
-          }
-        }
+      // Take the marker and the inline title off the first paragraph; the rest is body
+      const titleNodes = takeTitle(firstParagraph, match[0].length)
+      if (firstParagraph.children.length === 0) {
+        children.shift()
       }
 
+      // No inline title: use the configured default for the type, else the type name
+      const title: PhrasingContent[] = titleNodes.length > 0
+        ? titleNodes
+        : [{ type: 'text', value: titles[noteType] || noteType }]
+
       // Create the note structure using proper mdast nodes (with hast-converted SVG icons)
-      const noteContainer = createNoteStructure(noteType, children, classPrefix);
+      const noteContainer = createNoteStructure(noteType, title, children, classPrefix);
 
       // Replace the blockquote with the container
       (parent as Parent).children[index] = noteContainer;

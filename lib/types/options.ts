@@ -4,6 +4,8 @@
  * @module lib/types/options
  */
 
+import type { ValidNoteType } from '../icons-hast.js'
+
 /**
  * Options for configuring the remark-notes plugin behavior
  * 
@@ -92,4 +94,21 @@ export interface RemarkNotesOptions {
      * The CSS file is available at the package export: `remark-notes-plugin/styles.css`
      */
     injectStyles?: boolean
+
+    /**
+     * Default title per canonical note type, for localization or house style
+     *
+     * A note whose marker line has no text after it shows this title, or the type
+     * name when the type is missing here. Aliases use the title of the type they
+     * resolve to (`[!hint]` uses the `tip` title). A title written after the marker
+     * (`> [!tip] Pro tip`) always wins.
+     *
+     * @default {}
+     *
+     * @example
+     * ```typescript
+     * { titles: { tip: 'Astuce', warning: 'Attention' } }
+     * ```
+     */
+    titles?: Partial<Record<ValidNoteType, string>>
 }

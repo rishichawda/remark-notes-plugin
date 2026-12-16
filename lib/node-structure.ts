@@ -8,6 +8,7 @@
  */
 
 import type { Node } from 'unist'
+import type { PhrasingContent } from 'mdast'
 import { ICON_HAST_MAP, ValidNoteType } from './icons-hast.js'
 
 /**
@@ -20,12 +21,14 @@ import { ICON_HAST_MAP, ValidNoteType } from './icons-hast.js'
  * SVG icons are embedded as hast nodes using data.hast property for direct transformation.
  * 
  * @param noteType - The type of note (note, tip, important, etc.)
+ * @param title - The inline nodes shown as the note title
  * @param children - The content nodes (markdown) to include in the note
  * @param classPrefix - The prefix for all CSS class names (default: 'remark-note')
  * @returns A mdast node that will be transformed to the note HTML structure
  */
 export function createNoteStructure(
   noteType: ValidNoteType,
+  title: PhrasingContent[],
   children: Node[],
   classPrefix: string = ''
 ): any {
@@ -58,12 +61,7 @@ export function createNoteStructure(
         className: [makeClass('title')]
       }
     },
-    children: [
-      {
-        type: 'text',
-        value: noteType
-      }
-    ]
+    children: title
   }
 
   // Create header div
