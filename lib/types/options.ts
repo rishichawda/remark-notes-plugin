@@ -7,6 +7,14 @@
 import type { ValidNoteType } from '../icons-hast.js'
 
 /**
+ * Look names accepted by the `variant` option. `'tint'` is the default look in the
+ * core stylesheet; every other look ships as an opt-in stylesheet.
+ */
+export const NOTE_VARIANTS = ['tint', 'layered', 'marginalia', 'eyebrow', 'band', 'pill', 'neo', 'terminal', 'gradient', 'glass'] as const
+
+export type NoteVariant = typeof NOTE_VARIANTS[number]
+
+/**
  * Options for configuring the remark-notes plugin behavior
  * 
  * @example
@@ -127,5 +135,5 @@ export interface RemarkNotesOptions {
      * { variant: 'band' }
      * ```
      */
-    variant?: 'tint' | 'layered' | 'marginalia' | 'eyebrow' | 'band' | 'pill' | 'neo' | 'terminal' | 'gradient' | 'glass'
+    variant?: NoteVariant
 }

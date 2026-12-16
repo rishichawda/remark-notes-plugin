@@ -8,7 +8,8 @@ import { takeTitle } from './lib/title.js'
 import type { RemarkNotesOptions } from './lib/types/options.js'
 
 // Export types for public API
-export type { RemarkNotesOptions } from './lib/types/options.js'
+export type { RemarkNotesOptions, NoteVariant } from './lib/types/options.js'
+export { remarkNotesSanitizeSchema } from './lib/sanitize-schema.js'
 export type { ValidNoteType } from './lib/icons-hast.js'
 
 export default function remarkNotes(options: RemarkNotesOptions = {}) {
