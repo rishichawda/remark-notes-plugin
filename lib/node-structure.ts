@@ -9,41 +9,53 @@
 
 import type { Node } from 'unist'
 import type { PhrasingContent } from 'mdast'
-import { ICON_HAST_MAP, ValidNoteType } from './icons-hast.js'
+import type { Element } from 'hast'
+import type { ValidNoteType } from './icons-hast.js'
+
+/**
+ * What a note needs to be built
+ */
+export interface NoteStructureInput {
+  /** Canonical note type (note, tip, important, warning, quote, bonus) */
+  noteType: ValidNoteType
+  /** Inline nodes shown as the note title */
+  title: PhrasingContent[]
+  /** Content nodes (markdown) to include in the note */
+  children: Node[]
+  /** Prefix prepended to every class name (default: none) */
+  classPrefix?: string
+  /** Optional look name written to `data-variant` */
+  variant?: string
+  /** Icon element; omit to render the note without an icon */
+  icon?: Element
+}
 
 /**
  * Creates a properly structured mdast node for a note callout
- * 
+ *
  * The structure uses standard mdast node types (paragraph, text) with data hints
  * (hName, hProperties) to tell remark-rehype how to transform them into the
  * desired HTML structure without requiring manual handlers.
- * 
- * SVG icons are embedded as hast nodes using data.hast property for direct transformation.
- * 
- * @param noteType - The type of note (note, tip, important, etc.)
- * @param title - The inline nodes shown as the note title
- * @param children - The content nodes (markdown) to include in the note
- * @param classPrefix - The prefix for all CSS class names (default: 'remark-note')
- * @param variant - Optional look name written to `data-variant`
+ *
+ * The SVG icon is embedded as a hast node using the data.hChildren property for direct transformation.
+ *
  * @returns A mdast node that will be transformed to the note HTML structure
  */
-export function createNoteStructure(
-  noteType: ValidNoteType,
-  title: PhrasingContent[],
-  children: Node[],
-  classPrefix: string = '',
-  variant?: string
-): any {
+export function createNoteStructure({
+  noteType,
+  title,
+  children,
+  classPrefix = '',
+  variant,
+  icon
+}: NoteStructureInput): any {
   // Build class names: prefix is prepended to standard 'remark-note' names
   // Default: 'remark-note-icon', With prefix 'my': 'my-remark-note-icon'
   const baseClass = classPrefix ? `${classPrefix}-remark-note` : 'remark-note'
   const makeClass = (suffix: string) => classPrefix ? `${classPrefix}-remark-note-${suffix}` : `remark-note-${suffix}`
-  // Get the hast representation of the icon
-  const iconHast = ICON_HAST_MAP[noteType]
-
-  // Create icon span with embedded hast node
-  // Using data.hast tells remark-rehype to use this hast node directly
-  const iconNode: any = {
+  // Create icon span with embedded hast node (only when there is an icon)
+  // Using data.hChildren tells remark-rehype to use this hast node directly
+  const iconNode: any = icon && {
     type: 'paragraph',
     data: {
       hName: 'span',
@@ -51,7 +63,7 @@ export function createNoteStructure(
         className: [makeClass('icon')],
         dataRemarkPart: 'icon'
       },
-      hChildren: [iconHast]  // Embed hast node directly
+      hChildren: [icon]  // Embed hast node directly
     },
   }
 
@@ -78,7 +90,7 @@ export function createNoteStructure(
         dataRemarkPart: 'header'
       }
     },
-    children: [iconNode, titleNode]
+    children: iconNode ? [iconNode, titleNode] : [titleNode]
   }
 
   // Create content wrapper div

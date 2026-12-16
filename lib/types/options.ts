@@ -136,4 +136,22 @@ export interface RemarkNotesOptions {
      * ```
      */
     variant?: NoteVariant
+
+    /**
+     * Replace or remove the built-in icons
+     *
+     * An object maps a canonical type to two SVG path strings on a 24 by 24 grid:
+     * `body` is the outline (tinted by the stylesheet) and `mark` is the glyph drawn
+     * over it (optional). Types you leave out keep their built-in icon. `false`
+     * removes every icon. Aliases use the icon of the type they resolve to.
+     *
+     * @default built-in icons
+     *
+     * @example
+     * ```typescript
+     * { icons: { tip: { body: 'M12 3l9 18H3L12 3Z', mark: 'M12 10v4' } } }
+     * { icons: false }
+     * ```
+     */
+    icons?: false | Partial<Record<ValidNoteType, { body: string; mark?: string }>>
 }

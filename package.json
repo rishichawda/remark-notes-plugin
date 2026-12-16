@@ -44,8 +44,9 @@
     "test:titles": "node --loader ts-node/esm __tests__/titles.ts",
     "test:markup": "node --loader ts-node/esm __tests__/markup.ts",
     "test:sanitize": "node --loader ts-node/esm __tests__/sanitize.ts",
+    "test:icons": "node --loader ts-node/esm __tests__/icons.ts",
     "test:package-deps": "node --loader ts-node/esm __tests__/package-deps.ts",
-    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:markup && yarn test:sanitize",
+    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:markup && yarn test:sanitize && yarn test:icons",
     "generate:fixtures": "node --loader ts-node/esm __tests__/generate-fixtures.ts"
   },
   "keywords": [

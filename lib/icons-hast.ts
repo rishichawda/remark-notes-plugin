@@ -54,7 +54,7 @@ function path(d: string): Element {
   return { type: 'element', tagName: 'path', properties: { d }, children: [] }
 }
 
-function createIcon({ body, mark }: { body: string; mark: string }): Element {
+function createIcon({ body, mark }: { body: string; mark?: string }): Element {
   return {
     type: 'element',
     tagName: 'svg',
@@ -68,8 +68,14 @@ function createIcon({ body, mark }: { body: string; mark: string }): Element {
 }
 
 /**
- * Hast icon element for each canonical note type
+ * Builds the hast icon element for each canonical note type
+ *
+ * @param overrides - Custom `body` and optional `mark` paths per type; types left out keep the built-in icon
  */
-export const ICON_HAST_MAP = Object.fromEntries(
-  VALID_NOTE_TYPES.map((type) => [type, createIcon(ICON_PATHS[type])])
-) as Record<ValidNoteType, Element>
+export function createIconMap(
+  overrides: Partial<Record<ValidNoteType, { body: string; mark?: string }>> = {}
+): Record<ValidNoteType, Element> {
+  return Object.fromEntries(
+    VALID_NOTE_TYPES.map((type) => [type, createIcon(overrides[type] ?? ICON_PATHS[type])])
+  ) as Record<ValidNoteType, Element>
+}

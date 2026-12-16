@@ -3,6 +3,7 @@ import type { Node, Parent } from 'unist'
 import type { Blockquote, PhrasingContent, Text } from 'mdast'
 import { styles } from './lib/styles.js'
 import { createNoteStructure } from './lib/node-structure.js'
+import { createIconMap } from './lib/icons-hast.js'
 import { resolveNoteType } from './lib/validation.js'
 import { takeTitle } from './lib/title.js'
 import type { RemarkNotesOptions } from './lib/types/options.js'
@@ -18,6 +19,7 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
   const injectStyles = options.injectStyles ?? true
   const titles = options.titles ?? {}
   const variant = options.variant
+  const icons = options.icons === false ? undefined : createIconMap(options.icons)
 
   return (tree: Node) => {
     // Inject styles at the beginning of every document (once per document) if enabled.
@@ -78,7 +80,7 @@ export default function remarkNotes(options: RemarkNotesOptions = {}) {
         : [{ type: 'text', value: titles[noteType] || noteType }]
 
       // Create the note structure using proper mdast nodes (with hast-converted SVG icons)
-      const noteContainer = createNoteStructure(noteType, title, children, classPrefix, variant);
+      const noteContainer = createNoteStructure({ noteType, title, children, classPrefix, variant, icon: icons?.[noteType] });
 
       // Replace the blockquote with the container
       (parent as Parent).children[index] = noteContainer;
