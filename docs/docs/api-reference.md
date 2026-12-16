@@ -95,7 +95,7 @@ import 'remark-notes-plugin/styles.css';        // when injectStyles is false
 import 'remark-notes-plugin/looks/band.css';    // when you use a look other than tint
 
 // CommonJS
-const remarkNotes = require('remark-notes-plugin');
+const remarkNotes = require('remark-notes-plugin').default;
 ```
 
 `package.json` export map: `main` → `dist/index.js`, `types` → `dist/index.d.ts`, `./styles.css` → `dist/styles.css`, `./looks/*.css` → `dist/looks/*.css`.

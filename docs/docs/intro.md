@@ -90,7 +90,7 @@ module.exports = {
       options: {
         extensions: ['.mdx', '.md'],
         mdxOptions: {
-          remarkPlugins: [require('remark-notes-plugin')],
+          remarkPlugins: [require('remark-notes-plugin').default],
         },
       },
     },
@@ -137,13 +137,13 @@ VitePress uses markdown-it, not remark, by default — the `md.use()` call above
 <TabItem value="eleventy" label="Eleventy (11ty)">
 
 ```bash
-npm install @11ty/eleventy-plugin-remark remark-notes-plugin
+npm install @fec/eleventy-plugin-remark remark-notes-plugin
 ```
 
 ```javascript
 // .eleventy.js
-const eleventyRemark = require('@11ty/eleventy-plugin-remark');
-const remarkNotes = require('remark-notes-plugin');
+const eleventyRemark = require('@fec/eleventy-plugin-remark');
+const remarkNotes = require('remark-notes-plugin').default;
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventyRemark, {
