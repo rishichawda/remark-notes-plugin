@@ -16,9 +16,11 @@ export default defineConfig({
     starlight({
       title: 'remark notes',
       sidebar,
-      // Starlight's SiteTitle slot: the six-bar mark and the display name.
+      // Starlight's SiteTitle slot: the six-bar mark and the display name. PageTitle stays
+      // Starlight's own except on a splash page that writes its own h1 (the home page).
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
+        PageTitle: './src/components/PageTitle.astro',
       },
       // Self-hosted variable fonts (Fontsource, all SIL OFL 1.1), then the brand tokens,
       // then the site styles that use them.

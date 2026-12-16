@@ -1,0 +1,88 @@
+---
+// The home page: a hero with the install line, the try-it playground, the six notes and a
+// teaser for the ten looks. It uses Starlight's splash template (no sidebar, no table of
+// contents) through StarlightPage. The splash template's own hero is not used: its title and
+// tagline could not hold the install line inside the dotted hero, so the page writes its own
+// hero and its own h1 (PageTitle renders nothing for a splash page without `hero`).
+// Every note on the page is the plugin's real output, rendered at build time.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { NoteVariant } from 'remark-notes-plugin/browser';
+import Aside from '../components/Aside.astro';
+import CopyCode from '../components/CopyCode.astro';
+import NoteStyles from '../components/NoteStyles.astro';
+import Playground from '../components/Playground.astro';
+import looks from '../data/looks.json';
+import notes from '../data/notes.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Notes and callouts for remark',
+    description:
+      'A remark plugin that turns markdown blockquotes into styled note callouts: six types, light and dark, ten looks.',
+    template: 'splash',
+  }}
+>
+  <NoteStyles />
+  <div class="home not-content">
+    <section class="hero site-dots">
+      <h1 id="_top" data-page-title class="hero-title">
+        Blockquotes, made into <span class="site-squiggle">notes</span>.
+      </h1>
+      <p class="hero-lead">
+        remark-notes-plugin is a remark plugin. Start a quote with a marker such as <code>[!tip]</code> and it comes out as
+        a styled note: six types, light and dark, ten looks.
+      </p>
+      <CopyCode code="npm install remark-notes-plugin" label="install command" />
+      <p class="hero-links">
+        <a href={`${base}/looks/`}>Browse the looks</a>
+        <a href={`${base}/notes/note/`}>See the note types</a>
+        <a href="https://github.com/rishichawda/remark-notes-plugin">GitHub</a>
+        <a href="https://www.npmjs.com/package/remark-notes-plugin">npm</a>
+      </p>
+    </section>
+
+    <section class="home-section">
+      <h2>Try it</h2>
+      <p class="home-lede">Edit the markdown. The preview is the plugin running in your browser.</p>
+      <Playground />
+    </section>
+
+    <section class="home-section">
+      <h2>Six kinds of note</h2>
+      <p class="home-lede">Pick the type with the marker. Each one has its own color and icon.</p>
+      <div class="home-notes">
+        {
+          notes.map((note) => (
+            <div class="home-note">
+              <Aside type={note.type} look="tint" />
+              <p class="home-note-meta">
+                <a href={`${base}/notes/${note.type}/`}>{note.title}</a>: {note.whenToUse}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="home-section">
+      <h2>Ten looks</h2>
+      <p class="home-lede">
+        One option, <code>variant</code>, changes how every note looks. <a href={`${base}/looks/`}>The gallery</a> shows all
+        six notes in all ten, in light and dark.
+      </p>
+      <div class="home-looks">
+        {
+          looks.map((look) => (
+            <div class="home-look">
+              <p class="home-look-name"><a href={`${base}/looks/${look.id}/`}>{look.name}</a></p>
+              <Aside type="tip" look={look.id as NoteVariant} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</StarlightPage>

@@ -1,0 +1,60 @@
+---
+// The try-it panel on the home page. The server renders the first sample with the plugin
+// (the same Aside the gallery uses), so the panel is not empty without JavaScript; there the
+// textarea is read-only and the controls are disabled. The script (playground.client.ts)
+// enables them and re-renders in the browser with the plugin's browser entry.
+import Aside from './Aside.astro';
+import looks from '../data/looks.json';
+import playground from '../data/playground.json';
+import samples from '../data/samples.json';
+import { sampleMarkdown } from '../lib/snippets.mjs';
+
+const initial = sampleMarkdown('tip', samples.tip);
+// Limits for the script (src/data/playground.json): the preview renders at most `previewLimit`
+// characters of the box, and the output is built in groups of `groupSize` nodes.
+const { previewLimit, groupSize } = playground;
+const schemes = [
+  { value: 'site', label: 'Match site' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
+---
+
+<div class="playground">
+  <div class="pg-editor">
+    <label for="pg-input" class="pg-label">Markdown</label>
+    <textarea id="pg-input" class="pg-input" spellcheck="false" autocomplete="off" data-limit={previewLimit} data-group-size={groupSize} readonly>{initial}</textarea>
+    <div class="pg-controls">
+      <div class="pg-field">
+        <label for="pg-look" class="pg-label">Look</label>
+        <select id="pg-look" class="pg-select" autocomplete="off" disabled>
+          {looks.map((look) => <option value={look.id} selected={look.id === 'tint'}>{look.name}</option>)}
+        </select>
+      </div>
+      <fieldset class="pg-scheme">
+        <legend class="pg-label">Preview scheme</legend>
+        {
+          schemes.map(({ value, label }) => (
+            <label class="pg-choice">
+              <input type="radio" name="pg-scheme" value={value} checked={value === 'site'} autocomplete="off" disabled />
+              {label}
+            </label>
+          ))
+        }
+      </fieldset>
+    </div>
+    <noscript><p class="pg-nojs">The live editor needs JavaScript. The preview shows this sample as the plugin renders it.</p></noscript>
+  </div>
+  <div class="pg-preview">
+    <p class="pg-label" id="pg-preview-label">Preview</p>
+    <div class="scheme-surface pg-surface" id="pg-surface">
+      <div id="pg-output" class="pg-output"><Aside type="tip" look="tint" /></div>
+    </div>
+    <p class="pg-note" id="pg-limit" hidden>The preview shows the first {previewLimit.toLocaleString('en-US')} characters.</p>
+    <p class="pg-status" id="pg-status" role="status"></p>
+  </div>
+</div>
+
+<script>
+  import './playground.client';
+</script>

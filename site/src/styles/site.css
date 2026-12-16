@@ -426,3 +426,282 @@ starlight-toc a[aria-current='true'] {
     transition: opacity 0.15s;
   }
 }
+
+/*
+ * Home page. The page opts out of Starlight's markdown spacing (.not-content) and sets its own.
+ * Text on the dotted hero is --site-text and --site-muted only (both gated over --site-dot); the
+ * accent is used there for the squiggle (non-text, gated) and never as small text, because
+ * accent text over the dots is below 4.5:1 in the light scheme.
+ */
+.home {
+  display: grid;
+  gap: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.home h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2rem);
+  line-height: 1.15;
+}
+
+.home a {
+  color: var(--site-accent);
+  text-underline-offset: 0.2em;
+}
+
+.home-section {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.home-section > * {
+  margin: 0;
+}
+
+.home-lede {
+  color: var(--site-muted);
+  max-inline-size: 60ch;
+}
+
+.hero {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem);
+  border: 1px solid var(--site-hairline);
+  border-radius: 16px;
+}
+
+.hero > * {
+  margin: 0;
+  min-width: 0;
+}
+
+.hero-title {
+  /* A fluid size with a rem floor, so browser zoom still scales it. */
+  font-size: clamp(2.25rem, 1rem + 6vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.04;
+  max-inline-size: 16ch;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  max-inline-size: 52ch;
+  color: var(--site-muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.hero > .copycode {
+  inline-size: min(100%, 26rem);
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.home .hero-links a {
+  color: var(--site-text);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.home .hero-links a:hover {
+  text-decoration-color: var(--site-accent);
+}
+
+/* The six notes and the ten looks: grids that wrap by the room they have. */
+.home-notes,
+.home-looks {
+  display: grid;
+  gap: 1.5rem 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+.home-looks {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+.home-note,
+.home-look {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.home-note > *,
+.home-look > * {
+  margin: 0;
+}
+
+.home-note [data-remark-note],
+.home-look [data-remark-note] {
+  margin-block: 0;
+}
+
+.home-note-meta {
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+}
+
+.home-look-name {
+  font-family: var(--site-font-display);
+  font-weight: 700;
+}
+
+/* Playground: the editor and its controls on one side, the preview on the other. They stack
+   until there is room for two columns. The textarea grows with its text (field-sizing, with a
+   scrollbar past the cap); a browser without it keeps the fixed rows. */
+.playground {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+}
+
+.pg-editor,
+.pg-preview {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.pg-editor > *,
+.pg-preview > * {
+  margin: 0;
+}
+
+.pg-label {
+  color: var(--site-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pg-input,
+.pg-select {
+  background-color: var(--site-page);
+  border: 1px solid var(--site-muted);
+  border-radius: 8px;
+  color: var(--site-text);
+  font: inherit;
+}
+
+.pg-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  field-sizing: content;
+  min-block-size: 8lh;
+  max-block-size: 18lh;
+  padding: 0.625rem 0.75rem;
+  font-family: var(--site-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.pg-input[readonly] {
+  cursor: default;
+}
+
+.pg-select {
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.pg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.75rem 1.5rem;
+}
+
+.pg-field,
+.pg-scheme {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pg-scheme {
+  grid-auto-flow: column;
+  grid-template-rows: auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.pg-scheme > legend {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.pg-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.pg-input:disabled,
+.pg-select:disabled,
+.pg-choice:has(:disabled) {
+  opacity: 0.6;
+}
+
+.pg-nojs,
+.pg-note {
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+}
+
+.pg-note[hidden] {
+  display: none;
+}
+
+.pg-surface {
+  min-block-size: 8rem;
+}
+
+/* The script puts the rendered blocks in groups (see playground.client.ts). A group adds no box,
+   so the blocks lay out as one list; only the first and last block lose their outer margin. */
+.pg-group {
+  display: contents;
+}
+
+.pg-output > :first-child > :first-child {
+  margin-block-start: 0;
+}
+
+.pg-output > :last-child > :last-child {
+  margin-block-end: 0;
+}
+
+.pg-output:empty::before {
+  content: 'Nothing to preview. Type a blockquote with a marker such as [!tip].';
+  color: var(--site-muted);
+  font-size: 0.875rem;
+}
+
+.pg-error {
+  margin: 0;
+  color: var(--site-text);
+  font-size: 0.875rem;
+}
+
+/* A screen-reader-only line for look, scheme and error changes (never typing). */
+.pg-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

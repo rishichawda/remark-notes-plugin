@@ -1,0 +1,17 @@
+---
+// Starlight's PageTitle slot. A page on the splash template without a `hero` writes its own
+// <h1> in its own hero (the home page does), so this renders nothing for it and the page has
+// exactly one h1. Every other page gets Starlight's own title.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const pageOwnsHeading = data.template === 'splash' && !data.hero;
+---
+
+{
+  !pageOwnsHeading && (
+    <Default {...Astro.props}>
+      <slot />
+    </Default>
+  )
+}
