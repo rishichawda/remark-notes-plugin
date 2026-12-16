@@ -145,7 +145,7 @@ Dark mode follows `prefers-color-scheme`, and also `data-theme="dark"` or a `dar
 
 All rules live in `@layer remark-notes` at zero specificity, so a plain selector in your own CSS wins without `!important`. To style the markup directly, select `[data-remark-note]`, `[data-remark-note="tip"]` or `[data-remark-part="title"]`.
 
-Browser support: the stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data). It has been tested in Chrome only.
+Browser support: the stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data). It has been tested in Chrome and in WebKit 26, not in Firefox.
 
 ## Sanitizing
 

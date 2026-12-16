@@ -69,7 +69,7 @@ Looks are never injected automatically. A note with a `variant` whose stylesheet
 | `gradient` | Two-hue border | Reads `--rn-surface`. The end hue is fixed per type. Keeps a solid border where `oklch` gradients are unsupported |
 | `glass` | Translucent card with blur | Made for a note over an image or gradient. Drops the blur under reduced transparency |
 
-The looks were checked against their design in Chrome only.
+The looks were checked against their design in Chrome, and their computed styles were compared with WebKit 26. They have not been run in Firefox.
 
 ## Theming with custom properties
 

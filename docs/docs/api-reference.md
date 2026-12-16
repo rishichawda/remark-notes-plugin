@@ -142,7 +142,7 @@ const invalid: ValidNoteType = 'info';     // TypeScript error: 'info' is an ali
 
 ## Environment support
 
-Node.js v22+, remark v13+, ESM. Full TypeScript definitions included. The stylesheet uses `@layer`, `color-mix()` and `light-dark()`; `light-dark()` is the newest, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data). It has been tested in Chrome only.
+Node.js v22+, remark v13+, ESM. Full TypeScript definitions included. The stylesheet uses `@layer`, `color-mix()` and `light-dark()`; `light-dark()` is the newest, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data). It has been tested in Chrome and in WebKit 26, not in Firefox.
 
 ## Error handling
 
