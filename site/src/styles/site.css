@@ -5,7 +5,11 @@
  * without specificity tricks. Dark values come from tokens.css ([data-theme='dark']).
  */
 
-:root {
+/* The same mapping applies inside a .scheme-surface (a light or dark scope, see the gallery
+   section below), so Starlight's text, heading, link and code colors follow the scope's
+   own tokens and not the page's. */
+:root,
+.scheme-surface {
   --sl-font: var(--site-font-body);
   --sl-font-mono: var(--site-font-mono);
 
@@ -164,5 +168,261 @@ starlight-toc a[aria-current='true'] {
   *::after {
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Gallery, note pages and look pages. A .scheme-surface is a scope with its own scheme
+ * (data-theme="light" or "dark" on the element, which also resets the site tokens, see
+ * tokens.css) and its own page background, so a note drawn for one scheme sits on the right
+ * surface even when the page uses the other. Text colors used here are site tokens that the
+ * contrast gate covers: text and muted on the page, and text on the code surface.
+ */
+.scheme-surface {
+  background-color: var(--site-page);
+  color: var(--site-text);
+  border: 1px solid var(--site-hairline);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+/* The package picks a note's color-scheme from any ancestor with data-theme, and when a light
+   and a dark ancestor both match, the light rule wins (same specificity, and it comes later in
+   the package file). So a dark scope on a light page would still draw light notes. The scope's
+   own scheme is set on its notes here, and an unlayered rule beats the package's layered one. */
+.scheme-surface[data-theme='light'] [data-remark-note] {
+  color-scheme: light;
+}
+
+.scheme-surface[data-theme='dark'] [data-remark-note] {
+  color-scheme: dark;
+}
+
+.gallery-region {
+  margin-block-start: 2rem;
+}
+
+.gallery-region > h2 {
+  margin-block-start: 0;
+}
+
+.gallery-look {
+  margin-block-start: 2rem;
+}
+
+.gallery-look-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-block-end: 0.75rem;
+}
+
+.gallery-look-head > h3 {
+  margin: 0;
+}
+
+.gallery-grid > *,
+.look-pairs > *,
+.look-pair > * {
+  margin: 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem 1.25rem;
+  margin-block-start: 1rem;
+}
+
+.gallery-cell {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.gallery-cell > * {
+  margin: 0;
+}
+
+.gallery-cell-type {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.gallery-note {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+/* A note and its scheme twin side by side; each row of the look page is one type. */
+.look-pairs {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.look-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.look-pair > .gallery-cell-type {
+  grid-column: 1 / -1;
+}
+
+.look-pair .scheme-surface > [data-remark-note] {
+  margin-block: 0;
+}
+
+.gallery-cell [data-remark-note] {
+  margin-block: 0;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-list > li {
+  margin: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-block: 1rem;
+}
+
+.facts > * {
+  margin: 0;
+}
+
+.facts > dt {
+  color: var(--site-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 30rem) {
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 0.125rem;
+  }
+  .facts > dd {
+    margin-block-end: 0.75rem;
+  }
+}
+
+/* Copyable code: one card with the text on top and, once a script shows it, a toolbar with the
+   Copy button under it. The text is a plain <pre> that wraps, so it never needs a scrollbar.
+   The button's second face ("Copied" or "Copy failed") sits in the same grid cell, so the
+   button keeps one width. The live region is for screen readers only and sits outside the
+   button. Without the script the toolbar is not shown at all. */
+.copycode {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  background-color: color-mix(in oklab, var(--site-text) var(--site-code-mix), var(--site-page));
+  border-radius: 8px;
+  color: var(--site-text);
+}
+
+.copycode > pre {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-family: var(--site-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copycode > pre > code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.copycode-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 0.5rem 0.5rem;
+}
+
+.copycode-actions:has(> .copycode-button[hidden]) {
+  display: none;
+}
+
+.copycode-button {
+  display: grid;
+  min-inline-size: 5.5rem;
+  min-block-size: 1.75rem;
+  padding: 0.125rem 0.75rem;
+  background-color: var(--site-page);
+  border: 1px solid var(--site-muted);
+  border-radius: 8px;
+  color: var(--site-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copycode-button[hidden] {
+  display: none;
+}
+
+.copycode-button:hover {
+  border-color: var(--site-text);
+}
+
+.copycode-button > span {
+  grid-area: 1 / 1;
+  place-self: center;
+}
+
+.copycode-done,
+.copycode-button:is([data-copied], [data-failed]) .copycode-idle {
+  opacity: 0;
+}
+
+.copycode-button:is([data-copied], [data-failed]) .copycode-done {
+  opacity: 1;
+}
+
+.copycode-button[data-copied] {
+  border-color: var(--site-accent);
+  color: var(--site-accent);
+}
+
+.copycode-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Feedback is a fade between two labels and nothing moves, so reduced motion only drops the fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .copycode-button > span {
+    transition: opacity 0.15s;
   }
 }

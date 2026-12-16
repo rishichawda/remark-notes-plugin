@@ -1,0 +1,78 @@
+---
+// The gallery: six note types in ten looks, in a light and a dark region. Every aside is the
+// plugin's real output, rendered at build time (see Aside). Each cell carries the markdown
+// that produced it and the line that loads the look.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { NoteVariant } from 'remark-notes-plugin/browser';
+import Aside from '../../components/Aside.astro';
+import CopyCode from '../../components/CopyCode.astro';
+import NoteStyles from '../../components/NoteStyles.astro';
+import { importLine, sampleMarkdown } from '../../lib/snippets.mjs';
+import looks from '../../data/looks.json';
+import notes from '../../data/notes.json';
+import samples from '../../data/samples.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const schemes = [
+  { scheme: 'light' as const, title: 'Light' },
+  { scheme: 'dark' as const, title: 'Dark' },
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Looks gallery',
+    description: 'Every note type in every look, in light and dark, with the markdown and the import line.',
+    tableOfContents: false,
+  }}
+>
+  <NoteStyles />
+  <p>
+    Six note types in ten looks, in light and dark. Each note is the plugin's own output. Copy the markdown, and add the
+    import line for any look other than the default.
+  </p>
+
+  {
+    schemes.map(({ scheme, title }) => (
+      <section
+        class="scheme-surface gallery-region"
+        data-gallery-scheme={scheme}
+        data-theme={scheme}
+        aria-labelledby={`gallery-${scheme}`}
+      >
+        <h2 id={`gallery-${scheme}`}>{title}</h2>
+        {looks.map((look) => {
+          const line = importLine(look.id);
+          return (
+            <article class="gallery-look" aria-labelledby={`gallery-${scheme}-${look.id}`}>
+              <header class="gallery-look-head">
+                <h3 id={`gallery-${scheme}-${look.id}`}>{look.name}</h3>
+                <a href={`${base}/looks/${look.id}/`}>The {look.name} look page</a>
+              </header>
+              {line ? (
+                <CopyCode code={line} label={`import line for the ${look.name} look, ${scheme}`} />
+              ) : (
+                <p class="gallery-note">The default look needs no import.</p>
+              )}
+              <div class="gallery-grid">
+                {notes.map((note) => (
+                  <div class="gallery-cell">
+                    <p class="gallery-cell-type">{note.title}</p>
+                    <Aside type={note.type} look={look.id as NoteVariant} />
+                    <CopyCode
+                      code={sampleMarkdown(note.type, samples[note.type as keyof typeof samples])}
+                      label={`markdown for the ${note.type} note, ${look.name} look, ${scheme}`}
+                    />
+                    <p class="gallery-note">
+                      {line ? <code>{line}</code> : 'The default look needs no import.'}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </article>
+          );
+        })}
+      </section>
+    ))
+  }
+</StarlightPage>

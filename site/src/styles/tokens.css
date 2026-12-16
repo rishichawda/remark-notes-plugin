@@ -16,11 +16,16 @@
  *   --site-accent-low-mix, --site-code-mix  the oklab mixes site.css paints for Starlight's
  *                           soft accent surface and inline code
  *
+ * The light block also answers to [data-theme='light'], so a scope inside a dark page (the
+ * light half of the gallery) gets the light values back, as [data-theme='dark'] does the
+ * other way round. Starlight sets data-theme on <html> only, so nothing else matches.
+ *
  * Keep these two token blocks flat (no @media, no nesting): scripts/contrast.mjs reads
  * them to gate contrast.
  */
 
-:root {
+:root,
+[data-theme='light'] {
   color-scheme: light;
 
   --site-page: #ffffff;
