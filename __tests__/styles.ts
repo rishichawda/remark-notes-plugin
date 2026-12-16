@@ -177,3 +177,65 @@ test('remark-notes: --rn-rule and --rn-text are host inputs the stylesheet never
   assert.ok(styles.includes('var(--rn-rule,'), 'the rule color reads --rn-rule with a mode fallback')
   assert.ok(styles.includes('var(--rn-text,'), 'the text color reads --rn-text with a mode fallback')
 })
+
+function atRules(container: postcss.Container, name: string): postcss.AtRule[] {
+  const found: postcss.AtRule[] = []
+  container.walkAtRules(name, (rule) => { found.push(rule) })
+  return found
+}
+
+test('remark-notes: the layer order is declared as core, looks, modes so a look always beats the core', () => {
+  const outer = root.nodes.find((n): n is postcss.AtRule => n.type === 'atrule')!
+  const order = (outer.nodes ?? []).find((n): n is postcss.AtRule => n.type === 'atrule' && n.name === 'layer' && !n.nodes)
+
+  assert.equal(order?.params, 'core, looks, modes')
+  const named = (outer.nodes ?? []).filter((n): n is postcss.AtRule => n.type === 'atrule' && n.name === 'layer' && !!n.nodes)
+  assert.deepEqual(named.map((n) => n.params), ['core', 'modes'])
+})
+
+test('remark-notes: forced colors and print live in the modes layer so no look can override them', () => {
+  const modes = atRules(root, 'layer').find((n) => n.params === 'modes')!
+
+  assert.ok(atRules(modes, 'media').some((m) => /forced-colors/.test(m.params)))
+  assert.ok(atRules(modes, 'media').some((m) => /print/.test(m.params)))
+  const core = atRules(root, 'layer').find((n) => n.params === 'core')!
+  assert.ok(!atRules(core, 'media').some((m) => /forced-colors|print/.test(m.params)))
+})
+
+test('remark-notes: the scheme switch sets color-scheme on the note and palettes use light-dark()', () => {
+  const schemeOf = (selectorPart: string) => rulesIn(root)
+    .filter((r) => r.selector.includes(selectorPart))
+    .flatMap((r) => r.nodes.filter((n): n is postcss.Declaration => n.type === 'decl' && n.prop === 'color-scheme').map((d) => d.value))
+
+  assert.deepEqual(schemeOf(':where([data-remark-note])').slice(0, 1), ['light'], 'light is the default scheme')
+  assert.ok(schemeOf('[data-theme="dark"]').includes('dark'))
+  assert.ok(schemeOf('[data-theme="light"]').includes('light'))
+  const media = atRules(root, 'media').find((m) => /prefers-color-scheme/.test(m.params))!
+  assert.ok(rulesIn(media).some((r) => r.nodes.some((n) => n.type === 'decl' && n.prop === 'color-scheme' && n.value === 'dark')))
+  assert.ok(styles.includes('light-dark(var(--rn-light-rule), var(--rn-dark-rule))'))
+})
+
+test('remark-notes: surface, ink and on-rule are host inputs with a scheme default, never declared', () => {
+  const declared: string[] = []
+  root.walkDecls((decl) => {
+    if (['--rn-surface', '--rn-ink', '--rn-on-rule'].includes(decl.prop)) declared.push(decl.prop)
+  })
+
+  assert.deepEqual(declared, [])
+  assert.ok(styles.includes('var(--rn-surface, light-dark(#ffffff, #1b1b1f))'))
+  assert.ok(styles.includes('var(--rn-ink, light-dark(#14181c, #f3f3f5))'))
+  assert.ok(styles.includes('var(--rn-on-rule, light-dark(var(--rn-light-on-rule), var(--rn-dark-on-rule)))'))
+})
+
+test('remark-notes: every type defines the ink for solid fills in both schemes', () => {
+  const INK = {
+    note: ['#0b0b0d', '#0b0b0d'], tip: ['#0b0b0d', '#0b0b0d'], important: ['#ffffff', '#0b0b0d'],
+    warning: ['#ffffff', '#0b0b0d'], quote: ['#ffffff', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
+  }
+  for (const [type, [light, dark]] of Object.entries(INK)) {
+    const rule = rulesIn(root).find((r) => r.selector === `:where([data-remark-note="${type}"])`)!
+    const get = (prop: string) => rule.nodes.find((n): n is postcss.Declaration => n.type === 'decl' && n.prop === prop)?.value
+    assert.equal(get('--rn-light-on-rule'), light, `${type} light ink`)
+    assert.equal(get('--rn-dark-on-rule'), dark, `${type} dark ink`)
+  }
+})

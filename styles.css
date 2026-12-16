@@ -1,177 +1,209 @@
 /*
  * Default styles for remark-notes-plugin: the soft tint look.
  *
- * Everything sits in one cascade layer and every selector is wrapped in :where(),
- * so any host rule overrides it without raising specificity. Selectors use the
- * data attributes the plugin writes (data-remark-note, data-remark-part), never
+ * Everything sits in one cascade layer, split into three nested layers in a fixed
+ * order: core (this file), looks (the opt-in look stylesheets) and modes (forced
+ * colors and print). A look always beats the core and no look can override the modes,
+ * whichever stylesheet loads first. Every selector is wrapped in :where(), so any
+ * unlayered host rule overrides all of it without raising specificity. Selectors use
+ * the data attributes the plugin writes (data-remark-note, data-remark-part), never
  * class names, so classPrefix does not affect styling.
  *
  * Theming. Set these on any ancestor (:root, a prose wrapper) or on a note; the
  * stylesheet only reads them, so the nearest value wins and nothing shadows it:
- *   --rn-rule  border, tint and icon base color, for every type and both color schemes
- *   --rn-text  title and icon color, for every type and both color schemes
+ *   --rn-rule     border, tint and icon base color, for every type and both color schemes
+ *   --rn-text     title and icon color, for every type and both color schemes
+ *   --rn-on-rule  ink drawn on a solid --rn-rule fill (opt-in looks only)
+ *   --rn-surface  the page background (opt-in looks only; white or #1b1b1f by default)
+ *   --rn-ink      strong ink for borders (opt-in looks only)
  * To theme one type, or to keep the light and dark swap, target the note and set its
  * per-type palette: [data-remark-note="tip"] { --rn-light-rule: ...; --rn-dark-rule: ... }
- * (also --rn-light-text and --rn-dark-text). Names starting with --_rn- are internal.
+ * (also --rn-light-text, --rn-dark-text, --rn-light-on-rule and --rn-dark-on-rule).
+ * Names starting with --_rn- are internal.
+ *
+ * The scheme: each note sets color-scheme from the OS preference or a host hook
+ * (data-theme or .dark), and the palettes use light-dark(), so a look can too.
  */
 
 @layer remark-notes {
-  /* Tokens and box. Light colors are the default; dark rules below swap them. */
-  :where([data-remark-note]) {
-    --_rn-rule: var(--rn-rule, var(--rn-light-rule));
-    --_rn-text: var(--rn-text, var(--rn-light-text));
-    --rn-border-mix: 22%;
-    --rn-bg-mix: 8%;
-    --rn-icon-sw: 1.75;
-    --rn-icon-cap: round;
-    --rn-icon-join: round;
-    --rn-icon-body-fill: color-mix(in oklab, var(--_rn-text) 16%, transparent);
+  /* One declaration, repeated in every look file, so the order holds whichever loads first. */
+  @layer core, looks, modes;
 
-    margin-block: 1.5rem;
-    padding-block: 14px 15px;
-    padding-inline: 18px;
-    border: 1px solid color-mix(in oklab, var(--_rn-rule) var(--rn-border-mix), transparent);
-    border-radius: 12px;
-    background: color-mix(in oklab, var(--_rn-rule) var(--rn-bg-mix), transparent);
-  }
-
-  /* Per-type colors (balanced palette) and severity: the tint grows with it. */
-  :where([data-remark-note="note"]) {
-    --rn-light-rule: #558ac3;
-    --rn-light-text: #386697;
-    --rn-dark-rule: #b0d5fe;
-    --rn-dark-text: #d7eaff;
-  }
-
-  :where([data-remark-note="tip"]) {
-    --rn-light-rule: #45882d;
-    --rn-light-text: #35701f;
-    --rn-dark-rule: #a9e496;
-    --rn-dark-text: #bcefad;
-  }
-
-  :where([data-remark-note="important"]) {
-    --rn-light-rule: #904baf;
-    --rn-light-text: #692d84;
-    --rn-dark-rule: #ca8fe7;
-    --rn-dark-text: #e8bbff;
-    --rn-border-mix: 28%;
-    --rn-bg-mix: 9%;
-  }
-
-  :where([data-remark-note="warning"]) {
-    --rn-light-rule: #a26209;
-    --rn-light-text: #824d03;
-    --rn-dark-rule: #faae5b;
-    --rn-dark-text: #fbb976;
-    --rn-border-mix: 46%;
-    --rn-bg-mix: 11%;
-    --rn-icon-sw: 2;
-  }
-
-  :where([data-remark-note="quote"]) {
-    --rn-light-rule: #696c89;
-    --rn-light-text: #50536c;
-    --rn-dark-rule: #a6aac5;
-    --rn-dark-text: #b9bcd3;
-  }
-
-  :where([data-remark-note="bonus"]) {
-    --rn-light-rule: #068b77;
-    --rn-light-text: #00594c;
-    --rn-dark-rule: #6bceb9;
-    --rn-dark-text: #98ead7;
-  }
-
-  /* Dark mode: the OS preference, then host theme hooks, then an explicit light override. */
-  @media (prefers-color-scheme: dark) {
+  @layer core {
+    /* Tokens and box. The scheme defaults to light; the rules below switch it. */
     :where([data-remark-note]) {
-      --_rn-rule: var(--rn-rule, var(--rn-dark-rule));
-      --_rn-text: var(--rn-text, var(--rn-dark-text));
+      color-scheme: light;
+
+      --_rn-rule: var(--rn-rule, light-dark(var(--rn-light-rule), var(--rn-dark-rule)));
+      --_rn-text: var(--rn-text, light-dark(var(--rn-light-text), var(--rn-dark-text)));
+      --_rn-on-rule: var(--rn-on-rule, light-dark(var(--rn-light-on-rule), var(--rn-dark-on-rule)));
+      --_rn-surface: var(--rn-surface, light-dark(#ffffff, #1b1b1f));
+      --_rn-ink: var(--rn-ink, light-dark(#14181c, #f3f3f5));
+      --rn-border-mix: 22%;
+      --rn-bg-mix: 8%;
+      --rn-icon-sw: 1.75;
+      --rn-icon-cap: round;
+      --rn-icon-join: round;
+      --rn-icon-body-fill: color-mix(in oklab, var(--_rn-text) 16%, transparent);
+
+      margin-block: 1.5rem;
+      padding-block: 14px 15px;
+      padding-inline: 18px;
+      border: 1px solid color-mix(in oklab, var(--_rn-rule) var(--rn-border-mix), transparent);
+      border-radius: 12px;
+      background: color-mix(in oklab, var(--_rn-rule) var(--rn-bg-mix), transparent);
+    }
+
+    /* Per-type colors (balanced palette) and severity: the tint grows with it. */
+    :where([data-remark-note="note"]) {
+      --rn-light-rule: #558ac3;
+      --rn-light-text: #386697;
+      --rn-light-on-rule: #0b0b0d;
+      --rn-dark-rule: #b0d5fe;
+      --rn-dark-text: #d7eaff;
+      --rn-dark-on-rule: #0b0b0d;
+    }
+
+    :where([data-remark-note="tip"]) {
+      --rn-light-rule: #45882d;
+      --rn-light-text: #35701f;
+      --rn-light-on-rule: #0b0b0d;
+      --rn-dark-rule: #a9e496;
+      --rn-dark-text: #bcefad;
+      --rn-dark-on-rule: #0b0b0d;
+    }
+
+    :where([data-remark-note="important"]) {
+      --rn-light-rule: #904baf;
+      --rn-light-text: #692d84;
+      --rn-light-on-rule: #ffffff;
+      --rn-dark-rule: #ca8fe7;
+      --rn-dark-text: #e8bbff;
+      --rn-dark-on-rule: #0b0b0d;
+      --rn-border-mix: 28%;
+      --rn-bg-mix: 9%;
+    }
+
+    :where([data-remark-note="warning"]) {
+      --rn-light-rule: #a26209;
+      --rn-light-text: #824d03;
+      --rn-light-on-rule: #ffffff;
+      --rn-dark-rule: #faae5b;
+      --rn-dark-text: #fbb976;
+      --rn-dark-on-rule: #0b0b0d;
+      --rn-border-mix: 46%;
+      --rn-bg-mix: 11%;
+      --rn-icon-sw: 2;
+    }
+
+    :where([data-remark-note="quote"]) {
+      --rn-light-rule: #696c89;
+      --rn-light-text: #50536c;
+      --rn-light-on-rule: #ffffff;
+      --rn-dark-rule: #a6aac5;
+      --rn-dark-text: #b9bcd3;
+      --rn-dark-on-rule: #0b0b0d;
+    }
+
+    :where([data-remark-note="bonus"]) {
+      --rn-light-rule: #068b77;
+      --rn-light-text: #00594c;
+      --rn-light-on-rule: #0b0b0d;
+      --rn-dark-rule: #6bceb9;
+      --rn-dark-text: #98ead7;
+      --rn-dark-on-rule: #0b0b0d;
+    }
+
+    /* Scheme: the OS preference, then host theme hooks, then an explicit light override. */
+    @media (prefers-color-scheme: dark) {
+      :where([data-remark-note]) {
+        color-scheme: dark;
+      }
+    }
+
+    :where(:where([data-theme="dark"], .dark) [data-remark-note]) {
+      color-scheme: dark;
+    }
+
+    :where(:where([data-theme="light"]) [data-remark-note]) {
+      color-scheme: light;
+    }
+
+    /* Header: icon beside the title */
+    :where([data-remark-note] [data-remark-part="header"]) {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-block: 0 4px;
+    }
+
+    :where([data-remark-note] [data-remark-part="icon"]) {
+      display: flex;
+      align-items: center;
+      flex: none;
+      height: 22px;
+    }
+
+    :where([data-remark-note] [data-remark-part="icon"] svg) {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      color: var(--_rn-text);
+      stroke: currentColor;
+      stroke-width: var(--rn-icon-sw);
+      stroke-linecap: var(--rn-icon-cap);
+      stroke-linejoin: var(--rn-icon-join);
+      fill: none;
+    }
+
+    /* The first path is the icon outline and takes the tint; the second is the unfilled glyph. */
+    :where([data-remark-note] [data-remark-part="icon"] svg path:first-child) {
+      fill: var(--rn-icon-body-fill);
+    }
+
+    :where([data-remark-note] [data-remark-part="title"]) {
+      color: var(--_rn-text);
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 22px;
+      letter-spacing: -0.005em;
+    }
+
+    /* Body: flush left under the header, in the host's text color */
+    :where([data-remark-note] [data-remark-part="content"]) {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    :where([data-remark-note] [data-remark-part="content"] > :first-child) {
+      margin-block-start: 0;
+    }
+
+    :where([data-remark-note] [data-remark-part="content"] > :last-child) {
+      margin-block-end: 0;
     }
   }
 
-  :where(:where([data-theme="dark"], .dark) [data-remark-note]) {
-    --_rn-rule: var(--rn-rule, var(--rn-dark-rule));
-    --_rn-text: var(--rn-text, var(--rn-dark-text));
-  }
+  /* Modes come last so no look can override them. */
+  @layer modes {
+    /* Forced colors: keep the border and use system colors. */
+    @media (forced-colors: active) {
+      :where([data-remark-note]) {
+        --_rn-rule: CanvasText;
+        --_rn-text: CanvasText;
+        --rn-icon-body-fill: transparent;
 
-  :where(:where([data-theme="light"]) [data-remark-note]) {
-    --_rn-rule: var(--rn-rule, var(--rn-light-rule));
-    --_rn-text: var(--rn-text, var(--rn-light-text));
-  }
-
-  /* Header: icon beside the title */
-  :where([data-remark-note] [data-remark-part="header"]) {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-block: 0 4px;
-  }
-
-  :where([data-remark-note] [data-remark-part="icon"]) {
-    display: flex;
-    align-items: center;
-    flex: none;
-    height: 22px;
-  }
-
-  :where([data-remark-note] [data-remark-part="icon"] svg) {
-    width: 18px;
-    height: 18px;
-    flex: none;
-    color: var(--_rn-text);
-    stroke: currentColor;
-    stroke-width: var(--rn-icon-sw);
-    stroke-linecap: var(--rn-icon-cap);
-    stroke-linejoin: var(--rn-icon-join);
-    fill: none;
-  }
-
-  /* The first path is the icon outline and takes the tint; the second is the unfilled glyph. */
-  :where([data-remark-note] [data-remark-part="icon"] svg path:first-child) {
-    fill: var(--rn-icon-body-fill);
-  }
-
-  :where([data-remark-note] [data-remark-part="title"]) {
-    color: var(--_rn-text);
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 22px;
-    letter-spacing: -0.005em;
-  }
-
-  /* Body: flush left under the header, in the host's text color */
-  :where([data-remark-note] [data-remark-part="content"]) {
-    font-size: 15px;
-    line-height: 1.55;
-  }
-
-  :where([data-remark-note] [data-remark-part="content"] > :first-child) {
-    margin-block-start: 0;
-  }
-
-  :where([data-remark-note] [data-remark-part="content"] > :last-child) {
-    margin-block-end: 0;
-  }
-
-  /* Forced colors: keep the border and use system colors. */
-  @media (forced-colors: active) {
-    :where([data-remark-note]) {
-      --_rn-rule: CanvasText;
-      --_rn-text: CanvasText;
-      --rn-icon-body-fill: transparent;
-
-      border-color: CanvasText;
-      background: Canvas;
+        border-color: CanvasText;
+        background: Canvas;
+      }
     }
-  }
 
-  /* Print: no tint, a solid border. */
-  @media print {
-    :where([data-remark-note]) {
-      border-color: var(--_rn-rule);
-      background: none;
+    /* Print: no tint, a solid border. */
+    @media print {
+      :where([data-remark-note]) {
+        border-color: var(--_rn-rule);
+        background: none;
+      }
     }
   }
 }
