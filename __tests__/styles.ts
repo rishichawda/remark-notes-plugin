@@ -239,3 +239,11 @@ test('remark-notes: every type defines the ink for solid fills in both schemes',
     assert.equal(get('--rn-dark-on-rule'), dark, `${type} dark ink`)
   }
 })
+
+test('remark-notes: the styles module has no default export', async () => {
+  // Docusaurus loads the config through jiti with default-export interop. A module that has a
+  // default export is replaced by it, so index.ts would read `undefined.styles` and the injected
+  // <style> would hold the text "undefined".
+  const mod = await import('../lib/styles.js')
+  assert.deepEqual(Object.keys(mod), ['styles'])
+})
