@@ -1,86 +1,173 @@
-/**
- * Default styles for remark-notes-plugin
- * Left-rule minimal recipe: quiet at rest, present on hover.
- * Adaptable: tints/borders composite over `transparent` via color-mix(), so
- * they work on any host page background. Per-type accent lives in
- * --rn-accent; consumers with their own dark-mode toggle (e.g. a
- * [data-theme="dark"] attribute instead of OS-level prefers-color-scheme)
- * can override it directly under their own selector.
+/*
+ * Default styles for remark-notes-plugin: the soft tint look.
+ *
+ * Everything sits in one cascade layer and every selector is wrapped in :where(),
+ * so any host rule overrides it without raising specificity. Selectors use the
+ * data attributes the plugin writes (data-remark-note, data-remark-part), never
+ * class names, so classPrefix does not affect styling.
+ *
+ * Theme with the --rn-* tokens on a note or an ancestor-scoped selector:
+ *   --rn-rule  border, tint and icon base color
+ *   --rn-text  title and icon color
  */
 
-/* Base note container */
-blockquote[class*="remark-note"] {
-  /* Reset blockquote defaults */
-  margin: 1.5rem 0;
-  padding: 0.85rem 1.1rem;
-  quotes: none;
-  font-weight: normal;
-  font-style: normal;
+@layer remark-notes {
+  /* Tokens and box. Light colors are the default; dark rules below swap them. */
+  :where([data-remark-note]) {
+    --rn-rule: var(--rn-light-rule);
+    --rn-text: var(--rn-light-text);
+    --rn-border-mix: 22%;
+    --rn-bg-mix: 8%;
+    --rn-icon-sw: 1.75;
+    --rn-icon-cap: round;
+    --rn-icon-join: round;
+    --rn-icon-body-fill: color-mix(in oklab, var(--rn-text) 16%, transparent);
 
-  /* Left-rule minimal shell */
-  border: none;
-  border-left: 3px solid var(--rn-accent, currentColor);
-  border-radius: 0 6px 6px 0;
-  background-color: color-mix(in srgb, var(--rn-accent, currentColor) 4%, transparent);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  transition: background-color 0.18s ease;
-}
+    margin-block: 1.5rem;
+    padding-block: 14px 15px;
+    padding-inline: 18px;
+    border: 1px solid color-mix(in oklab, var(--rn-rule) var(--rn-border-mix), transparent);
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--rn-rule) var(--rn-bg-mix), transparent);
+  }
 
-blockquote[class*="remark-note"]:hover {
-  background-color: color-mix(in srgb, var(--rn-accent, currentColor) 8%, transparent);
-}
+  /* Per-type colors (balanced palette) and severity: the tint grows with it. */
+  :where([data-remark-note="note"]) {
+    --rn-light-rule: #558ac3;
+    --rn-light-text: #386697;
+    --rn-dark-rule: #b0d5fe;
+    --rn-dark-text: #d7eaff;
+  }
 
-/* Header styles */
-[class*="remark-note-header"] {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 0.4rem;
-}
+  :where([data-remark-note="tip"]) {
+    --rn-light-rule: #45882d;
+    --rn-light-text: #35701f;
+    --rn-dark-rule: #a9e496;
+    --rn-dark-text: #bcefad;
+  }
 
-/* Icon styles */
-[class*="remark-note-icon"] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.05em;
-  height: 1.05em;
-  flex-shrink: 0;
-  color: var(--rn-accent, currentColor);
-  stroke: var(--rn-accent, currentColor);
-}
+  :where([data-remark-note="important"]) {
+    --rn-light-rule: #904baf;
+    --rn-light-text: #692d84;
+    --rn-dark-rule: #ca8fe7;
+    --rn-dark-text: #e8bbff;
+    --rn-border-mix: 28%;
+    --rn-bg-mix: 9%;
+  }
 
-[class*="remark-note-icon"]>svg {
-  width: 100%;
-  height: 100%;
-}
+  :where([data-remark-note="warning"]) {
+    --rn-light-rule: #a26209;
+    --rn-light-text: #824d03;
+    --rn-dark-rule: #faae5b;
+    --rn-dark-text: #fbb976;
+    --rn-border-mix: 46%;
+    --rn-bg-mix: 11%;
+    --rn-icon-sw: 2;
+  }
 
-/* Title styles */
-[class*="remark-note-title"] {
-  font-weight: 600;
-  font-size: 0.92rem;
-  color: var(--rn-accent, currentColor);
-}
+  :where([data-remark-note="quote"]) {
+    --rn-light-rule: #696c89;
+    --rn-light-text: #50536c;
+    --rn-dark-rule: #a6aac5;
+    --rn-dark-text: #b9bcd3;
+  }
 
-/* Content styles */
-[class*="remark-note-content"] {
-  color: inherit;
-  line-height: 1.625;
-  font-size: 1rem;
-}
+  :where([data-remark-note="bonus"]) {
+    --rn-light-rule: #068b77;
+    --rn-light-text: #00594c;
+    --rn-dark-rule: #6bceb9;
+    --rn-dark-text: #98ead7;
+  }
 
-/* Per-type accent (light default) */
-blockquote[class*="remark-note-note"] { --rn-accent: #318CE7; }
-blockquote[class*="remark-note-tip"] { --rn-accent: #7ccf00; }
-blockquote[class*="remark-note-important"] { --rn-accent: #EF9B0F; }
-blockquote[class*="remark-note-quote"] { --rn-accent: #8C92AC; }
-blockquote[class*="remark-note-bonus"] { --rn-accent: #9966CC; }
+  /* Dark mode: the OS preference, then host theme hooks, then an explicit light override. */
+  @media (prefers-color-scheme: dark) {
+    :where([data-remark-note]) {
+      --rn-rule: var(--rn-dark-rule);
+      --rn-text: var(--rn-dark-text);
+    }
+  }
 
-/* Per-type accent (OS dark mode) */
-@media (prefers-color-scheme: dark) {
-  blockquote[class*="remark-note-note"] { --rn-accent: #60a5fa; }
-  blockquote[class*="remark-note-tip"] { --rn-accent: #86e62b; }
-  blockquote[class*="remark-note-important"] { --rn-accent: #fbbf24; }
-  blockquote[class*="remark-note-quote"] { --rn-accent: #a5b4c9; }
-  blockquote[class*="remark-note-bonus"] { --rn-accent: #a78bfa; }
+  :where(:where([data-theme="dark"], .dark) [data-remark-note]) {
+    --rn-rule: var(--rn-dark-rule);
+    --rn-text: var(--rn-dark-text);
+  }
+
+  :where(:where([data-theme="light"]) [data-remark-note]) {
+    --rn-rule: var(--rn-light-rule);
+    --rn-text: var(--rn-light-text);
+  }
+
+  /* Header: icon beside the title */
+  :where([data-remark-note] [data-remark-part="header"]) {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-block: 0 4px;
+  }
+
+  :where([data-remark-note] [data-remark-part="icon"]) {
+    display: flex;
+    align-items: center;
+    flex: none;
+    height: 22px;
+  }
+
+  :where([data-remark-note] [data-remark-part="icon"] svg) {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: var(--rn-text);
+    stroke: currentColor;
+    stroke-width: var(--rn-icon-sw);
+    stroke-linecap: var(--rn-icon-cap);
+    stroke-linejoin: var(--rn-icon-join);
+    fill: none;
+  }
+
+  /* The first path is the icon outline and takes the tint; the second is the unfilled glyph. */
+  :where([data-remark-note] [data-remark-part="icon"] svg path:first-child) {
+    fill: var(--rn-icon-body-fill);
+  }
+
+  :where([data-remark-note] [data-remark-part="title"]) {
+    color: var(--rn-text);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: -0.005em;
+  }
+
+  /* Body: flush left under the header, in the host's text color */
+  :where([data-remark-note] [data-remark-part="content"]) {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  :where([data-remark-note] [data-remark-part="content"] > :first-child) {
+    margin-block-start: 0;
+  }
+
+  :where([data-remark-note] [data-remark-part="content"] > :last-child) {
+    margin-block-end: 0;
+  }
+
+  /* Forced colors: keep the border and use system colors. */
+  @media (forced-colors: active) {
+    :where([data-remark-note]) {
+      --rn-rule: CanvasText;
+      --rn-text: CanvasText;
+      --rn-icon-body-fill: transparent;
+
+      border-color: CanvasText;
+      background: Canvas;
+    }
+  }
+
+  /* Print: no tint, a solid border. */
+  @media print {
+    :where([data-remark-note]) {
+      border-color: var(--rn-rule);
+      background: none;
+    }
+  }
 }
