@@ -1,0 +1,62 @@
+[
+  {
+    "id": "tint",
+    "name": "Tint",
+    "summary": "The default look, in the core stylesheet. A soft tint with the icon and title in the note color and the body flush left. It needs no extra file.",
+    "parts": ["header", "icon", "title", "content"]
+  },
+  {
+    "id": "band",
+    "name": "Band",
+    "summary": "A hairline frame around a tinted header strip with an uppercase label. Warning gets a solid strip and a heavier frame.",
+    "parts": ["header", "icon", "title", "content"]
+  },
+  {
+    "id": "eyebrow",
+    "name": "Eyebrow",
+    "summary": "A small-caps label, a larger body and a faint outline of the icon behind the text. The watermark always draws the built-in icon, even with a custom icons option.",
+    "parts": ["header", "icon", "title", "content"]
+  },
+  {
+    "id": "glass",
+    "name": "Glass",
+    "summary": "A translucent card with a 16px blur, a light edge and a soft shadow. It is made for a note that sits over an image or a gradient.",
+    "parts": ["header", "icon", "title", "content"]
+  },
+  {
+    "id": "gradient",
+    "name": "Gradient",
+    "summary": "A two-hue border that runs from the note color to a partner hue 60 to 80 degrees away. The partner hue is fixed per type, so a custom --rn-rule changes the start of the edge but not its end.",
+    "parts": ["header", "icon", "title"]
+  },
+  {
+    "id": "layered",
+    "name": "Layered",
+    "summary": "A gradient wash, a two-layer shadow, a light top edge and a larger icon. Depth without weight.",
+    "parts": ["header", "icon", "title", "content"]
+  },
+  {
+    "id": "marginalia",
+    "name": "Marginalia",
+    "summary": "No box. A hanging icon, a heavy rule above, a hairline below and a small-caps label.",
+    "parts": ["header", "icon", "title", "content"]
+  },
+  {
+    "id": "neo",
+    "name": "Neo",
+    "summary": "A thick ink border, a hard offset shadow in the note color and a flat, slightly tilted label. The shadow grows with severity.",
+    "parts": ["header", "icon", "title", "content"]
+  },
+  {
+    "id": "pill",
+    "name": "Pill",
+    "summary": "A pill label, and a body that hangs off a thin thread which thickens with severity. Warning gets a solid pill and a heavier thread.",
+    "parts": ["header", "icon", "title", "content"]
+  },
+  {
+    "id": "terminal",
+    "name": "Terminal",
+    "summary": "Monospace text, a dashed frame and a bracketed label. The frame turns solid at warning.",
+    "parts": ["header", "icon", "title", "content"]
+  }
+]
