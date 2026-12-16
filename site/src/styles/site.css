@@ -1,0 +1,97 @@
+/*
+ * Site styles: maps the brand tokens onto Starlight and holds the flourish (dotted
+ * background, curvy underline, motion). All of it is site-only; the package stylesheet
+ * stays calm. Starlight's own rules sit in cascade layers, so these unlayered rules win
+ * without specificity tricks. Dark values come from tokens.css ([data-theme='dark']).
+ */
+
+:root {
+  --sl-font: var(--site-font-body);
+  --sl-font-mono: var(--site-font-mono);
+
+  --sl-color-bg: var(--site-page);
+  --sl-color-bg-nav: var(--site-page);
+  --sl-color-bg-sidebar: var(--site-page);
+  --sl-color-black: var(--site-page);
+  --sl-color-white: var(--site-text);
+  --sl-color-text: var(--site-text);
+  --sl-color-gray-3: var(--site-muted);
+  --sl-color-bg-inline-code: color-mix(in oklab, var(--site-text) var(--site-code-mix), var(--site-page));
+
+  --sl-color-accent: var(--site-accent);
+  --sl-color-accent-high: var(--site-accent);
+  --sl-color-accent-low: color-mix(in oklab, var(--site-accent) var(--site-accent-low-mix), var(--site-page));
+  --sl-color-text-accent: var(--site-accent);
+  --sl-color-text-invert: var(--site-on-accent);
+  --sl-color-bg-accent: var(--site-accent);
+
+  --sl-color-hairline: var(--site-hairline);
+  --sl-color-hairline-light: var(--site-hairline);
+  --sl-color-hairline-shade: var(--site-hairline);
+
+  accent-color: var(--site-accent);
+  /* Keeps the fallback font at the web font's x-height while the web font loads. */
+  font-size-adjust: from-font;
+}
+
+/* Display type: Bricolage Grotesque, tight tracking. */
+:is(h1, h2, h3, h4),
+.site-title,
+.site-display {
+  font-family: var(--site-font-display);
+  letter-spacing: var(--site-tracking-display);
+}
+
+/* Dotted background: a utility for sections that want it. Text on top is gated against
+   --site-dot in the contrast pairs. */
+.site-dots {
+  background-color: var(--site-page);
+  background-image: radial-gradient(circle, var(--site-dot) 1.25px, transparent 1.75px);
+  background-size: 22px 22px;
+}
+
+/* Curvy underline: a wave drawn as a mask over the accent color, so it follows the
+   theme. The wave drifts sideways one period per loop (see the motion block below). */
+.site-squiggle {
+  --_wave-w: 14px;
+  --_wave-h: 7px;
+  --_wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7' viewBox='0 0 14 7'%3E%3Cpath d='M0 3.5Q3.5 0 7 3.5T14 3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.18em;
+}
+
+.site-squiggle::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--_wave-h);
+  background: var(--site-accent);
+  mask: var(--_wave) 0 0 / var(--_wave-w) var(--_wave-h) repeat-x;
+  pointer-events: none;
+}
+
+@keyframes site-squiggle-drift {
+  to {
+    mask-position: var(--_wave-w) 0;
+  }
+}
+
+/* Motion is opt-in, and the reduce block below removes every animation on the site,
+   Starlight's included, so nothing is left running for a user who asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-squiggle::after {
+    animation: site-squiggle-drift 1.6s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

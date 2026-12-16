@@ -846,6 +846,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/bricolage-grotesque@npm:^5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/bricolage-grotesque@npm:5.3.2"
+  checksum: 10c0/8dc0deb464127dc9c61d4479eda2a534d7f8752ffad29d8a388b51418ffeb42a348ca9f929835046c8c8bacbfacb760506ffc242d166543b2189ba5b3cad8b38
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/inter@npm:^5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/inter@npm:5.3.2"
+  checksum: 10c0/611eb8eb357bd8379c4ae65fa791876c22c1044c9516916a043bc1b99da1858b3b9082221c4bcbd8c186d6b88687f1cf93a0ed58c1216e5d145112995cf2e771
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/jetbrains-mono@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/jetbrains-mono@npm:5.3.1"
+  checksum: 10c0/e313eeae23b6d27a61305ed928c425e2d359517f73c2d2a8e391accc6d26b9a8ea29bdec69bebe1157ba7eba52e94bb71aac8f7dce620cde3eba059177a85bec
+  languageName: node
+  linkType: hard
+
 "@img/colour@npm:^1.1.0":
   version: 1.1.0
   resolution: "@img/colour@npm:1.1.0"
@@ -4365,6 +4386,9 @@ __metadata:
   dependencies:
     "@astrojs/markdown-remark": "npm:^7.4.0"
     "@astrojs/starlight": "npm:^0.43.3"
+    "@fontsource-variable/bricolage-grotesque": "npm:^5.3.2"
+    "@fontsource-variable/inter": "npm:^5.3.2"
+    "@fontsource-variable/jetbrains-mono": "npm:^5.3.1"
     astro: "npm:^7.5.1"
     playwright: "npm:^1.66.0"
     rehype-stringify: "npm:^10.0.1"
