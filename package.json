@@ -21,7 +21,8 @@
       "require": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./looks/*.css": "./dist/looks/*.css"
   },
   "files": [
     "dist/",
@@ -31,8 +32,8 @@
   "scripts": {
     "build:ts": "tsc",
     "watch:ts": "tsc -w",
-    "build:css": "postcss styles.css -o dist/styles.css",
-    "watch:css": "postcss styles.css -o dist/styles.css --watch",
+    "build:css": "postcss styles.css -o dist/styles.css && postcss \"looks/*.css\" --dir dist/looks",
+    "watch:css": "postcss styles.css -o dist/styles.css --watch & postcss \"looks/*.css\" --dir dist/looks --watch",
     "build": "yarn build:ts && yarn build:css",
     "watch": "yarn watch:ts & yarn watch:css",
     "test": "node --loader ts-node/esm __tests__/index.ts",
@@ -45,8 +46,9 @@
     "test:markup": "node --loader ts-node/esm __tests__/markup.ts",
     "test:sanitize": "node --loader ts-node/esm __tests__/sanitize.ts",
     "test:icons": "node --loader ts-node/esm __tests__/icons.ts",
+    "test:looks": "node --loader ts-node/esm __tests__/looks.ts",
     "test:package-deps": "node --loader ts-node/esm __tests__/package-deps.ts",
-    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:markup && yarn test:sanitize && yarn test:icons",
+    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:markup && yarn test:sanitize && yarn test:icons && yarn test:looks",
     "generate:fixtures": "node --loader ts-node/esm __tests__/generate-fixtures.ts"
   },
   "keywords": [
