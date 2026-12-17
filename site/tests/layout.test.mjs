@@ -73,7 +73,7 @@ test('layout: lists and blocks have breathing room and the first paragraph is th
 });
 
 test('layout: at 390px wide no page scrolls sideways', async () => {
-  for (const path of ['/', '/start/introduction/', '/start/quickstart/', '/looks/band/', '/reference/tokens/']) {
+  for (const path of ['/', '/start/introduction/', '/start/get-started/', '/looks/band/', '/reference/tokens/']) {
     const { page, context } = await open(path, { width: 390, height: 844 });
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     assert.ok(width <= 390, `${path}: page is ${width}px wide at 390px`);

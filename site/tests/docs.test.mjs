@@ -117,10 +117,53 @@ test('docs: every page has a title and description', () => {
   }
 });
 
-test('docs: every nav.json page for Start, Guides and Reference has a source file', () => {
-  const owned = nav.filter((group) => ['Start', 'Guides', 'Reference'].includes(group.label));
-  assert.equal(owned.length, 3);
+test('docs: every nav.json page for Start, Frameworks, Guides and Reference has a source file', () => {
+  const owned = nav.filter((group) => ['Start', 'Frameworks', 'Guides', 'Reference'].includes(group.label));
+  assert.equal(owned.length, 4);
   for (const group of owned) {
-    for (const { slug } of group.items) readPage(slug);
+    for (const { slug } of group.items) {
+      // A page is a docs entry, or a route under src/pages when it renders something else (the Changelog).
+      if (existsSync(join(siteDir, 'src/pages', `${slug}.astro`))) continue;
+      readPage(slug);
+    }
+  }
+});
+
+test('docs: public pages do not describe how the docs were built or tested', () => {
+  // Docs are product documentation. Wording about our own checks, builds or gaps belongs in
+  // internal notes, so a page states what the product does and nothing about how we found out.
+  const phrases = [
+    /\bwas(?: not|n't)? (?:checked|tested|measured|verified|built)\b/i,
+    /\bwere(?: not|n't)? (?:checked|tested|measured|verified|built)\b/i,
+    /\bnot (?:checked|tested|covered|verified)\b/i,
+    /\bno build was run\b/i,
+    /\bpre-release\b/i,
+    /\bwe (?:built|tested|checked|ran|measured|verified)\b/i,
+    /\bhas not been (?:checked|tested|verified)\b/i,
+  ];
+  for (const file of mdFiles(docsDir)) {
+    const text = readFileSync(file, 'utf8').replace(/^import .* from .*$/gm, '').replace(/```[\s\S]*?```/g, '');
+    for (const phrase of phrases) {
+      const hit = text.match(phrase);
+      assert.ok(!hit, `${relative(siteDir, file)} says "${hit?.[0]}", which describes our process`);
+    }
+  }
+});
+
+test('docs: search titles and descriptions are unique and fit a results page', () => {
+  const titles = new Map();
+  const descriptions = new Map();
+  for (const file of mdFiles(docsDir)) {
+    const front = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)[1];
+    const name = relative(siteDir, file);
+    const description = front.match(/^description:\s*(.+)$/m)[1];
+    // The page's <title> is its head title entry when it has one, else its title.
+    const title = front.match(/tag: title\n\s+content: (.+)$/m)?.[1] ?? front.match(/^title:\s*(.+)$/m)[1];
+    assert.ok(title.length <= 70, `${name}: the search title is ${title.length} characters, over 70`);
+    assert.ok(description.length <= 160, `${name}: the description is ${description.length} characters, over 160`);
+    assert.ok(!titles.has(title), `${name} repeats the search title of ${titles.get(title)}`);
+    assert.ok(!descriptions.has(description), `${name} repeats the description of ${descriptions.get(description)}`);
+    titles.set(title, name);
+    descriptions.set(description, name);
   }
 });

@@ -1,0 +1,50 @@
+---
+title: Gatsby
+description: Add remark-notes-plugin to Gatsby through gatsby-plugin-mdx and mdxOptions.remarkPlugins, and write note callouts in MDX pages.
+head:
+  - tag: title
+    content: Add note callouts to Gatsby MDX with remark-notes-plugin
+---
+
+import NoteExample from '../../../components/NoteExample.astro';
+import PackageInstall from '../../../components/PackageInstall.astro';
+
+Pass `remarkNotes` to `gatsby-plugin-mdx` in `mdxOptions.remarkPlugins`, and every MDX page can use note blockquotes. It works with Gatsby 5 and `gatsby-plugin-mdx` 5.
+
+## Install
+
+<PackageInstall packages="gatsby-plugin-mdx gatsby-source-filesystem remark-notes-plugin" />
+
+## Add the plugin
+
+```javascript
+// gatsby-config.mjs
+import remarkNotes from 'remark-notes-plugin'
+
+export default {
+  plugins: [
+    { resolve: 'gatsby-source-filesystem', options: { name: 'pages', path: './src/pages' } },
+    {
+      resolve: 'gatsby-plugin-mdx',
+      options: {
+        mdxOptions: { remarkPlugins: [remarkNotes] },
+      },
+    },
+  ],
+}
+```
+
+`gatsby-plugin-mdx` needs `gatsby-source-filesystem` to find your MDX pages. Skip that entry if your config already sources them.
+
+## Write a note
+
+Use the marker in any `.mdx` page:
+
+<NoteExample type="tip" />
+
+The plugin adds its stylesheet to each page, so there is nothing else to import.
+
+## Next steps
+
+- [Choosing a look](../../guides/choosing-a-look/) compares the ten looks and shows how to load one.
+- [Options](../../reference/options/) lists every option.

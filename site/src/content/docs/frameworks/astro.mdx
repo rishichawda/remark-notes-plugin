@@ -1,0 +1,51 @@
+---
+title: Astro
+description: Add remark-notes-plugin to Astro with markdown.remarkPlugins, and write note callouts in .md and .mdx pages, including Starlight docs.
+head:
+  - tag: title
+    content: Add note callouts to Astro with remark-notes-plugin
+---
+
+import NoteExample from '../../../components/NoteExample.astro';
+import PackageInstall from '../../../components/PackageInstall.astro';
+
+Add `remarkNotes` to Astro's `markdown.remarkPlugins`, and every Markdown and MDX page can use note blockquotes. It works with Astro 7, and Starlight sites use the same option.
+
+## Install
+
+Astro 7 needs `@astrojs/markdown-remark` installed before `markdown.remarkPlugins` loads:
+
+<PackageInstall packages="remark-notes-plugin @astrojs/markdown-remark" />
+
+## Add the plugin
+
+```javascript
+// astro.config.mjs
+import { defineConfig } from 'astro/config'
+import remarkNotes from 'remark-notes-plugin'
+
+export default defineConfig({
+  markdown: {
+    remarkPlugins: [[remarkNotes, { variant: 'tint' }]],
+  },
+})
+```
+
+The second item in the array is the [options](../../reference/options/) object. Leave it out for the defaults.
+
+## Write a note
+
+Use the marker in any `.md` or `.mdx` page:
+
+<NoteExample type="tip" />
+
+The plugin adds its stylesheet to each page, so there is nothing else to import. To load the stylesheet yourself, set `injectStyles: false` and import `remark-notes-plugin/styles.css`.
+
+## Starlight
+
+A Starlight docs site takes the same `markdown.remarkPlugins` option in `astro.config.mjs`, next to the `starlight()` integration. These docs are built that way.
+
+## Next steps
+
+- [Choosing a look](../../guides/choosing-a-look/) compares the ten looks and shows how to load one.
+- [Options](../../reference/options/) lists every option.

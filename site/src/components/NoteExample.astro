@@ -1,0 +1,23 @@
+---
+// The markdown of one sample note, then the note the plugin renders from it. The markup shown
+// is the markup rendered, so the two cannot drift apart.
+import Aside from './Aside.astro';
+import CopyCode from './CopyCode.astro';
+import NoteStyles from './NoteStyles.astro';
+import { sampleMarkdown } from '../lib/snippets.mjs';
+import samples from '../data/samples.json';
+
+interface Props {
+  type?: string;
+}
+
+const { type = 'tip' } = Astro.props;
+const sample = (samples as Record<string, { title: string; body: string }>)[type];
+const markup = sampleMarkdown(type, sample);
+---
+
+<NoteStyles />
+<CopyCode code={markup} label={`markdown for the ${type} note`} />
+<div class="preview not-content">
+  <Aside type={type} look="tint" />
+</div>

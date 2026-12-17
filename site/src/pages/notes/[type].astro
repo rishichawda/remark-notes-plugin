@@ -22,6 +22,16 @@ const markup = sampleMarkdown(note.type, samples[note.type as keyof typeof sampl
   <NoteStyles />
   <p>{note.whenToUse}</p>
 
+  <h2>Rendered</h2>
+  <div class="preview">
+    <Aside type={note.type} look="tint" scheme="light" />
+    <Aside type={note.type} look="tint" scheme="dark" />
+  </div>
+
+  <h2>Markup</h2>
+  <CopyCode code={markup} label={`markdown for the ${note.type} note`} />
+
+  <h2>Marker, aliases and title</h2>
   <div class="tblwrap" tabindex="0" role="region" aria-label="Note facts">
     <table class="tbl">
       <tbody>
@@ -35,13 +45,5 @@ const markup = sampleMarkdown(note.type, samples[note.type as keyof typeof sampl
     </table>
   </div>
 
-  <h2>Markup</h2>
-  <CopyCode code={markup} label={`markdown for the ${note.type} note`} />
-
-  <h2>Rendered</h2>
-  <div class="preview">
-    <Aside type={note.type} look="tint" scheme="light" />
-    <Aside type={note.type} look="tint" scheme="dark" />
-  </div>
-  <p>Every look draws this note in its own way. See them on the <a href={`${base}/looks/`}>looks page</a>.</p>
+  <p>Every look draws this note in its own way. <a href={`${base}/guides/choosing-a-look/`}>Choosing a look</a> compares them.</p>
 </StarlightPage>

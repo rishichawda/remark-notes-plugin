@@ -26,7 +26,7 @@ test('nav: every group has a label and items with slug and label, no duplicate s
 test('nav: the groups are the site map, in order', () => {
   assert.deepEqual(
     nav.map((g) => g.label),
-    ['Start', 'Guides', 'Notes', 'Looks', 'Reference'],
+    ['Start', 'Frameworks', 'Guides', 'Notes', 'Looks', 'Reference'],
   );
 });
 

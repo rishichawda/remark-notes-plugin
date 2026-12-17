@@ -1,6 +1,9 @@
 ---
 title: Options
 description: Every option of remarkNotes, its type and default, plus the exported types and sanitizer schema.
+head:
+  - tag: title
+    content: remark-notes-plugin options and exports reference
 ---
 
 Every option of the plugin, with its type and default, and the types and schema the package exports.
@@ -50,6 +53,8 @@ Markers are case-insensitive. These aliases resolve to a canonical type, and the
 |---|---|---|
 | default | `remark-notes-plugin` | The plugin. Injects the core stylesheet. |
 | default | `remark-notes-plugin/browser` | The same plugin without style injection and without Node built-ins. |
+| stylesheet | `remark-notes-plugin/styles.css` | The core stylesheet, for when you set `injectStyles: false`. |
+| stylesheet | `remark-notes-plugin/looks/<name>.css` | One opt-in look: `layered`, `marginalia`, `eyebrow`, `band`, `pill`, `neo`, `terminal`, `gradient` or `glass`. |
 | `remarkNotesSanitizeSchema` | both | A `rehype-sanitize` schema. See [Sanitizing](../../guides/sanitizing/). |
 | `RemarkNotesOptions`, `NoteVariant`, `ValidNoteType` | both | Types. |
 

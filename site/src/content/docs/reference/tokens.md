@@ -1,6 +1,9 @@
 ---
 title: Tokens
 description: Every --rn-* custom property in the core stylesheet, where to set it, and what it controls.
+head:
+  - tag: title
+    content: remark-notes-plugin CSS custom properties reference
 ---
 
 Every `--rn-*` custom property in the core stylesheet: the ones you set, the ones the stylesheet sets for each note, and what each controls. Names that start with `--_rn-` are internal and not part of the API.

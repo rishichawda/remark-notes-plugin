@@ -69,7 +69,7 @@ If another layered stylesheet sits ahead of yours, declare the layer order yours
 
 ## Browser support
 
-The stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data). It was tested in Chrome and in WebKit 26. It was not tested in Firefox.
+The stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data).
 
 ## Next steps
 

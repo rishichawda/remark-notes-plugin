@@ -1198,3 +1198,51 @@ table.tbl {
 .doc-body .preview {
   margin-block: var(--space-5);
 }
+
+/* Framework picker on Get started: one card per setup, each a whole link target. */
+.fwgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  margin: var(--space-5) 0;
+  padding: 0;
+}
+.fwcard {
+  position: relative;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+.fwcard:hover,
+.fwcard:focus-within {
+  border-color: var(--ink);
+}
+.fwcard h3 {
+  margin: 0;
+  font: var(--h3-font);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+.fwcard h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.fwcard h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.fwcard p {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Package-manager tabs: space after the tab block so the next paragraph does not touch the code box. */
+.doc-body starlight-tabs {
+  display: block;
+  margin-block: var(--space-4);
+}

@@ -1,0 +1,45 @@
+---
+title: Eleventy
+description: Add remark-notes-plugin to Eleventy with @fec/eleventy-plugin-remark, and write note callouts in your markdown templates.
+head:
+  - tag: title
+    content: Add note callouts to Eleventy with remark-notes-plugin
+---
+
+import NoteExample from '../../../components/NoteExample.astro';
+import PackageInstall from '../../../components/PackageInstall.astro';
+
+Register `remarkNotes` with `@fec/eleventy-plugin-remark`, and every markdown template can use note blockquotes. It works with Eleventy 3 and `@fec/eleventy-plugin-remark` 4.
+
+## Install
+
+<PackageInstall packages="@fec/eleventy-plugin-remark remark-notes-plugin" />
+
+## Add the plugin
+
+```javascript
+// eleventy.config.cjs
+const eleventyRemark = require('@fec/eleventy-plugin-remark')
+const remarkNotes = require('remark-notes-plugin').default
+
+module.exports = function (eleventyConfig) {
+  eleventyConfig.addPlugin(eleventyRemark, {
+    plugins: [remarkNotes],
+  })
+}
+```
+
+The `.default` is required. `require()` of an ESM package returns the module namespace, not the plugin function.
+
+## Write a note
+
+Use the marker in any markdown template:
+
+<NoteExample type="tip" />
+
+The plugin adds its stylesheet to each page, so there is nothing else to import.
+
+## Next steps
+
+- [Choosing a look](../../guides/choosing-a-look/) compares the ten looks and shows how to load one.
+- [Options](../../reference/options/) lists every option.

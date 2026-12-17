@@ -1,6 +1,9 @@
 ---
 title: Upgrading from 2.x
 description: What changes in 3.0 and what to do about each change in your markup, CSS and build.
+head:
+  - tag: title
+    content: Upgrade remark-notes-plugin from 2.x to 3.0
 ---
 
 Version 3.0 changes the markup and the stylesheet. Check each item against your site.
@@ -24,7 +27,7 @@ Version 3.0 changes the markup and the stylesheet. Check each item against your 
 
 - `hast-util-sanitize` is a new runtime dependency.
 - With `rehype-sanitize`, use `remarkNotesSanitizeSchema` and `injectStyles: false`. See [Sanitizing](../../guides/sanitizing/).
-- Astro 7 needs `@astrojs/markdown-remark`. See [Frameworks](../frameworks/).
+- Astro 7 needs `@astrojs/markdown-remark`. See [Astro](../../frameworks/astro/).
 
 ## New options
 
@@ -33,4 +36,4 @@ Version 3.0 changes the markup and the stylesheet. Check each item against your 
 ## Next steps
 
 - [Changelog](../../reference/changelog/) lists every change in 3.0.0.
-- [Quickstart](../quickstart/) runs the new version end to end.
+- [Get started](../get-started/) installs the new version and wires it into your site.

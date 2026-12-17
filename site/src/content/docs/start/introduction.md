@@ -1,6 +1,9 @@
 ---
 title: Introduction
 description: What remark notes does, the six note types, and where to go next.
+head:
+  - tag: title
+    content: remark notes, styled note callouts from markdown blockquotes
 ---
 
 remark notes (the package is `remark-notes-plugin`) is a remark plugin that turns a markdown blockquote with a marker into a styled, accessible note.
@@ -31,7 +34,5 @@ The plugin writes an `<aside role="note">` with a header (icon and title) and a 
 
 ## Next steps
 
-1. [Install](../install/) the package.
-2. Run the [quickstart](../quickstart/).
-3. Wire it into your site with the [frameworks guide](../frameworks/).
-4. Coming from 2.x? Read [Upgrading](../upgrading/).
+1. [Get started](../get-started/): install the package and pick your framework.
+2. Coming from 2.x? Read [Upgrading](../upgrading/).

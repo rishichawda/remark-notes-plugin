@@ -7,20 +7,45 @@
         "label": "Introduction"
       },
       {
-        "slug": "start/install",
-        "label": "Install"
-      },
-      {
-        "slug": "start/quickstart",
-        "label": "Quickstart"
-      },
-      {
-        "slug": "start/frameworks",
-        "label": "Frameworks"
+        "slug": "start/get-started",
+        "label": "Get started"
       },
       {
         "slug": "start/upgrading",
         "label": "Upgrading from 2.x"
+      }
+    ]
+  },
+  {
+    "label": "Frameworks",
+    "items": [
+      {
+        "slug": "frameworks/astro",
+        "label": "Astro"
+      },
+      {
+        "slug": "frameworks/docusaurus",
+        "label": "Docusaurus"
+      },
+      {
+        "slug": "frameworks/nextjs",
+        "label": "Next.js"
+      },
+      {
+        "slug": "frameworks/eleventy",
+        "label": "Eleventy"
+      },
+      {
+        "slug": "frameworks/gatsby",
+        "label": "Gatsby"
+      },
+      {
+        "slug": "frameworks/node",
+        "label": "Node and unified"
+      },
+      {
+        "slug": "frameworks/other-tools",
+        "label": "Other tools"
       }
     ]
   },

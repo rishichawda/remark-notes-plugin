@@ -1,0 +1,27 @@
+---
+// The install command for a list of packages in the four package managers, as tabs. The tabs
+// share one syncKey, so a reader who picks pnpm once sees pnpm on every page.
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
+
+interface Props {
+  packages: string;
+}
+
+const { packages } = Astro.props;
+const commands = [
+  ['npm', `npm install ${packages}`],
+  ['pnpm', `pnpm add ${packages}`],
+  ['yarn', `yarn add ${packages}`],
+  ['bun', `bun add ${packages}`],
+] as const;
+---
+
+<Tabs syncKey="package-manager">
+  {
+    commands.map(([label, command]) => (
+      <TabItem label={label}>
+        <Code code={command} lang="sh" />
+      </TabItem>
+    ))
+  }
+</Tabs>

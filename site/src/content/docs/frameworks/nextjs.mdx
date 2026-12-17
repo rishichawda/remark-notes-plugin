@@ -1,0 +1,80 @@
+---
+title: Next.js
+description: Add remark-notes-plugin to Fumadocs or Nextra on Next.js through their MDX remark plugin options, and write note callouts in your docs.
+head:
+  - tag: title
+    content: Add note callouts to Fumadocs and Nextra with remark-notes-plugin
+---
+
+import NoteExample from '../../../components/NoteExample.astro';
+import PackageInstall from '../../../components/PackageInstall.astro';
+
+Next.js docs sites run markdown through a docs framework, and each framework takes remark plugins in its own option. This page covers Fumadocs and Nextra. Both work with Next.js 16.
+
+## Install
+
+<PackageInstall packages="remark-notes-plugin" />
+
+## Fumadocs
+
+In the project that `create-fumadocs-app` generates, pass the plugin to `mdxOptions.remarkPlugins` in `defineDocs`:
+
+```typescript
+// lib/source.ts
+import { defineDocs } from 'fumadocs-mdx/macro'
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema'
+import remarkNotes from 'remark-notes-plugin'
+
+export const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    schema: pageSchema,
+    mdxOptions: { remarkPlugins: [remarkNotes] },
+  },
+  meta: {
+    schema: metaSchema,
+  },
+})
+```
+
+This follows Fumadocs 17 with `fumadocs-mdx` 16. Other versions of `fumadocs-mdx` import `defineDocs` from a different path, so match the import your project already has.
+
+## Nextra
+
+Pass the plugin to `mdxOptions.remarkPlugins` in `nextra()`:
+
+```javascript
+// next.config.mjs
+import nextra from 'nextra'
+import remarkNotes from 'remark-notes-plugin'
+
+const withNextra = nextra({
+  mdxOptions: { remarkPlugins: [remarkNotes] },
+})
+
+export default withNextra({})
+```
+
+Nextra 4 on Next.js 16 needs webpack for this option. Turbopack, the Next.js 16 default, rejects a plugin passed as a function. Run both commands with the flag:
+
+```json
+{
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack"
+  }
+}
+```
+
+## Write a note
+
+Use the marker in any MDX page:
+
+<NoteExample type="tip" />
+
+The plugin adds its stylesheet to each page, so there is nothing else to import.
+
+## Next steps
+
+- [Choosing a look](../../guides/choosing-a-look/) compares the ten looks and shows how to load one.
+- [Options](../../reference/options/) lists every option.
