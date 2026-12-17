@@ -13,7 +13,9 @@ Pass `remarkNotes` to `gatsby-plugin-mdx` in `mdxOptions.remarkPlugins`, and eve
 
 ## Install
 
-<PackageInstall packages="gatsby-plugin-mdx gatsby-source-filesystem remark-notes-plugin" />
+<PackageInstall packages="gatsby-plugin-mdx gatsby-source-filesystem @mdx-js/react@2 remark-notes-plugin" />
+
+`gatsby-plugin-mdx` 5 has peer dependencies on `gatsby` 5, React 18 or 19, and `@mdx-js/react` 2. A Gatsby 5 site already has the first two.
 
 ## Add the plugin
 

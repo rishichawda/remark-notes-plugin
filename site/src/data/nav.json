@@ -71,6 +71,10 @@
       {
         "slug": "guides/accessibility",
         "label": "Accessibility"
+      },
+      {
+        "slug": "guides/troubleshooting",
+        "label": "Troubleshooting"
       }
     ]
   },
