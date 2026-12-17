@@ -62,7 +62,7 @@ See [Upgrading from 2.x](https://rishichawda.github.io/remark-notes-plugin/start
 * update docusaurus pages by @rishichawda in https://github.com/rishichawda/remark-notes-plugin/pull/4
   - docusaurus was not using the plugin from main. updated the configuration. this also validated the plugin for mdx processors.
 
-**Full Changelog**: https://github.com/rishichawda/remark-notes-plugin/compare/1.0.2...v2.0.0
+**Full Changelog**: https://github.com/rishichawda/remark-notes-plugin/compare/1.0.2...2.0.0
 
 ## 1.0.2 - 2025-04-16
 
