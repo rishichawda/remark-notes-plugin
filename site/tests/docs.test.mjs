@@ -1,0 +1,125 @@
+// Tests for the docs pages under src/content/docs. The expected lists (options, tokens,
+// parts) are read from the plugin's own source files at test time, so a page cannot fall
+// behind the code. The nav test reads the built site (`yarn test` builds it first).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const siteDir = fileURLToPath(new URL('..', import.meta.url));
+const rootDir = join(siteDir, '..');
+const docsDir = join(siteDir, 'src/content/docs');
+const OUT_DIR = 'dist';
+const nav = JSON.parse(readFileSync(new URL('../src/data/nav.json', import.meta.url), 'utf8'));
+
+const readPage = (slug) => {
+  const file = join(docsDir, `${slug}.md`);
+  assert.ok(existsSync(file), `page is missing: src/content/docs/${slug}.md`);
+  return readFileSync(file, 'utf8');
+};
+
+function mdFiles(dir) {
+  const found = [];
+  if (!existsSync(dir)) return found;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...mdFiles(full));
+    else if (/\.mdx?$/.test(entry.name)) found.push(full);
+  }
+  return found;
+}
+
+/** Property names of `interface RemarkNotesOptions` in lib/types/options.ts. */
+function optionNames() {
+  const src = readFileSync(join(rootDir, 'lib/types/options.ts'), 'utf8');
+  const body = src.match(/export interface RemarkNotesOptions \{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(body, 'found interface RemarkNotesOptions');
+  // A property sits at the interface's own indent (4 spaces); doc comments and examples are indented deeper or start with `*`.
+  const names = [...body.matchAll(/^ {4}(\w+)\??:/gm)].map((m) => m[1]);
+  assert.ok(names.length >= 5, `parsed ${names.length} option names`);
+  return names;
+}
+
+/** Public `--rn-*` tokens named in styles.css (the private `--_rn-*` twins do not match). */
+function publicTokens() {
+  const css = readFileSync(join(rootDir, 'styles.css'), 'utf8');
+  const names = new Set([...css.matchAll(/(?<![\w-])(--rn-[a-z]+(?:-[a-z]+)*)/g)].map((m) => m[1]));
+  assert.ok(names.size >= 15, `parsed ${names.size} tokens`);
+  return [...names].sort();
+}
+
+/** Values of `data-remark-part` the plugin writes (node-structure.ts) and the CSS selects. */
+function partNames() {
+  const sources = ['lib/node-structure.ts', 'styles.css', ...readdirSync(join(rootDir, 'looks')).map((f) => `looks/${f}`)];
+  const names = new Set();
+  for (const file of sources) {
+    const text = readFileSync(join(rootDir, file), 'utf8');
+    for (const m of text.matchAll(/data-remark-part="(\w+)"/g)) names.add(m[1]);
+    for (const m of text.matchAll(/dataRemarkPart:\s*'(\w+)'/g)) names.add(m[1]);
+  }
+  assert.ok(names.size >= 4, `parsed ${names.size} parts`);
+  return [...names].sort();
+}
+
+test('docs: every option in RemarkNotesOptions appears in reference/options', () => {
+  const page = readPage('reference/options');
+  for (const name of optionNames()) {
+    assert.ok(page.includes(`\`${name}\``), `reference/options does not mention \`${name}\``);
+  }
+});
+
+test('docs: every public --rn-* token in styles.css appears in reference/tokens', () => {
+  const page = readPage('reference/tokens');
+  for (const name of publicTokens()) {
+    assert.ok(page.includes(`\`${name}\``), `reference/tokens does not mention \`${name}\``);
+  }
+});
+
+test('docs: every data-remark-part value appears in reference/parts', () => {
+  const page = readPage('reference/parts');
+  for (const name of partNames()) {
+    assert.ok(page.includes(`\`${name}\``), `reference/parts does not mention \`${name}\``);
+  }
+});
+
+test('docs: every nav.json link resolves to a built page', () => {
+  for (const group of nav) {
+    for (const { slug } of group.items) {
+      const file = join(siteDir, OUT_DIR, ...slug.split('/'), 'index.html');
+      assert.ok(existsSync(file), `${group.label}: ${slug} was not built`);
+    }
+  }
+});
+
+test('docs: no tracked page mentions local or private paths', () => {
+  // '.astro' is the local cache dir; a bare '.astro' would also match Astro's public domain names.
+  const banned = ['/Users', '.astro'];
+  const files = mdFiles(docsDir);
+  assert.ok(files.length > 0, 'there are docs pages to scan');
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8');
+    for (const word of banned) {
+      assert.ok(!text.includes(word), `${relative(siteDir, file)} mentions ${word}`);
+    }
+  }
+});
+
+test('docs: every page has a title and description', () => {
+  const files = mdFiles(docsDir);
+  assert.ok(files.length > 0, 'there are docs pages');
+  for (const file of files) {
+    const front = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1];
+    assert.ok(front, `${relative(siteDir, file)} has frontmatter`);
+    assert.match(front, /^title:\s*\S/m, `${relative(siteDir, file)} has a title`);
+    assert.match(front, /^description:\s*\S/m, `${relative(siteDir, file)} has a description`);
+  }
+});
+
+test('docs: every nav.json page for Start, Guides and Reference has a source file', () => {
+  const owned = nav.filter((group) => ['Start', 'Guides', 'Reference'].includes(group.label));
+  assert.equal(owned.length, 3);
+  for (const group of owned) {
+    for (const { slug } of group.items) readPage(slug);
+  }
+});

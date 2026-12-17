@@ -1,0 +1,33 @@
+---
+title: Introduction
+description: What remark notes does, the six note types, and where to go next.
+---
+
+remark notes (the package is `remark-notes-plugin`) is a remark plugin. It turns a markdown blockquote that starts with a marker into a styled note:
+
+```markdown
+> [!tip] Pro tip
+> Put the marker on the first line of a blockquote. Text after it becomes the title.
+```
+
+> [!tip] Pro tip
+> This note on the page was made by the plugin from the markdown above.
+
+The plugin writes an `<aside role="note">` with a header (icon and title) and a content area. The default stylesheet gives it light and dark colors. Nine more looks ship as opt-in stylesheets.
+
+## What you get
+
+- Six note types: `note`, `tip`, `important`, `warning`, `quote` and `bonus`, with aliases such as `info`, `hint` and `danger`.
+- An inline title: the text after the marker on the same line.
+- Ten looks, set with the `variant` option. See the [looks gallery](../../looks/).
+- Light and dark colors that follow the OS preference or your site's theme hook.
+- CSS custom properties for theming, in a cascade layer at zero specificity so your own rules win.
+- A sanitizer schema for sites that run `rehype-sanitize`.
+- A browser-safe entry, `remark-notes-plugin/browser`, that never injects styles.
+
+## Where to go next
+
+1. [Install](../install/) the package.
+2. Run the [quickstart](../quickstart/).
+3. Wire it into your site with the [frameworks guide](../frameworks/).
+4. Coming from 2.x? Read [Upgrading](../upgrading/).

@@ -1,0 +1,70 @@
+---
+title: Theming and tokens
+description: Choose a look, change colors with --rn-* custom properties, and follow your site's light and dark mode.
+---
+
+## Choose a look
+
+The core stylesheet is the default look, `tint`. Nine more ship as opt-in files. Set the option and import the file next to the core stylesheet:
+
+```javascript
+unified().use(remarkNotes, { variant: 'band' })
+```
+
+```javascript
+import 'remark-notes-plugin/styles.css' // only when injectStyles is false
+import 'remark-notes-plugin/looks/band.css'
+```
+
+Without a look's stylesheet, `data-variant` has no visual effect. Looks are never injected for you. Browse them in the [looks gallery](../../looks/).
+
+A few looks have a requirement:
+
+- `layered`, `eyebrow`, `neo` and `gradient` fill the note with `--rn-surface`, so set it to your page background if that is not white (light) or `#1b1b1f` (dark).
+- `neo` draws its border in `--rn-ink`.
+- `glass` is made for a note that sits over an image or a gradient.
+- The `eyebrow` watermark always draws the built-in icon, even with a custom `icons` option.
+
+## Change colors
+
+The stylesheet reads five custom properties and never sets them, so a value on any ancestor (`:root`, a prose wrapper) or on a note applies to every note.
+
+```css
+:root {
+  --rn-rule: #0b7285;
+  --rn-text: #0a5461;
+}
+```
+
+To theme one type, set the per-type tokens on the note itself. A value set on an ancestor is shadowed by the note's own per-type tokens, so target the note:
+
+```css
+[data-remark-note="tip"] {
+  --rn-light-rule: #2f9e44;
+  --rn-light-text: #237032;
+}
+```
+
+The full list is on the [tokens reference](../../reference/tokens/).
+
+## Light and dark
+
+Each note sets `color-scheme` from, in order: the OS preference (`prefers-color-scheme`), then `data-theme="dark"` or a `dark` class on any ancestor, then `data-theme="light"` on an ancestor as an explicit light override. The palettes use `light-dark()`, so the same tokens carry both schemes.
+
+If your site's toggle sets something else, such as `data-mode`, set the scheme yourself:
+
+```css
+[data-mode='dark'] [data-remark-note] {
+  color-scheme: dark;
+}
+```
+
+## Override with your own CSS
+
+All rules sit in `@layer remark-notes`, and every selector is wrapped in `:where()`, so a plain selector in your own CSS wins without `!important`. Style the markup through the data attributes: `[data-remark-note]`, `[data-remark-note="tip"]` and `[data-remark-part="title"]`. See [Parts](../../reference/parts/).
+
+If another layered stylesheet sits ahead of yours, declare the layer order yourself: `@layer base, remark-notes, overrides;`.
+
+## Browser support
+
+The stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data). It was tested in Chrome and in WebKit 26. It was not tested in Firefox.
