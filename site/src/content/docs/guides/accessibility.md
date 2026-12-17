@@ -4,6 +4,7 @@ description: The roles, contrast, forced-colors, print and motion behavior of a 
 ---
 
 A note says what it is through its markup, not through color alone. This page lists the roles, contrast ratios and mode behavior that were measured, and what was not tested.
+
 ## Markup
 
 A note is an `<aside role="note">`. A plain `<aside>` exposes an unnamed `complementary` landmark in Chrome's accessibility tree. `role="note"` removes that landmark. The visible title labels the note, and the plugin does not use `role="alert"`, which is for content that changes while the page is open.

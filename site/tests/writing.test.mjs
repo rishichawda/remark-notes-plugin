@@ -92,3 +92,19 @@ test('writing: Start and Guides pages end with a "Next steps" section that links
     assert.ok(blocks.slice(index + 1).every((b) => !/^## /.test(b)), `${name}: "Next steps" is not the last section`);
   }
 });
+
+test('writing: a heading or code fence never touches the paragraph above it', () => {
+  for (const file of files(docsDir)) {
+    const lines = readFileSync(file, 'utf8').split('\n');
+    let fenced = false;
+    lines.forEach((line, i) => {
+      if (/^```/.test(line)) {
+        if (!fenced && i > 0 && lines[i - 1].trim() !== '' && !/^(\s|[-*|>]|\d+\.)/.test(lines[i - 1])) assert.fail(`${relative(docsDir, file)}:${i + 1}: code fence directly under text`);
+        fenced = !fenced;
+        return;
+      }
+      if (fenced) return;
+      if (/^#{2,4} /.test(line) && i > 0 && lines[i - 1].trim() !== '') assert.fail(`${relative(docsDir, file)}:${i + 1}: heading directly under text`);
+    });
+  }
+});

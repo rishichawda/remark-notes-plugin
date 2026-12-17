@@ -4,6 +4,7 @@ description: Install remark-notes-plugin and see what the package contains.
 ---
 
 Install the package with npm. It is ESM, ships its own TypeScript types and was tested on Node.js 22 and 24.
+
 ```bash
 npm install remark-notes-plugin
 ```

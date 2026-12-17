@@ -4,6 +4,7 @@ description: What changed in remark-notes-plugin 3.0.0, which is not released ye
 ---
 
 Every change to remark-notes-plugin, newest first. Version 3.0.0 is not released yet.
+
 ## 3.0.0 (not released)
 
 Breaking changes. See [Upgrading from 2.x](../../start/upgrading/) for what to do about each.

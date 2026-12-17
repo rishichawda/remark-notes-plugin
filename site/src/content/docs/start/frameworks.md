@@ -3,7 +3,7 @@ title: Frameworks
 description: Add remark-notes-plugin to unified, Docusaurus, Astro, Next.js and Eleventy, and what was and was not checked for each.
 ---
 
-Each section says what was built to check it. A setup marked "not checked" is a description of how the framework takes remark plugins, not something that was run. Firefox and screen readers were not part of any check.
+Add the plugin to the markdown pipeline of your framework. Each section gives the setup and says what was built to check it. A setup marked "not checked" describes how the framework takes remark plugins and was not run. Firefox and screen readers were not part of any check.
 
 ## unified
 
@@ -65,22 +65,25 @@ Checked: a Docusaurus 3.10 build with the plugin passed through `docs.remarkPlug
 
 ## Next.js
 
-Fumadocs 17 (`fumadocs-mdx` 16) on Next.js 16.5 built with the plugin when it was given through the `mdxOptions.remarkPlugins` of the docs collection. The snippet below shows that option path. It was not built in exactly this form.
+Next.js has no markdown pipeline of its own here, so the setup depends on your docs framework. Two were built: Fumadocs and Nextra. Where you process markdown yourself, for example in a server component, use the [unified](#unified) setup.
+
+### Fumadocs
+
+Give the plugin to the docs collection through `mdxOptions.remarkPlugins`. In `fumadocs-mdx` 16.1.4, `defineDocs` comes from `fumadocs-mdx/macro`:
 
 ```javascript
 import remarkNotes from 'remark-notes-plugin'
 
-// In the call to defineDocs, which fumadocs-mdx 16.1.4 exports from 'fumadocs-mdx/macro':
 defineDocs({
   docs: { mdxOptions: { remarkPlugins: [remarkNotes] } },
 })
 ```
 
-The Fumadocs and Nextra builds ran against a pre-release build of 3.0 and were not repeated with the final package.
+Checked: Fumadocs 17 (`fumadocs-mdx` 16) on Next.js 16.5, a real build with the plugin given through that option. The snippet is a fragment and was not built in exactly this form.
 
-Checked with Nextra 4.6 only on Next.js 15.5 with `zod@4.1.12` pinned. With the then-current `zod@4.6.7` the Nextra layout failed to render with and without this plugin. Nextra on Next.js 16.5 with the pin was not tested.
+### Nextra
 
-The option path below was built; the file was not built in exactly this form.
+Give the plugin to `nextra()` through `mdxOptions.remarkPlugins`:
 
 ```javascript
 // next.config.mjs
@@ -94,7 +97,9 @@ const withNextra = nextra({
 export default withNextra({})
 ```
 
-Not checked: `@next/mdx` and the other Next.js MDX setups. Where you process markdown yourself, for example in a server component, the [unified](#unified) setup applies.
+Checked: Nextra 4.6 on Next.js 15.5 with `zod@4.1.12` pinned, a real build with the plugin given through that option. With `zod@4.6.7`, the then-current release, the Nextra layout failed to render with and without this plugin. Nextra on Next.js 16.5 with the pin was not tested. The file was not built in exactly this form.
+
+The Fumadocs and Nextra builds ran against a pre-release build of 3.0 and were not repeated with the final package. Not checked: `@next/mdx` and the other Next.js MDX setups.
 
 ## Eleventy
 

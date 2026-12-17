@@ -3,7 +3,7 @@ title: Quickstart
 description: Turn a markdown string into HTML with a note in it, using unified.
 ---
 
-Turn a markdown string into HTML that contains a note, using unified.
+Turn a markdown string into HTML that contains a note, using unified. You need Node.js 22 or later and a project that runs ES modules (a `.mjs` file, or `"type": "module"` in `package.json`).
 
 ## Install the packages
 
@@ -14,6 +14,8 @@ npm install unified remark-parse remark-rehype rehype-stringify remark-notes-plu
 ```
 
 ## Run the plugin
+
+Save this as `notes.mjs` and run `node notes.mjs`:
 
 ```javascript
 import { unified } from 'unified'
@@ -32,6 +34,9 @@ const file = await unified()
 console.log(String(file))
 ```
 
+> [!important] Order matters
+> `remarkNotes` must run after `remarkParse` and before `remarkRehype`.
+
 ## Read the output
 
 The output starts with a `<style>` element holding the default stylesheet, followed by the note:
@@ -48,8 +53,7 @@ The output starts with a `<style>` element holding the default stylesheet, follo
 </aside>
 ```
 
-> [!important] Order matters
-> `remarkNotes` must run after `remarkParse` and before `remarkRehype`.
+The `<style>` element is added once per document. To load the stylesheet yourself, see [Sanitizing](../../guides/sanitizing/).
 
 ## Note types
 

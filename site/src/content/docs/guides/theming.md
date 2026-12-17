@@ -4,6 +4,7 @@ description: Choose a look, change colors with --rn-* custom properties, and fol
 ---
 
 Change how notes look without touching the markup: pick a look, recolor with `--rn-*` custom properties, and follow your site's light and dark mode.
+
 ## Choose a look
 
 The core stylesheet is the default look, `tint`. Nine more ship as opt-in files. Set the option and import the file next to the core stylesheet:

@@ -4,6 +4,7 @@ description: Write inline titles, set default titles per type for translation, a
 ---
 
 Control the text and the icon at the top of a note: write a title inline, change the default titles (for translation, say), or replace or remove the icons.
+
 ## Inline titles
 
 The text after the marker on the same line is the title:
