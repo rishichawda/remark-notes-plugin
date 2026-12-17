@@ -32,3 +32,8 @@ Fixed:
 
 - The injected stylesheet could read as the text `undefined` when a loader such as jiti wrapped the module.
 - The core stylesheet is now injected into every document. A processor reused across documents used to inject it into the first only.
+
+## Related
+
+- [Upgrading from 2.x](../../start/upgrading/) says what to do about each breaking change.
+- [Options](../options/) lists the options added in 3.0.0.

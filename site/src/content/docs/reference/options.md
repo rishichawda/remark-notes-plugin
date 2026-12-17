@@ -52,3 +52,9 @@ Markers are case-insensitive. These aliases resolve to a canonical type, and the
 | default | `remark-notes-plugin/browser` | The same plugin without style injection and without Node built-ins. |
 | `remarkNotesSanitizeSchema` | both | A `rehype-sanitize` schema. See [Sanitizing](../../guides/sanitizing/). |
 | `RemarkNotesOptions`, `NoteVariant`, `ValidNoteType` | both | Types. |
+
+## Related
+
+- [Titles and icons](../../guides/titles-and-icons/) shows `titles` and `icons` at work.
+- [Choosing a look](../../guides/choosing-a-look/) explains `variant`.
+- [Sanitizing](../../guides/sanitizing/) explains `injectStyles: false` and the exported schema.

@@ -3,7 +3,7 @@ title: Tokens
 description: Every --rn-* custom property in the core stylesheet, where to set it, and what it controls.
 ---
 
-Tokens are CSS custom properties. Names that start with `--_rn-` are internal and not part of the API.
+Every `--rn-*` custom property in the core stylesheet: the ones you set, the ones the stylesheet sets for each note, and what each controls. Names that start with `--_rn-` are internal and not part of the API.
 
 ## Host inputs
 
@@ -53,3 +53,9 @@ Set on each note by the stylesheet. Override them in a rule that targets the not
 | `--rn-icon-cap` | Icon stroke line cap. | `round` |
 | `--rn-icon-join` | Icon stroke line join. | `round` |
 | `--rn-icon-body-fill` | Fill of the icon outline (the `body` path). | `--rn-text` at 16% |
+
+## Related
+
+- [Theming and tokens](../../guides/theming/) shows where to set them, with examples.
+- [Parts and data attributes](../parts/) lists the selectors a token applies to.
+- Each [look page](../../looks/tint/) lists the tokens that look reads and sets.

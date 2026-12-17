@@ -5,7 +5,7 @@ description: The markup of a note, the data attributes that style it, and the cl
 
 import Anatomy from '../../../components/Anatomy.astro';
 
-The markup a note produces, the data attributes that style it, and the class names the plugin writes.
+Every note is the same small tree of elements, whatever its type or look. This page shows the tree, the data attributes your CSS can select, and the class names the plugin writes.
 
 ## Markup
 
@@ -55,3 +55,9 @@ Each note also carries class names for your own CSS: `remark-note` and `remark-n
 ```
 
 Your rule needs no extra specificity: the plugin's rules have none.
+
+## Related
+
+- [Tokens](../tokens/) lists the custom properties that style these parts.
+- [Theming and tokens](../../guides/theming/) shows how to override the styles with your own CSS.
+- [Accessibility](../../guides/accessibility/) explains the `role` and the hidden icon.
