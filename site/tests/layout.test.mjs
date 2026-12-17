@@ -93,3 +93,38 @@ test('layout: at 390px the page title is on the first screen and the menu is fol
   assert.equal(await page.evaluate(() => document.querySelector('.side-menu').open), true, 'the menu opens on press');
   await context.close();
 });
+
+test('layout: the home page keeps its full width and the hero lead sits clear of the heading', async () => {
+  const { page, context } = await open('/', { width: 1280, height: 900 });
+  const facts = await page.evaluate(() => {
+    const h1 = document.querySelector('.hero h1');
+    const lede = h1.nextElementSibling;
+    return {
+      gap: lede.getBoundingClientRect().top - h1.getBoundingClientRect().bottom,
+      wrap: document.querySelector('.hero .wrap').getBoundingClientRect().width,
+      lookColumns: getComputedStyle(document.querySelector('.lookgrid')).gridTemplateColumns.split(' ').length,
+      noteMargin: getComputedStyle(document.querySelector('.sec aside[data-remark-note]')).marginTop,
+    };
+  });
+  assert.ok(facts.gap >= 24, `the lead is only ${facts.gap}px below the heading, so the underline runs through it`);
+  assert.ok(facts.wrap >= 1100, `the home column is ${facts.wrap}px wide, not the full 1180px`);
+  assert.equal(facts.lookColumns, 3, 'the looks grid has three columns at 1280px');
+  assert.equal(facts.noteMargin, '0px', 'docs prose margins must not reach the notes on the home page');
+  await context.close();
+});
+
+test('layout: a notes page keeps one reading column and a styled code box', async () => {
+  const { page, context } = await open('/notes/tip/', { width: 1280, height: 900 });
+  const facts = await page.evaluate(() => {
+    const box = document.querySelector('.copycode');
+    return {
+      doc: document.querySelector('.doc').getBoundingClientRect().width,
+      boxBackground: getComputedStyle(box).backgroundColor,
+      boxRadius: getComputedStyle(box).borderTopLeftRadius,
+    };
+  });
+  assert.ok(facts.doc <= 46 * 16 + 1, `the reading column is ${facts.doc}px, wider than 46rem`);
+  assert.notEqual(facts.boxBackground, 'rgba(0, 0, 0, 0)', 'the code box has a background');
+  assert.notEqual(facts.boxRadius, '0px', 'the code box has rounded corners');
+  await context.close();
+});
