@@ -69,3 +69,19 @@ test('remark-notes: data-variant appears only when the variant option is set', a
   assert.ok(!without.includes('data-variant'))
   assert.equal(firstElement(withVariant, 'aside').properties.dataVariant, 'band')
 })
+
+test('remark-notes: every mdast node the plugin writes has a children array, so tree walkers that read children.length do not crash', () => {
+  const processor = unified().use(remarkParse).use(remarkNotes, { injectStyles: false })
+  const tree: any = processor.runSync(processor.parse('> [!tip] Pro tip\n> Body'))
+
+  const missing: string[] = []
+  const walk = (node: any, path: string) => {
+    if (node.type === 'paragraph' && !Array.isArray(node.children)) {
+      missing.push(`${path} (${node.data?.hName ?? 'paragraph'})`)
+    }
+    for (const [i, child] of (node.children ?? []).entries()) walk(child, `${path}/${child.type}[${i}]`)
+  }
+  walk(tree, 'root')
+
+  assert.deepEqual(missing, [], 'paragraph nodes without children')
+})

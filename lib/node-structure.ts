@@ -65,6 +65,8 @@ export function createNoteStructure({
       },
       hChildren: [icon]  // Embed hast node directly
     },
+    // mdast paragraphs always have children; walkers such as remark-unwrap-images read children.length
+    children: []
   }
 
   // Create title span
