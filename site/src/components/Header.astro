@@ -1,0 +1,29 @@
+---
+// Replaces Starlight's header with the board's nav: brand, the four section links, and on the
+// right search, the theme button and GitHub. Search is Starlight's own (Pagefind); the board
+// draws no search, so it is shaped like the other icon buttons (see site.css).
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(base, '');
+const links = [
+  { label: 'Docs', href: `${base}/start/introduction/`, current: path !== '/' },
+  { label: 'Playground', href: `${base}/#try`, current: false },
+];
+---
+
+<div class="nav">
+  <SiteTitle />
+  <nav class="nav-links" aria-label="Main">
+    {links.map((link) => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}
+  </nav>
+  <div class="nav-r">
+    <Search />
+    <ThemeSelect />
+    <a class="iconbtn" href="https://github.com/rishichawda/remark-notes-plugin" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C7 2.4 6 2.7 6 2.7a4.2 4.2 0 0 0-.1 3.1A4.5 4.5 0 0 0 4.7 8.9c0 4.5 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V21"></path></svg>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+---
+// Replaces Starlight's right column: the board's "On this page" list. It skips the
+// overview entry Starlight adds, and marks the section in view with aria-current.
+const { toc } = Astro.locals.starlightRoute;
+const items = (toc?.items ?? []).filter((item) => item.slug !== '_top');
+---
+
+{
+  items.length > 0 && (
+    <>
+      <p class="toc-h">On this page</p>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <a href={`#${item.slug}`}>{item.text}</a>
+            {item.children.length > 0 && (
+              <ul>
+                {item.children.map((child) => (
+                  <li>
+                    <a href={`#${child.slug}`}>{child.text}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]')];
+  const targets = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+  const mark = () => {
+    let current = targets[0];
+    for (const target of targets) if (target.getBoundingClientRect().top <= 120) current = target;
+    for (const link of links) link.toggleAttribute('aria-current', false);
+    const active = links.find((link) => current && decodeURIComponent(link.hash.slice(1)) === current.id);
+    active?.setAttribute('aria-current', 'true');
+  };
+  if (links.length > 0) {
+    mark();
+    addEventListener('scroll', mark, { passive: true });
+  }
+</script>

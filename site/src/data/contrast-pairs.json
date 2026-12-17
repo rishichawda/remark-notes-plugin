@@ -30,12 +30,6 @@
     "label": "body text over the dotted background"
   },
   {
-    "fg": "--site-muted",
-    "bg": "--site-dot",
-    "scheme": "light",
-    "label": "muted text over the dotted background"
-  },
-  {
     "fg": "--site-accent",
     "bg": "--site-page",
     "scheme": "light",
@@ -54,12 +48,6 @@
     "bg": "--site-page",
     "scheme": "light",
     "label": "note hue as text on page"
-  },
-  {
-    "fg": "--site-note",
-    "bg": "--site-dot",
-    "scheme": "light",
-    "label": "note hue as text over the dotted background"
   },
   {
     "fg": "--site-note-on-rule",
@@ -81,12 +69,6 @@
     "label": "tip hue as text on page"
   },
   {
-    "fg": "--site-tip",
-    "bg": "--site-dot",
-    "scheme": "light",
-    "label": "tip hue as text over the dotted background"
-  },
-  {
     "fg": "--site-tip-on-rule",
     "bg": "--site-tip-rule",
     "scheme": "light",
@@ -104,12 +86,6 @@
     "bg": "--site-page",
     "scheme": "light",
     "label": "important hue as text on page"
-  },
-  {
-    "fg": "--site-important",
-    "bg": "--site-dot",
-    "scheme": "light",
-    "label": "important hue as text over the dotted background"
   },
   {
     "fg": "--site-important-on-rule",
@@ -131,12 +107,6 @@
     "label": "warning hue as text on page"
   },
   {
-    "fg": "--site-warning",
-    "bg": "--site-dot",
-    "scheme": "light",
-    "label": "warning hue as text over the dotted background"
-  },
-  {
     "fg": "--site-warning-on-rule",
     "bg": "--site-warning-rule",
     "scheme": "light",
@@ -156,12 +126,6 @@
     "label": "quote hue as text on page"
   },
   {
-    "fg": "--site-quote",
-    "bg": "--site-dot",
-    "scheme": "light",
-    "label": "quote hue as text over the dotted background"
-  },
-  {
     "fg": "--site-quote-on-rule",
     "bg": "--site-quote-rule",
     "scheme": "light",
@@ -179,12 +143,6 @@
     "bg": "--site-page",
     "scheme": "light",
     "label": "bonus hue as text on page"
-  },
-  {
-    "fg": "--site-bonus",
-    "bg": "--site-dot",
-    "scheme": "light",
-    "label": "bonus hue as text over the dotted background"
   },
   {
     "fg": "--site-bonus-on-rule",
@@ -396,39 +354,6 @@
     },
     "scheme": "light",
     "label": "muted text on the bonus note fill"
-  },
-  {
-    "fg": "--site-accent",
-    "bg": {
-      "kind": "mix",
-      "color": "--site-accent",
-      "over": "--site-page",
-      "amount": "--site-accent-low-mix"
-    },
-    "scheme": "light",
-    "label": "accent text on Starlight soft accent surface (accent-low)"
-  },
-  {
-    "fg": "--site-text",
-    "bg": {
-      "kind": "mix",
-      "color": "--site-text",
-      "over": "--site-page",
-      "amount": "--site-code-mix"
-    },
-    "scheme": "light",
-    "label": "body text on inline code surface"
-  },
-  {
-    "fg": "--site-muted",
-    "bg": {
-      "kind": "mix",
-      "color": "--site-text",
-      "over": "--site-page",
-      "amount": "--site-code-mix"
-    },
-    "scheme": "light",
-    "label": "muted text on inline code surface"
   },
   {
     "fg": "--site-text",
@@ -461,12 +386,6 @@
     "label": "body text over the dotted background"
   },
   {
-    "fg": "--site-muted",
-    "bg": "--site-dot",
-    "scheme": "dark",
-    "label": "muted text over the dotted background"
-  },
-  {
     "fg": "--site-accent",
     "bg": "--site-page",
     "scheme": "dark",
@@ -485,12 +404,6 @@
     "bg": "--site-page",
     "scheme": "dark",
     "label": "note hue as text on page"
-  },
-  {
-    "fg": "--site-note",
-    "bg": "--site-dot",
-    "scheme": "dark",
-    "label": "note hue as text over the dotted background"
   },
   {
     "fg": "--site-note-on-rule",
@@ -512,12 +425,6 @@
     "label": "tip hue as text on page"
   },
   {
-    "fg": "--site-tip",
-    "bg": "--site-dot",
-    "scheme": "dark",
-    "label": "tip hue as text over the dotted background"
-  },
-  {
     "fg": "--site-tip-on-rule",
     "bg": "--site-tip-rule",
     "scheme": "dark",
@@ -535,12 +442,6 @@
     "bg": "--site-page",
     "scheme": "dark",
     "label": "important hue as text on page"
-  },
-  {
-    "fg": "--site-important",
-    "bg": "--site-dot",
-    "scheme": "dark",
-    "label": "important hue as text over the dotted background"
   },
   {
     "fg": "--site-important-on-rule",
@@ -562,12 +463,6 @@
     "label": "warning hue as text on page"
   },
   {
-    "fg": "--site-warning",
-    "bg": "--site-dot",
-    "scheme": "dark",
-    "label": "warning hue as text over the dotted background"
-  },
-  {
     "fg": "--site-warning-on-rule",
     "bg": "--site-warning-rule",
     "scheme": "dark",
@@ -587,12 +482,6 @@
     "label": "quote hue as text on page"
   },
   {
-    "fg": "--site-quote",
-    "bg": "--site-dot",
-    "scheme": "dark",
-    "label": "quote hue as text over the dotted background"
-  },
-  {
     "fg": "--site-quote-on-rule",
     "bg": "--site-quote-rule",
     "scheme": "dark",
@@ -610,12 +499,6 @@
     "bg": "--site-page",
     "scheme": "dark",
     "label": "bonus hue as text on page"
-  },
-  {
-    "fg": "--site-bonus",
-    "bg": "--site-dot",
-    "scheme": "dark",
-    "label": "bonus hue as text over the dotted background"
   },
   {
     "fg": "--site-bonus-on-rule",
@@ -829,36 +712,99 @@
     "label": "muted text on the bonus note fill"
   },
   {
-    "fg": "--site-accent",
-    "bg": {
-      "kind": "mix",
-      "color": "--site-accent",
-      "over": "--site-page",
-      "amount": "--site-accent-low-mix"
-    },
-    "scheme": "dark",
-    "label": "accent text on Starlight soft accent surface (accent-low)"
+    "fg": "--site-accent-text",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "link text on page"
   },
   {
     "fg": "--site-text",
-    "bg": {
-      "kind": "mix",
-      "color": "--site-text",
-      "over": "--site-page",
-      "amount": "--site-code-mix"
-    },
-    "scheme": "dark",
-    "label": "body text on inline code surface"
+    "bg": "--site-chip",
+    "scheme": "light",
+    "label": "body text on chip and inline code surface"
   },
   {
     "fg": "--site-muted",
-    "bg": {
-      "kind": "mix",
-      "color": "--site-text",
-      "over": "--site-page",
-      "amount": "--site-code-mix"
-    },
+    "bg": "--site-chip",
+    "scheme": "light",
+    "label": "muted text on chip and inline code surface"
+  },
+  {
+    "fg": "--site-accent-text",
+    "bg": "--site-chip",
+    "scheme": "light",
+    "label": "link text on chip surface"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-surface",
+    "scheme": "light",
+    "label": "body text on panel surface"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-surface",
+    "scheme": "light",
+    "label": "muted text on panel surface"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-code",
+    "scheme": "light",
+    "label": "body text on code box"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-code",
+    "scheme": "light",
+    "label": "muted text on code box"
+  },
+  {
+    "fg": "--site-accent-text",
+    "bg": "--site-page",
     "scheme": "dark",
-    "label": "muted text on inline code surface"
+    "label": "link text on page"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-chip",
+    "scheme": "dark",
+    "label": "body text on chip and inline code surface"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-chip",
+    "scheme": "dark",
+    "label": "muted text on chip and inline code surface"
+  },
+  {
+    "fg": "--site-accent-text",
+    "bg": "--site-chip",
+    "scheme": "dark",
+    "label": "link text on chip surface"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-surface",
+    "scheme": "dark",
+    "label": "body text on panel surface"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-surface",
+    "scheme": "dark",
+    "label": "muted text on panel surface"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-code",
+    "scheme": "dark",
+    "label": "body text on code box"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-code",
+    "scheme": "dark",
+    "label": "muted text on code box"
   }
 ]

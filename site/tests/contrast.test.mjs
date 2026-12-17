@@ -126,23 +126,16 @@ test('site tokens: every pair in contrast-pairs.json passes AA in light and dark
         );
       }
     }
-    for (const [fg, color, amount] of [
-      ['--site-accent', '--site-accent', '--site-accent-low-mix'],
-      ['--site-text', '--site-text', '--site-code-mix'],
-      ['--site-muted', '--site-text', '--site-code-mix'],
+    for (const [fg, bg] of [
+      ['--site-accent-text', '--site-page'],
+      ['--site-text', '--site-chip'],
+      ['--site-muted', '--site-chip'],
+      ['--site-text', '--site-surface'],
+      ['--site-muted', '--site-surface'],
+      ['--site-text', '--site-code'],
+      ['--site-muted', '--site-code'],
     ]) {
-      assert.ok(
-        pairs.some(
-          (p) =>
-            p.scheme === scheme &&
-            p.fg === fg &&
-            p.bg?.kind === 'mix' &&
-            p.bg.color === color &&
-            p.bg.over === '--site-page' &&
-            p.bg.amount === amount,
-        ),
-        `${fg} on mix ${color} ${amount} missing for ${scheme}`,
-      );
+      assert.ok(pairs.some((p) => p.scheme === scheme && p.fg === fg && p.bg === bg), `${fg} on ${bg} missing for ${scheme}`);
     }
   }
   const failures = checkPairs(tokensCss, pairs);
@@ -191,16 +184,4 @@ test('site tokens: note tint percentages equal the package paint (core default, 
     const want = block.match(/--rn-bg-mix:\s*([\d.]+%)/)?.[1] ?? defaultMix;
     assert.equal(tokens[`--site-${type}-tint-mix`], want, `${type} tint mix`);
   }
-});
-
-test('site css: the accent-low and inline-code surfaces are painted with the gated mix tokens', () => {
-  const siteCss = read('../src/styles/site.css');
-  assert.match(
-    siteCss,
-    /--sl-color-accent-low:\s*color-mix\(in oklab,\s*var\(--site-accent\)\s*var\(--site-accent-low-mix\),\s*var\(--site-page\)\)/,
-  );
-  assert.match(
-    siteCss,
-    /--sl-color-bg-inline-code:\s*color-mix\(in oklab,\s*var\(--site-text\)\s*var\(--site-code-mix\),\s*var\(--site-page\)\)/,
-  );
 });

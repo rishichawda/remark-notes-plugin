@@ -1,0 +1,44 @@
+---
+// Replaces Starlight's page frame with the board's shell: the nav on top, then (when the page
+// has a sidebar) a three-column grid of sidebar, content and table of contents, then the
+// footer. There is no mobile menu: below 760px the sidebar stacks above the content, as on
+// the board. TwoColumnContent supplies the content and table-of-contents columns.
+const { hasSidebar, toc } = Astro.locals.starlightRoute;
+---
+
+<div class="site-shell docs-shell" data-sidebar={hasSidebar ? '' : undefined}>
+  <header><slot name="header" /></header>
+  {
+    hasSidebar ? (
+      <div class="docs" data-has-toc={toc ? '' : undefined}>
+        <nav class="side" aria-label="Documentation" tabindex="0">
+          <details class="side-menu" open>
+            <summary>Menu</summary>
+            <div class="side-groups"><slot name="sidebar" /></div>
+          </details>
+        </nav>
+        <slot />
+      </div>
+    ) : (
+      <slot />
+    )
+  }
+  <footer class="foot">
+    <div class="wrap">
+      <span>remark notes · MIT license · works with any unified pipeline</span>
+      <span>npm install remark-notes-plugin</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // The menu is open on wide screens and folded on narrow ones, where it would otherwise push the
+  // page text below the whole page tree. Without JavaScript it stays open, which is the safe fallback.
+  const menu = document.querySelector<HTMLDetailsElement>('.side-menu');
+  if (menu) {
+    const wide = matchMedia('(min-width: 761px)');
+    const sync = () => (menu.open = wide.matches);
+    sync();
+    wide.addEventListener('change', sync);
+  }
+</script>

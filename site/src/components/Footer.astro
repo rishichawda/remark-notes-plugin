@@ -1,12 +1,11 @@
 ---
-// Starlight's footer, plus one fix for code blocks. A scrollable <pre> that cannot take focus
-// fails axe's scrollable-region-focusable in WebKit (Safari does not make scroll containers
-// focusable the way Chrome does), so a keyboard user could not scroll a long line. The script
-// gives every <pre> that overflows tabindex="0", and re-checks when the window is resized.
-import Default from '@astrojs/starlight/components/Footer.astro';
+// Replaces Starlight's page footer (edit link, last-updated, previous and next), which the
+// board does not have; the board's footer sits in PageFrame. What stays is one fix for code
+// blocks: a scrollable <pre> that cannot take focus fails axe's scrollable-region-focusable
+// in WebKit (Safari does not make scroll containers focusable the way Chrome does), so a
+// keyboard user could not scroll a long line. The script gives every <pre> that overflows
+// tabindex="0", and re-checks when the window is resized.
 ---
-
-<Default {...Astro.props}><slot /></Default>
 
 <script>
   const mark = () => {

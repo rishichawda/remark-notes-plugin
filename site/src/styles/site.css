@@ -1,18 +1,72 @@
 /*
- * Site styles: maps the brand tokens onto Starlight and holds the flourish (dotted
- * background, curvy underline, motion). All of it is site-only; the package stylesheet
- * stays calm. Starlight's own rules sit in cascade layers, so these unlayered rules win
- * without specificity tricks. Dark values come from tokens.css ([data-theme='dark']).
+ * Site styles, ported from design direction C (the board's layout and direction-C sheets).
+ * The class names and values follow the board; the tokens it reads are aliases of the
+ * --site-* tokens in tokens.css, so the page and the dark scheme come from one place.
+ * Starlight's own rules sit in cascade layers, so these unlayered rules win without
+ * specificity tricks. All flourish (dots, squiggle, hard shadow) is site-only; the package
+ * stylesheet stays calm.
  */
 
-/* The same mapping applies inside a .scheme-surface (a light or dark scope, see the gallery
-   section below), so Starlight's text, heading, link and code colors follow the scope's
-   own tokens and not the page's. */
+/* Board tokens as aliases. Declared on every theme scope so a nested data-theme (the
+   light and dark halves of a preview) re-resolves them. */
+:root,
+[data-theme] {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --measure: 66ch;
+  --bg: var(--site-page);
+  --surface: var(--site-surface);
+  --ink: var(--site-text);
+  --muted: var(--site-muted);
+  --line: var(--site-hairline);
+  --chip: var(--site-chip);
+  --code-bg: var(--site-code);
+  --dot: var(--site-dot);
+  --accent: var(--site-accent);
+  --accent-text: var(--site-accent-text);
+  --on-accent: var(--site-on-accent);
+  --ok: var(--site-ok);
+  --bad: var(--site-bad);
+  --font-body: var(--site-font-body);
+  --font-mono: var(--site-font-mono);
+  --wm-font: 700 22px var(--site-font-display);
+  --wm-track: -0.03em;
+  --display-font: 800 1em var(--site-font-display);
+  --display-track: -0.03em;
+  --h2-font: 700 1em var(--site-font-display);
+  --h2-track: -0.03em;
+  --h3-font: 700 1em var(--site-font-display);
+  --r-btn: 14px;
+  --r-card: 20px;
+  --h-note: var(--site-note-rule);
+  --h-tip: var(--site-tip-rule);
+  --h-important: var(--site-important-rule);
+  --h-warning: var(--site-warning-rule);
+  --h-quote: var(--site-quote-rule);
+  --h-bonus: var(--site-bonus-rule);
+  /* The package's looks read these two for their fills and the neo border. */
+  --rn-surface: var(--bg);
+  --rn-ink: var(--ink);
+  /* Code blocks (Expressive Code) take the board's code box. */
+  --ec-brdCol: var(--site-hairline);
+  --ec-brdRad: var(--r-card);
+  --ec-codeBg: var(--site-code);
+  --ec-frm-edBg: var(--site-code);
+  --ec-frm-trmTtbBg: var(--site-code);
+  --ec-frm-trmBg: var(--site-code);
+}
+
+/* Starlight's palette, mapped onto the board's. */
 :root,
 .scheme-surface {
   --sl-font: var(--site-font-body);
   --sl-font-mono: var(--site-font-mono);
-
   --sl-color-bg: var(--site-page);
   --sl-color-bg-nav: var(--site-page);
   --sl-color-bg-sidebar: var(--site-page);
@@ -22,168 +76,1015 @@
   --sl-color-gray-1: var(--site-text);
   --sl-color-gray-2: var(--site-muted);
   --sl-color-gray-3: var(--site-muted);
-  --sl-color-bg-inline-code: color-mix(in oklab, var(--site-text) var(--site-code-mix), var(--site-page));
-
+  --sl-color-gray-4: var(--site-muted);
+  --sl-color-gray-5: var(--site-hairline);
+  --sl-color-gray-6: var(--site-surface);
+  --sl-color-gray-7: var(--site-page);
+  --sl-color-bg-inline-code: var(--site-chip);
   --sl-color-accent: var(--site-accent);
-  --sl-color-accent-high: var(--site-accent);
-  --sl-color-accent-low: color-mix(in oklab, var(--site-accent) var(--site-accent-low-mix), var(--site-page));
-  --sl-color-text-accent: var(--site-accent);
+  --sl-color-accent-high: var(--site-accent-text);
+  --sl-color-accent-low: var(--site-chip);
+  --sl-color-text-accent: var(--site-accent-text);
   --sl-color-text-invert: var(--site-on-accent);
   --sl-color-bg-accent: var(--site-accent);
-
   --sl-color-hairline: var(--site-hairline);
   --sl-color-hairline-light: var(--site-hairline);
   --sl-color-hairline-shade: var(--site-hairline);
-
+  --sl-nav-height: 4.5rem;
   accent-color: var(--site-accent);
-  /* Keeps the fallback font at the web font's x-height while the web font loads. */
   font-size-adjust: from-font;
 }
 
-/* Display type: Bricolage Grotesque, tight tracking. */
-:is(h1, h2, h3, h4),
-.site-title,
-.site-display {
-  font-family: var(--site-font-display);
-  letter-spacing: var(--site-tracking-display);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-/*
- * Chrome: header, sidebar and table of contents. Calm on purpose: the brand shows in
- * the type, the mark and one accent for "where you are". Text colors used here are
- * gated in contrast-pairs.json: muted and text on the page, accent on the soft accent
- * surface (the active sidebar item) and accent on the page (the active TOC item).
- */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
 
-/* Focus: a visible ring on every control, for keyboard users only (:focus-visible).
-   The accent is at least 3:1 against the page in both schemes (gated), and an outline
-   survives forced-colors mode. Sidebar and TOC links sit in scrolling panes that would
-   clip an outside ring, so their ring goes inside, with Starlight's own offset token. */
+/* Focus ring: visible for keyboard users, survives forced colors. */
 :where(a, button, summary, select, input, textarea, [tabindex]:not([tabindex='-1'])):focus-visible {
-  outline: 2px solid var(--site-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-:where(.sidebar-content a, .sidebar-content summary, starlight-toc a):focus-visible {
-  outline-offset: var(--sl-outline-offset-inside);
+/* ---------- Shell ---------- */
+.site-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow-x: clip;
+}
+.site-shell > .docs,
+.site-shell > main {
+  flex: 1 0 auto;
 }
 
-/* Sidebar: group labels in the display face, links muted until hovered. The current
-   page gets the soft accent surface and a bar on the inline start edge. A transparent
-   border on every link keeps the bar from shifting the text. */
-.sidebar-content :is(.large, summary) {
-  font-family: var(--site-font-display);
-  letter-spacing: var(--site-tracking-display);
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
 }
 
-.sidebar-content a {
-  border-inline-start: 3px solid transparent;
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
-  color: var(--site-muted);
+/* ---------- Nav ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 18px 32px;
+  max-width: 1180px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  width: 100%;
 }
-
-.sidebar-content a:hover {
-  color: var(--site-text);
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
 }
-
-.sidebar-content a[aria-current='page'],
-.sidebar-content a[aria-current='page']:hover,
-.sidebar-content a[aria-current='page']:focus {
-  background-color: var(--sl-color-accent-low);
-  border-inline-start-color: var(--site-accent);
-  color: var(--site-accent);
+.brand svg {
+  display: block;
+  flex: none;
+}
+.wordmark {
+  font: var(--wm-font);
+  letter-spacing: var(--wm-track);
+  font-size: 21px;
+  line-height: 1;
+}
+.nav-links {
+  display: flex;
+  gap: 6px;
+  margin-left: 8px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 15px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.nav-links a:hover {
+  color: var(--ink);
+}
+.nav-links a[aria-current] {
+  color: var(--ink);
   font-weight: 600;
 }
-
-/* Table of contents: same bar for the section in view. */
-starlight-toc a {
-  border-inline-start: 2px solid transparent;
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
+.nav-r {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.iconbtn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: 600 14px var(--font-body);
+  padding: 0 12px;
+  gap: 8px;
+  text-decoration: none;
+}
+.iconbtn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The theme button shows the icon for the scheme it switches to. */
+.iconbtn .sun {
+  display: none;
+}
+[data-theme='dark'] .iconbtn .sun {
+  display: block;
+}
+[data-theme='dark'] .iconbtn .moon {
+  display: none;
 }
 
-starlight-toc a:hover {
-  color: var(--site-text);
+/* Starlight's search button, shaped like the other icon buttons. */
+.nav-r site-search button[data-open-modal] {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: transparent;
+  color: var(--ink);
+  gap: 0;
+}
+.nav-r site-search button[data-open-modal] > span,
+.nav-r site-search button[data-open-modal] > kbd {
+  display: none !important;
 }
 
-starlight-toc a[aria-current='true'] {
-  border-inline-start-color: var(--site-accent);
-  color: var(--site-accent);
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 16px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 600 15px var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 4px 4px 0 var(--h-important);
+}
+.btn:hover {
+  transform: translateY(-1px);
 }
 
-/* Header: the display face for the title is set in SiteTitle; the rest stays quiet. */
-.header {
-  border-bottom-color: var(--site-hairline);
-}
-
-/* Dotted background: a utility for sections that want it. Text on top is gated against
-   --site-dot in the contrast pairs. */
-.site-dots {
-  background-color: var(--site-page);
-  background-image: radial-gradient(circle, var(--site-dot) 1.25px, transparent 1.75px);
-  background-size: 22px 22px;
-}
-
-/* Curvy underline: a wave drawn as a mask over the accent color, so it follows the
-   theme. The wave drifts sideways one period per loop (see the motion block below). */
-.site-squiggle {
-  --_wave-w: 14px;
-  --_wave-h: 7px;
-  --_wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7' viewBox='0 0 14 7'%3E%3Cpath d='M0 3.5Q3.5 0 7 3.5T14 3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
-
+/* ---------- Home ---------- */
+.hero {
   position: relative;
-  display: inline-block;
-  padding-bottom: 0.18em;
+  padding: 76px 0 56px;
+  text-align: center;
+  isolation: isolate;
 }
-
-.site-squiggle::after {
+.hero::before {
   content: '';
   position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: var(--_wave-h);
-  background: var(--site-accent);
-  mask: var(--_wave) 0 0 / var(--_wave-w) var(--_wave-h) repeat-x;
-  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--dot) 1.4px, transparent 1.8px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 38%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 38%, #000 25%, transparent 78%);
+}
+.six6 {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 0 0 26px;
+}
+.six6 i {
+  display: block;
+  width: 44px;
+  height: 10px;
+  border-radius: 99px;
+}
+.six6 i:nth-child(1) { background: var(--h-note); }
+.six6 i:nth-child(2) { background: var(--h-tip); }
+.six6 i:nth-child(3) { background: var(--h-important); }
+.six6 i:nth-child(4) { background: var(--h-warning); }
+.six6 i:nth-child(5) { background: var(--h-quote); }
+.six6 i:nth-child(6) { background: var(--h-bonus); }
+.kicker {
+  display: inline-block;
+  font: 500 13px var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 20px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+}
+.display {
+  font: var(--display-font);
+  font-size: clamp(40px, 7vw, 84px);
+  line-height: 1.02;
+  letter-spacing: var(--display-track);
+  font-variation-settings: 'wdth' 90;
+  margin: 0 auto;
+  max-width: 13ch;
+  text-wrap: balance;
+}
+.u {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.u .squig {
+  position: absolute;
+  left: -2%;
+  bottom: -0.2em;
+  width: 104%;
+  height: 0.3em;
+  fill: none;
+  stroke: var(--h-important);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.lede {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--muted);
+  max-width: 60ch;
+  margin: 30px auto 0;
+  text-wrap: pretty;
+}
+.lede code,
+.sec-p code {
+  color: var(--ink);
+  background: var(--chip);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
+.install {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  font: 500 15px var(--font-mono);
+}
+.install .pr {
+  color: var(--accent-text);
+}
+.cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.sec {
+  padding: 56px 0;
+}
+.sec-h {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 8px;
+}
+.sec-h h2 {
+  font: var(--h2-font);
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: var(--h2-track);
+  margin: 0;
+}
+.sec-p {
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0 0 28px;
+}
+.try {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0;
+}
+.try > div {
+  padding: 20px 22px;
+  min-width: 0;
+}
+.try > div + div {
+  border-left: 1px solid var(--line);
+}
+.try-h {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 14px;
+}
+.lbl {
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 6px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 13.5px var(--font-body);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.chip:hover {
+  border-color: var(--ink);
+}
+.chip[data-on='true'],
+.chip[aria-pressed='true'],
+.chip[aria-current] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.md {
+  margin: 0;
+  padding: 16px;
+  border-radius: calc(var(--r-card) - 4px);
+  background: var(--code-bg);
+  font: 14px/1.7 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.stage {
+  padding: 24px;
+  border-radius: calc(var(--r-card) - 4px);
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  display: grid;
+  align-content: center;
+  min-height: 170px;
+}
+.stage aside {
+  margin: 0;
+}
+.stage.vivid {
+  background: linear-gradient(135deg, #ffd8a8, #f6a5c0 45%, #9db4ff);
+  border-style: solid;
+}
+.six {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 18px;
+}
+.six aside {
+  margin: 0;
+}
+.lookgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+.lookcard {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.lookcard header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.lookcard h3 {
+  margin: 0;
+  font: 600 15px var(--font-body);
+}
+.lookcard h3 a {
+  text-decoration: none;
+}
+.lookcard h3 a:hover {
+  text-decoration: underline;
+}
+.lookcard header code {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lookcard p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.lookcard .stage {
+  min-height: 0;
+  padding: 16px;
+}
+.why {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 28px;
+}
+.why h3 {
+  font: var(--h3-font);
+  font-size: 19px;
+  margin: 12px 0 6px;
+}
+.why p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.why code {
+  font-size: 0.88em;
+}
+.why .ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+}
+.why .ico svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.foot {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: 32px 0 56px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.foot .wrap {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
-@keyframes site-squiggle-drift {
-  to {
-    mask-position: var(--_wave-w) 0;
+/* ---------- Docs layout (the gallery page) ---------- */
+.docs {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 190px;
+  gap: 40px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 32px 80px;
+  width: 100%;
+}
+.docs[data-no-sidebar] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.docs:not([data-has-toc]) {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+.docs[data-no-sidebar]:not([data-has-toc]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.side {
+  position: sticky;
+  top: 12px;
+  align-self: start;
+  font-size: 14.5px;
+  padding-top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+}
+.side-groups {
+  display: grid;
+  gap: 18px;
+}
+.side-menu > summary {
+  display: none;
+}
+.side h4 {
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.side a {
+  display: block;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.side a:hover {
+  color: var(--ink);
+}
+.side a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--chip);
+}
+.toc {
+  position: sticky;
+  top: 12px;
+  align-self: start;
+  font-size: 13.5px;
+  padding-top: 12px;
+}
+.toc .toc-h {
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc a {
+  display: block;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 5px 0 5px 12px;
+  border-left: 2px solid var(--line);
+}
+.toc a:hover {
+  color: var(--ink);
+}
+.toc a[aria-current='true'] {
+  color: var(--ink);
+  border-left-color: var(--accent);
+}
+.toc ul ul a {
+  padding-left: 24px;
+}
+.doc {
+  min-width: 0;
+}
+.crumb {
+  font: 500 13px var(--font-mono);
+  color: var(--muted);
+  margin: 14px 0 10px;
+}
+.doc .doc-title {
+  font: var(--display-font);
+  font-variation-settings: 'wdth' 90;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: var(--display-track);
+  margin: 0 0 var(--space-3);
+  text-wrap: balance;
+}
+
+/* Reading rhythm. One scale (--space-*) for every gap. A heading belongs to the text below
+   it, so the gap above a heading is at least four times the gap below it, and the gap between
+   sections is larger than the gap between items inside one. Starlight wraps each heading in
+   .sl-heading-wrapper and puts its own margin there, so the margins are set on the wrapper. */
+.doc-body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+/* Markdown headings come wrapped; headings written in a page (the look pages) are bare. */
+.doc-body .sl-heading-wrapper.level-h2,
+.doc-body > h2 {
+  margin-block: var(--space-7) var(--space-3);
+}
+.doc-body .sl-heading-wrapper.level-h3,
+.doc-body > h3 {
+  margin-block: var(--space-6) var(--space-2);
+}
+.doc-body .sl-heading-wrapper.level-h4,
+.doc-body > h4 {
+  margin-block: var(--space-5) var(--space-2);
+}
+.doc-body :is(.sl-heading-wrapper, h2, h3, h4) + * {
+  margin-top: 0;
+}
+.doc-body .sl-heading-wrapper > :is(h2, h3, h4) {
+  margin: 0;
+}
+.doc-body :is(h2, h3, h4) {
+  text-wrap: balance;
+  scroll-margin-top: var(--space-4);
+}
+.doc-body h2 {
+  font: var(--h2-font);
+  font-size: 1.75rem;
+  letter-spacing: var(--h2-track);
+  line-height: 1.2;
+}
+.doc-body h3 {
+  font: var(--h3-font);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.doc-body h4 {
+  font: var(--h3-font);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.doc-body h2 a,
+.doc-body h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.doc-body :is(p, ul, ol, dl) {
+  max-width: var(--measure);
+  margin-block: 0 var(--space-4);
+}
+.doc-body :is(p, li) {
+  text-wrap: pretty;
+}
+.doc-body li + li {
+  margin-top: 0.375rem;
+}
+.doc-body li > :is(ul, ol) {
+  margin-block: 0.375rem 0;
+}
+.doc-body > p:first-of-type {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.doc-body :is(.expressive-code, aside[data-remark-note], .tblwrap, .codebox, table) {
+  margin-block: var(--space-5);
+}
+.doc-body :is(.preview, .stage, .lookcard) aside[data-remark-note] {
+  margin: 0;
+}
+.doc-body :is(.expressive-code, aside[data-remark-note]):last-child {
+  margin-bottom: 0;
+}
+.doc-body :not(pre) > code:not(.not-content *) {
+  background: var(--chip);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+.doc-body a:not(.not-content *) {
+  color: var(--accent-text);
+}
+.doc-body ul:not(.not-content *),
+.doc-body ol:not(.not-content *) {
+}
+.doc-body table:not(.not-content *) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  margin: 12px 0;
+  display: table;
+}
+.doc-body th:not(.not-content *) {
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1.5px solid var(--ink);
+  border-top: 0;
+}
+.doc-body td:not(.not-content *) {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  border-top: 0;
+  vertical-align: top;
+}
+.doc-body tr:not(.not-content *) {
+  background: none;
+}
+.tblwrap {
+  overflow-x: auto;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  margin: 18px 0;
+}
+.bar .grp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.preview {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--bg);
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+.preview aside {
+  margin: 0;
+}
+.preview.vivid {
+  background: linear-gradient(135deg, #ffd8a8, #f6a5c0 45%, #9db4ff);
+}
+.codebox {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  margin: 14px 0;
+  background: var(--code-bg);
+}
+.codebox .tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  font: 600 12px var(--font-mono);
+  color: var(--muted);
+}
+.codebox pre {
+  margin: 0;
+  padding: 14px 16px;
+  font: 13.5px/1.7 var(--font-mono);
+  overflow-x: auto;
+}
+.anat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.anat .stage {
+  min-height: 0;
+}
+.tree {
+  font: 13.5px/1.9 var(--font-mono);
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--code-bg);
+}
+.tree button {
+  all: unset;
+  cursor: pointer;
+  padding: 0 6px;
+  border-radius: 5px;
+  color: var(--ink);
+}
+.tree button:hover,
+.tree button[aria-pressed="true"],
+.tree button[data-on='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.tree button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.stage[data-hl='header'] [data-remark-part='header'],
+.stage[data-hl='icon'] [data-remark-part='icon'],
+.stage[data-hl='title'] [data-remark-part='title'],
+.stage[data-hl='content'] [data-remark-part='content'] {
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  margin: 12px 0;
+}
+.tbl th {
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.tbl td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.tbl td:first-child {
+  white-space: nowrap;
+}
+.dd {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+.dd > div {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 16px;
+  background: var(--surface);
+}
+.dd h3 {
+  margin: 0 0 8px;
+  font: 600 13px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dd .do h3 {
+  color: var(--ok);
+}
+.dd .dont h3 {
+  color: var(--bad);
+}
+.dd ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14.5px;
+}
+.dd li {
+  margin: 4px 0;
+}
+
+/* Links styled as chips or card titles keep their own colors inside doc content. */
+.doc-body a.chip {
+  color: var(--ink);
+}
+.doc-body a.chip[aria-current] {
+  color: var(--on-accent);
+}
+.doc-body .lookcard h3 a {
+  color: inherit;
+}
+
+/* Starlight content: code blocks follow the board's code box. */
+.sl-markdown-content .expressive-code,
+.doc-body .expressive-code {
+  --ec-brdRad: var(--r-card);
+  margin-block: 14px;
+}
+
+@media (max-width: 1100px) {
+  .docs,
+  .docs:not([data-has-toc]) {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .docs[data-no-sidebar] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toc {
+    display: none;
   }
 }
-
-/* Motion is opt-in, and the reduce block below removes every animation on the site,
-   Starlight's included, so nothing is left running for a user who asked for less. */
-@media (prefers-reduced-motion: no-preference) {
-  .site-squiggle::after {
-    animation: site-squiggle-drift 1.6s linear infinite;
+@media (max-width: 760px) {
+  .docs,
+  .docs:not([data-has-toc]) {
+    grid-template-columns: 1fr;
+  }
+  .side {
+    position: static;
+    max-height: none;
+    padding-top: 0;
+  }
+  .side-menu > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-btn);
+    font: 600 14px var(--font-body);
+    cursor: pointer;
+    list-style: none;
+  }
+  .side-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+  .side-menu[open] > summary {
+    margin-bottom: 14px;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+  .try {
+    grid-template-columns: 1fr;
+  }
+  .try > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .anat,
+  .dd {
+    grid-template-columns: 1fr;
+  }
+  .nav {
+    padding: 12px 18px;
+    gap: 8px 14px;
+  }
+  .nav-r {
+    gap: 8px;
+  }
+  .iconbtn,
+  .nav-r site-search button[data-open-modal] {
+    min-width: 40px;
+    min-height: 40px;
+    width: 40px;
+  }
+  .wordmark {
+    font-size: 19px;
+  }
+  .wrap {
+    padding: 0 18px;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    scroll-behavior: auto !important;
+  .btn:hover {
+    transform: none;
   }
 }
 
-/*
- * Gallery, note pages and look pages. A .scheme-surface is a scope with its own scheme
- * (data-theme="light" or "dark" on the element, which also resets the site tokens, see
- * tokens.css) and its own page background, so a note drawn for one scheme sits on the right
- * surface even when the page uses the other. Text colors used here are site tokens that the
- * contrast gate covers: text and muted on the page, and text on the code surface.
- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A light or dark scope inside a page of the other scheme (the note pages show both): its
+   own page color and text color, so the note and the text in it are judged on that scheme. */
 .scheme-surface {
-  background-color: var(--site-page);
-  color: var(--site-text);
-  border: 1px solid var(--site-hairline);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: calc(var(--r-card) - 4px);
+  padding: 16px;
 }
 
 /* The package picks a note's color-scheme from any ancestor with data-theme, and when a light
@@ -198,510 +1099,7 @@ starlight-toc a[aria-current='true'] {
   color-scheme: dark;
 }
 
-.gallery-region {
-  margin-block-start: 2rem;
-}
-
-.gallery-region > h2 {
-  margin-block-start: 0;
-}
-
-.gallery-look {
-  margin-block-start: 2rem;
-}
-
-.gallery-look-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  margin-block-end: 0.75rem;
-}
-
-.gallery-look-head > h3 {
-  margin: 0;
-}
-
-.gallery-grid > *,
-.look-pairs > *,
-.look-pair > * {
-  margin: 0;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: 1.5rem 1.25rem;
-  margin-block-start: 1rem;
-}
-
-.gallery-cell {
-  display: grid;
-  align-content: start;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.gallery-cell > * {
-  margin: 0;
-}
-
-.gallery-cell-type {
-  margin: 0;
-  color: var(--site-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.gallery-note {
-  margin: 0;
-  color: var(--site-muted);
-  font-size: 0.8125rem;
-  overflow-wrap: anywhere;
-}
-
-/* A note and its scheme twin side by side; each row of the look page is one type. */
-.look-pairs {
-  display: grid;
-  gap: 1.75rem;
-}
-
-.look-pair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 0.75rem 1rem;
-}
-
-.look-pair > .gallery-cell-type {
-  grid-column: 1 / -1;
-}
-
-.look-pair .scheme-surface > [data-remark-note] {
-  margin-block: 0;
-}
-
-.gallery-cell [data-remark-note] {
-  margin-block: 0;
-}
-
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chip-list > li {
-  margin: 0;
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
-  margin-block: 1rem;
-}
-
-.facts > * {
-  margin: 0;
-}
-
-.facts > dt {
-  color: var(--site-muted);
-  font-weight: 600;
-}
-
-@media (max-width: 30rem) {
-  .facts {
-    grid-template-columns: 1fr;
-    gap: 0.125rem;
-  }
-  .facts > dd {
-    margin-block-end: 0.75rem;
-  }
-}
-
-/* Copyable code: one card with the text on top and, once a script shows it, a toolbar with the
-   Copy button under it. The text is a plain <pre> that wraps, so it never needs a scrollbar.
-   The button's second face ("Copied" or "Copy failed") sits in the same grid cell, so the
-   button keeps one width. The live region is for screen readers only and sits outside the
-   button. Without the script the toolbar is not shown at all. */
-.copycode {
-  position: relative;
-  display: grid;
-  min-width: 0;
-  background-color: color-mix(in oklab, var(--site-text) var(--site-code-mix), var(--site-page));
-  border-radius: 8px;
-  color: var(--site-text);
-}
-
-.copycode > pre {
-  margin: 0;
-  padding: 0.625rem 0.75rem;
-  background: none;
-  border: 0;
-  color: inherit;
-  font-family: var(--site-font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.copycode > pre > code {
-  padding: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-}
-
-.copycode-actions {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 0.5rem 0.5rem;
-}
-
-.copycode-actions:has(> .copycode-button[hidden]) {
-  display: none;
-}
-
-.copycode-button {
-  display: grid;
-  min-inline-size: 5.5rem;
-  min-block-size: 1.75rem;
-  padding: 0.125rem 0.75rem;
-  background-color: var(--site-page);
-  border: 1px solid var(--site-muted);
-  border-radius: 8px;
-  color: var(--site-text);
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.copycode-button[hidden] {
-  display: none;
-}
-
-.copycode-button:hover {
-  border-color: var(--site-text);
-}
-
-.copycode-button > span {
-  grid-area: 1 / 1;
-  place-self: center;
-}
-
-.copycode-done,
-.copycode-button:is([data-copied], [data-failed]) .copycode-idle {
-  opacity: 0;
-}
-
-.copycode-button:is([data-copied], [data-failed]) .copycode-done {
-  opacity: 1;
-}
-
-.copycode-button[data-copied] {
-  border-color: var(--site-accent);
-  color: var(--site-accent);
-}
-
-.copycode-status {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Feedback is a fade between two labels and nothing moves, so reduced motion only drops the fade. */
-@media (prefers-reduced-motion: no-preference) {
-  .copycode-button > span {
-    transition: opacity 0.15s;
-  }
-}
-
-/*
- * Home page. The page opts out of Starlight's markdown spacing (.not-content) and sets its own.
- * Text on the dotted hero is --site-text and --site-muted only (both gated over --site-dot); the
- * accent is used there for the squiggle (non-text, gated) and never as small text, because
- * accent text over the dots is below 4.5:1 in the light scheme.
- */
-.home {
-  display: grid;
-  gap: clamp(2.5rem, 7vw, 4.5rem);
-}
-
-.home h2 {
-  margin: 0;
-  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2rem);
-  line-height: 1.15;
-}
-
-.home a {
-  color: var(--site-accent);
-  text-underline-offset: 0.2em;
-}
-
-.home-section {
-  display: grid;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-.home-section > * {
-  margin: 0;
-}
-
-.home-lede {
-  color: var(--site-muted);
-  max-inline-size: 60ch;
-}
-
-.hero {
-  display: grid;
-  justify-items: start;
-  gap: 1.25rem;
-  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem);
-  border: 1px solid var(--site-hairline);
-  border-radius: 16px;
-}
-
-.hero > * {
-  margin: 0;
-  min-width: 0;
-}
-
-.hero-title {
-  /* A fluid size with a rem floor, so browser zoom still scales it. */
-  font-size: clamp(2.25rem, 1rem + 6vw, 4.25rem);
-  font-weight: 800;
-  line-height: 1.04;
-  max-inline-size: 16ch;
-  text-wrap: balance;
-}
-
-.hero-lead {
-  max-inline-size: 52ch;
-  color: var(--site-muted);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-}
-
-.hero > .copycode {
-  inline-size: min(100%, 26rem);
-}
-
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-}
-
-.home .hero-links a {
-  color: var(--site-text);
-  font-weight: 600;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-}
-
-.home .hero-links a:hover {
-  text-decoration-color: var(--site-accent);
-}
-
-/* The six notes and the ten looks: grids that wrap by the room they have. */
-.home-notes,
-.home-looks {
-  display: grid;
-  gap: 1.5rem 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-}
-
-.home-looks {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-}
-
-.home-note,
-.home-look {
-  display: grid;
-  align-content: start;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.home-note > *,
-.home-look > * {
-  margin: 0;
-}
-
-.home-note [data-remark-note],
-.home-look [data-remark-note] {
-  margin-block: 0;
-}
-
-.home-note-meta {
-  color: var(--site-muted);
-  font-size: 0.8125rem;
-}
-
-.home-look-name {
-  font-family: var(--site-font-display);
-  font-weight: 700;
-}
-
-/* Playground: the editor and its controls on one side, the preview on the other. They stack
-   until there is room for two columns. The textarea grows with its text (field-sizing, with a
-   scrollbar past the cap); a browser without it keeps the fixed rows. */
-.playground {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  align-items: start;
-}
-
-.pg-editor,
-.pg-preview {
-  display: grid;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.pg-editor > *,
-.pg-preview > * {
-  margin: 0;
-}
-
-.pg-label {
-  color: var(--site-text);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.pg-input,
-.pg-select {
-  background-color: var(--site-page);
-  border: 1px solid var(--site-muted);
-  border-radius: 8px;
-  color: var(--site-text);
-  font: inherit;
-}
-
-.pg-input {
-  box-sizing: border-box;
-  inline-size: 100%;
-  field-sizing: content;
-  min-block-size: 8lh;
-  max-block-size: 18lh;
-  padding: 0.625rem 0.75rem;
-  font-family: var(--site-font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  resize: vertical;
-}
-
-.pg-input[readonly] {
-  cursor: default;
-}
-
-.pg-select {
-  padding: 0.375rem 0.5rem;
-  font-size: 0.875rem;
-}
-
-.pg-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  gap: 0.75rem 1.5rem;
-}
-
-.pg-field,
-.pg-scheme {
-  display: grid;
-  gap: 0.25rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.pg-scheme {
-  grid-auto-flow: column;
-  grid-template-rows: auto;
-  align-items: center;
-  gap: 0.25rem 1rem;
-}
-
-.pg-scheme > legend {
-  grid-column: 1 / -1;
-  padding: 0;
-}
-
-.pg-choice {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.875rem;
-}
-
-.pg-input:disabled,
-.pg-select:disabled,
-.pg-choice:has(:disabled) {
-  opacity: 0.6;
-}
-
-.pg-nojs,
-.pg-note {
-  color: var(--site-muted);
-  font-size: 0.8125rem;
-}
-
-.pg-note[hidden] {
-  display: none;
-}
-
-.pg-surface {
-  min-block-size: 8rem;
-}
-
-/* The script puts the rendered blocks in groups (see playground.client.ts). A group adds no box,
-   so the blocks lay out as one list; only the first and last block lose their outer margin. */
-.pg-group {
-  display: contents;
-}
-
-.pg-output > :first-child > :first-child {
-  margin-block-start: 0;
-}
-
-.pg-output > :last-child > :last-child {
-  margin-block-end: 0;
-}
-
-.pg-output:empty::before {
-  content: 'Nothing to preview. Type a blockquote with a marker such as [!tip].';
-  color: var(--site-muted);
-  font-size: 0.875rem;
-}
-
-.pg-error {
-  margin: 0;
-  color: var(--site-text);
-  font-size: 0.875rem;
-}
-
-/* A screen-reader-only line for look, scheme and error changes (never typing). */
-.pg-status {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+/* Narrow screens: the wide tables scroll inside their wrapper instead of squeezing columns. */
+.tblwrap .tbl {
+  min-width: 34rem;
 }

@@ -1,0 +1,26 @@
+---
+// Replaces Starlight's sidebar: the board's plain list, a mono group label over flat links.
+// The groups come from src/data/nav.json through sidebar.mjs, so every entry is a group of
+// links; nothing collapses.
+const { sidebar } = Astro.locals.starlightRoute;
+const groups = sidebar.filter((entry) => entry.type === 'group');
+---
+
+{
+  groups.map((group) => (
+    <div>
+      <h4>{group.label}</h4>
+      <ul>
+        {group.entries
+          .filter((entry) => entry.type === 'link')
+          .map((link) => (
+            <li>
+              <a href={link.href} aria-current={link.isCurrent ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </div>
+  ))
+}

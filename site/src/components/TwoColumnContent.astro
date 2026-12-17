@@ -1,0 +1,9 @@
+---
+// Replaces Starlight's two-column content: the board's content column and its "On this
+// page" column, as direct children of PageFrame's grid. A page with no sidebar (the home
+// page) gets the content alone.
+const { toc } = Astro.locals.starlightRoute;
+---
+
+<div class="doc"><slot /></div>
+{toc && <aside class="toc" aria-label="On this page"><slot name="right-sidebar" /></aside>}

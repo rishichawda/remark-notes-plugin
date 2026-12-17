@@ -9,9 +9,15 @@ import { buildSidebar, siteExists } from './src/lib/sidebar.mjs';
 const nav = JSON.parse(readFileSync(new URL('./src/data/nav.json', import.meta.url), 'utf8'));
 const sidebar = buildSidebar(nav, siteExists(fileURLToPath(new URL('.', import.meta.url))));
 
+// Astro does not add the base path to a redirect target, so it is written into the target.
+const base = '/remark-notes-plugin';
+
 export default defineConfig({
   site: 'https://rishichawda.github.io',
-  base: '/remark-notes-plugin',
+  base,
+  // The plugin is the parent folder's package (a workspace link), so in dev its stylesheets sit
+  // outside the site folder. Without this Vite refuses to serve them and the notes show unstyled.
+  vite: { server: { fs: { allow: ['..'] } } },
   integrations: [
     starlight({
       title: 'remark notes',
@@ -21,7 +27,15 @@ export default defineConfig({
       // Starlight's button to fix its accessible name; Footer wraps Starlight's to make scrollable
       // code blocks keyboard-focusable.
       components: {
+        Header: './src/components/Header.astro',
         SiteTitle: './src/components/SiteTitle.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+        PageFrame: './src/components/PageFrame.astro',
+        TwoColumnContent: './src/components/TwoColumnContent.astro',
+        ContentPanel: './src/components/ContentPanel.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
+        Sidebar: './src/components/Sidebar.astro',
+        PageSidebar: './src/components/PageSidebar.astro',
         PageTitle: './src/components/PageTitle.astro',
         Search: './src/components/Search.astro',
         Footer: './src/components/Footer.astro',
@@ -29,7 +43,7 @@ export default defineConfig({
       // Self-hosted variable fonts (Fontsource, all SIL OFL 1.1), then the brand tokens,
       // then the site styles that use them.
       customCss: [
-        '@fontsource-variable/bricolage-grotesque/wght.css',
+        '@fontsource-variable/bricolage-grotesque/wdth.css',
         '@fontsource-variable/inter/wght.css',
         '@fontsource-variable/jetbrains-mono/wght.css',
         './src/styles/tokens.css',

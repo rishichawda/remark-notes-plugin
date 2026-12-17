@@ -1,44 +1,22 @@
 ---
-// The brand mark: six bars, one per note hue. Decorative, so hidden from assistive tech
-// (the text next to it carries the name). Fill comes from the --site-<type> tokens
-// through a style attribute, so it follows the theme.
+// The brand mark from the board: six rounded bars, one per note hue, each a little
+// shorter than the one above. Decorative, so hidden from assistive tech (the wordmark
+// next to it carries the name). Fills come from the --h-* aliases, so it follows the theme.
 interface Props {
   size?: number;
 }
 
-const { size = 24 } = Astro.props;
-
-// [token, bar height]: heights step up and down so the bars read as a rhythm, not a table.
+const { size = 36 } = Astro.props;
 const bars = [
-  ['note', 14],
-  ['tip', 20],
-  ['important', 24],
-  ['warning', 18],
-  ['quote', 22],
-  ['bonus', 12],
+  ['note', 30],
+  ['tip', 26.6],
+  ['important', 23.2],
+  ['warning', 19.8],
+  ['quote', 16.4],
+  ['bonus', 13],
 ] as const;
-const barWidth = 2.6;
-const gap = 1.68;
 ---
 
-<svg
-  class="site-mark"
-  width={size}
-  height={size}
-  viewBox="0 0 24 24"
-  aria-hidden="true"
-  focusable="false"
->
-  {
-    bars.map(([type, height], i) => (
-      <rect
-        x={i * (barWidth + gap)}
-        y={(24 - height) / 2}
-        width={barWidth}
-        height={height}
-        rx={barWidth / 2}
-        style={`fill: var(--site-${type}-rule)`}
-      />
-    ))
-  }
+<svg width={size} height={size} viewBox="0 0 36 36" aria-hidden="true">
+  {bars.map(([type, width], i) => <rect x="3" y={5 + i * 5} width={width} height="3.6" rx="1.8" style={`fill:var(--h-${type})`} />)}
 </svg>
