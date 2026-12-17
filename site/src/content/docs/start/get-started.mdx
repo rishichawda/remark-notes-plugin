@@ -1,0 +1,52 @@
+---
+title: Get started
+description: Install remark-notes-plugin, add it to Astro, Docusaurus, Next.js, Eleventy, Gatsby or a unified pipeline, and write your first note in markdown.
+head:
+  - tag: title
+    content: Get started with remark-notes-plugin in your framework
+---
+
+import FrameworkPicker from '../../../components/FrameworkPicker.astro';
+import NoteExample from '../../../components/NoteExample.astro';
+import PackageInstall from '../../../components/PackageInstall.astro';
+
+Install the plugin, add it to your site's markdown pipeline, and write a blockquote that starts with a marker such as `[!tip]`. It needs Node.js 22 or later.
+
+## Install
+
+<PackageInstall packages="remark-notes-plugin" />
+
+The package is ESM and ships its own TypeScript types.
+
+## Add it to your site
+
+Choose your setup. Each page covers the extra packages, the configuration and the first note.
+
+<FrameworkPicker />
+
+If your tool runs remark plugins but is not listed, follow [Node and unified](../../frameworks/node/).
+
+## Write your first note
+
+Start a blockquote with a marker on its first line. Text after the marker becomes the title:
+
+<NoteExample type="tip" />
+
+## Note types
+
+| Type | Use it for | Aliases |
+|---|---|---|
+| `note` | General information | `info` |
+| `tip` | Suggestions and best practices | `hint` |
+| `important` | Information the reader must not miss | |
+| `warning` | Risks and breaking behavior | `caution`, `attention`, `danger`, `error` |
+| `quote` | Quotations and references | `cite` |
+| `bonus` | Optional extra material | |
+
+Markers are case-insensitive. An unknown marker leaves the blockquote untouched. So does a marker directly followed by `-` or `+` (`[!tip]-`), which is reserved for folding. Each type has its own page under Notes.
+
+## Next steps
+
+- [Choosing a look](../../guides/choosing-a-look/) compares the ten looks.
+- [Titles and icons](../../guides/titles-and-icons/) changes the default titles and the icons.
+- [Theming and tokens](../../guides/theming/) recolors notes with CSS custom properties.

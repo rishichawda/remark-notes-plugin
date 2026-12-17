@@ -1,0 +1,75 @@
+---
+title: Node and unified
+description: Use remark-notes-plugin in a Node script or any unified pipeline, from ES modules or CommonJS, and turn a markdown string into HTML with notes.
+head:
+  - tag: title
+    content: Use remark-notes-plugin with unified and Node.js
+---
+
+import NoteExample from '../../../components/NoteExample.astro';
+import PackageInstall from '../../../components/PackageInstall.astro';
+
+The plugin is a standard unified plugin. Use it in a script, a build step, or any tool that runs remark plugins. It needs Node.js 22 or later.
+
+## Install
+
+<PackageInstall packages="unified remark-parse remark-rehype rehype-stringify remark-notes-plugin" />
+
+## Run the plugin
+
+Save this as `notes.mjs` and run `node notes.mjs`:
+
+```javascript
+import { unified } from 'unified'
+import remarkParse from 'remark-parse'
+import remarkRehype from 'remark-rehype'
+import rehypeStringify from 'rehype-stringify'
+import remarkNotes from 'remark-notes-plugin'
+
+const file = await unified()
+  .use(remarkParse)
+  .use(remarkNotes)
+  .use(remarkRehype)
+  .use(rehypeStringify)
+  .process('> [!tip] Pro tip\n> Body text here.')
+
+console.log(String(file))
+```
+
+> [!important] Order matters
+> `remarkNotes` must run after `remarkParse` and before `remarkRehype`.
+
+## Read the output
+
+The output starts with a `<style>` element holding the default stylesheet, followed by the note:
+
+```html
+<aside class="remark-note remark-note-tip" role="note" data-remark-note="tip">
+  <div class="remark-note-header" data-remark-part="header">
+    <span class="remark-note-icon" data-remark-part="icon"><svg>…</svg></span>
+    <span class="remark-note-title" data-remark-part="title">Pro tip</span>
+  </div>
+  <div class="remark-note-content" data-remark-part="content">
+    <p>Body text here.</p>
+  </div>
+</aside>
+```
+
+The `<style>` element is added once per document. To load the stylesheet yourself, see [Sanitizing](../../guides/sanitizing/).
+
+## From CommonJS
+
+The package is ESM. A plain `require('remark-notes-plugin')` returns the module namespace, so read the default export:
+
+```javascript
+const remarkNotes = require('remark-notes-plugin').default
+```
+
+## In the browser
+
+`remark-notes-plugin/browser` is the same plugin without style injection and without Node built-ins. Load the stylesheet from `remark-notes-plugin/styles.css` yourself.
+
+## Next steps
+
+- [Sanitizing](../../guides/sanitizing/) keeps the notes through `rehype-sanitize`.
+- [Options](../../reference/options/) lists every option and export.

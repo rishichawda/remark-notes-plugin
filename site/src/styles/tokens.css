@@ -1,0 +1,111 @@
+/*
+ * Brand tokens, from design direction C (pure white page, soft dark in dark mode).
+ * Brand tokens. Light values live on :root, dark values on [data-theme='dark'] only:
+ * Starlight sets data-theme from its inline head script before first paint, so no
+ * second mechanism (prefers-color-scheme, a class) is used here.
+ *
+ * The six note hues are the package's own values written out as hex, because the
+ * package sets them per note element (not on :root) behind light-dark(). A test reads
+ * the package stylesheet and fails when any value here drifts from it.
+ *   --site-<type>          the package's -text value: the hue as text on the page
+ *   --site-<type>-rule     the package's -rule value: borders, fills, the squiggle
+ *   --site-<type>-on-rule  the package's -on-rule value: ink on a solid rule fill
+ *
+ * Mix percentages are tokens too, so the contrast gate reads the number that is painted:
+ *   --site-<type>-tint-mix  the package's --rn-bg-mix for that type (the note fill is the
+ *                           rule color at this alpha over the page); a test keeps them equal
+ *
+ * The light block also answers to [data-theme='light'], so a scope inside a dark page (the
+ * light half of the gallery) gets the light values back, as [data-theme='dark'] does the
+ * other way round. Starlight sets data-theme on <html> only, so nothing else matches.
+ *
+ * Keep these two token blocks flat (no @media, no nesting): scripts/contrast.mjs reads
+ * them to gate contrast.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --site-page: #ffffff;
+  --site-surface: #f7f7f9;
+  --site-chip: #efeff3;
+  --site-code: #f4f4f7;
+  --site-text: #1d1b22;
+  --site-muted: #5d5a68;
+  --site-accent: #904baf;
+  --site-accent-text: #7a3a97;
+  --site-on-accent: #ffffff;
+  --site-ok: #2d6f1c;
+  --site-bad: #a8321f;
+  --site-dot: #dbdbdc;
+  --site-hairline: rgba(29, 27, 34, 0.13);
+
+  --site-note: #386697;
+  --site-note-rule: #558ac3;
+  --site-note-on-rule: #0b0b0d;
+  --site-tip: #35701f;
+  --site-tip-rule: #45882d;
+  --site-tip-on-rule: #0b0b0d;
+  --site-important: #692d84;
+  --site-important-rule: #904baf;
+  --site-important-on-rule: #ffffff;
+  --site-warning: #824d03;
+  --site-warning-rule: #a26209;
+  --site-warning-on-rule: #ffffff;
+  --site-quote: #50536c;
+  --site-quote-rule: #696c89;
+  --site-quote-on-rule: #ffffff;
+  --site-bonus: #00594c;
+  --site-bonus-rule: #068b77;
+  --site-bonus-on-rule: #0b0b0d;
+
+  --site-note-tint-mix: 8%;
+  --site-tip-tint-mix: 8%;
+  --site-important-tint-mix: 9%;
+  --site-warning-tint-mix: 11%;
+  --site-quote-tint-mix: 8%;
+  --site-bonus-tint-mix: 8%;
+
+  --site-font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', var(--sl-font-system);
+  --site-font-body: 'Inter Variable', 'Inter', var(--sl-font-system);
+  --site-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', var(--sl-font-system-mono);
+  --site-tracking-display: -0.03em;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --site-page: #1b1a22;
+  --site-surface: #24232d;
+  --site-chip: #25232c;
+  --site-code: #201f28;
+  --site-text: #f4f2f8;
+  --site-muted: #aaa6b6;
+  --site-accent: #ca8fe7;
+  --site-accent-text: #d9a9f0;
+  --site-on-accent: #141318;
+  --site-ok: #a9e496;
+  --site-bad: #ff9b8a;
+  --site-dot: #46454c;
+  --site-hairline: rgba(244, 242, 248, 0.16);
+
+  --site-note: #d7eaff;
+  --site-note-rule: #b0d5fe;
+  --site-note-on-rule: #0b0b0d;
+  --site-tip: #bcefad;
+  --site-tip-rule: #a9e496;
+  --site-tip-on-rule: #0b0b0d;
+  --site-important: #e8bbff;
+  --site-important-rule: #ca8fe7;
+  --site-important-on-rule: #0b0b0d;
+  --site-warning: #fbb976;
+  --site-warning-rule: #faae5b;
+  --site-warning-on-rule: #0b0b0d;
+  --site-quote: #b9bcd3;
+  --site-quote-rule: #a6aac5;
+  --site-quote-on-rule: #0b0b0d;
+  --site-bonus: #98ead7;
+  --site-bonus-rule: #6bceb9;
+  --site-bonus-on-rule: #0b0b0d;
+}

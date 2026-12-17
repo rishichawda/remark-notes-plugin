@@ -1,0 +1,20 @@
+---
+// The Changelog page renders the repository's CHANGELOG.md (see content.config.ts), so the
+// site and the project's release history are the same text.
+import { getCollection, render } from 'astro:content';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const [entry] = await getCollection('changelog');
+if (!entry) throw new Error('CHANGELOG.md was not loaded into the changelog collection');
+const { Content } = await render(entry);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Changelog',
+    description: 'What changed in each release of remark-notes-plugin, newest first.',
+    tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
+  }}
+>
+  <Content />
+</StarlightPage>

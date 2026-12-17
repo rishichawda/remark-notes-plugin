@@ -1,0 +1,105 @@
+---
+// The home page, built from the design board's direction C home: hero, "Try it", six notes,
+// ten looks, four reasons. It sits in Starlight's splash template (no sidebar), so the nav
+// and footer are the site's own. Every note on the page is the plugin's real output,
+// rendered at build time; copy and order follow the board.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { NoteVariant } from 'remark-notes-plugin/browser';
+import Aside from '../components/Aside.astro';
+import NoteStyles from '../components/NoteStyles.astro';
+import TryIt from '../components/TryIt.astro';
+import looks from '../data/looks.json';
+import notes from '../data/notes.json';
+import reasons from '../data/reasons.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Six kinds of note. Ten looks. One blockquote.',
+    description:
+      'Turn markdown blockquotes such as > [!tip] into accessible note callouts. Six types, ten looks, light and dark. Works in Astro, Docusaurus and Next.js.',
+    head: [{ tag: 'title', content: 'remark-notes-plugin: note callouts for markdown and remark' }],
+    template: 'splash',
+  }}
+>
+  <NoteStyles />
+  <section class="hero not-content">
+    <div class="wrap">
+      <div class="six6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="kicker">A remark plugin</p>
+      <h1 class="display">
+        Six kinds of note. Ten looks. <span class="u">One blockquote.<svg class="squig" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 28 2, 48 14, 78 7 S 136 3, 197 8"></path></svg></span>
+      </h1>
+      <p class="lede">
+        Write <code>&gt; [!tip]</code> in markdown. Get an accessible <code>&lt;aside&gt;</code>, six note types, ten looks, and the colors already worked out for light, dark, forced colors and print.
+      </p>
+      <div class="install"><span class="pr">$</span><span>npm install remark-notes-plugin</span></div>
+      <div class="cta">
+        <a class="btn primary" href={`${base}/start/introduction/`}>Read the docs</a>
+        <a class="btn" href="#try">Try it</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec not-content" id="try">
+    <div class="wrap">
+      <div class="sec-h"><h2>Try it</h2></div>
+      <p class="sec-p">Pick a type and a look. Every note below is the plugin's real output.</p>
+      <TryIt />
+    </div>
+  </section>
+
+  <section class="sec not-content">
+    <div class="wrap">
+      <div class="sec-h"><h2>Six notes</h2></div>
+      <p class="sec-p">
+        Aliases such as <code>info</code>, <code>hint</code> and <code>danger</code> resolve to the six canonical types. Titles are optional.
+      </p>
+      <div class="six">
+        {notes.map((note) => <Aside type={note.type} look="tint" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec not-content">
+    <div class="wrap">
+      <div class="sec-h"><h2>Ten looks</h2></div>
+      <p class="sec-p">One structure, ten skins. Import a single file and set one option. Looks never change the markup.</p>
+      <div class="lookgrid">
+        {
+          looks.map((look) => (
+            <article class="lookcard">
+              <header>
+                <h3><a href={`${base}/looks/${look.id}/`}>{look.id}</a></h3>
+                <code>{look.id === 'tint' ? 'core' : `looks/${look.id}.css`}</code>
+              </header>
+              <div class={look.id === 'glass' ? 'stage vivid' : 'stage'}>
+                <Aside type="tip" look={look.id as NoteVariant} />
+              </div>
+              <p>{look.blurb}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec not-content">
+    <div class="wrap">
+      <div class="sec-h"><h2>Small, sturdy, themeable</h2></div>
+      <div class="why" style="margin-top:26px">
+        {
+          reasons.map((reason) => (
+            <div>
+              <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">{reason.paths.map((d) => <path d={d} />)}{reason.shapes?.map((s) => (s.tag === 'rect' ? <rect x={s.x} y={s.y} width={s.width} height={s.height} rx={s.rx} /> : <circle cx={s.cx} cy={s.cy} r={s.r} />))}</svg></div>
+              <h3>{reason.title}</h3>
+              <p set:html={reason.body} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</StarlightPage>

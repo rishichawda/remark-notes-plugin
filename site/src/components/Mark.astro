@@ -1,0 +1,22 @@
+---
+// The brand mark: square brackets around an exclamation mark and three lines of text, the
+// shape of a note marker followed by its body. The brackets use the text color; the bang is
+// the "important" hue, and the lines are the note, tip and warning hues, so the mark follows
+// the theme. Decorative and hidden from assistive tech: the wordmark next to it carries the
+// name. `size` is the height in pixels; the width is 25:18 of it.
+interface Props {
+  size?: number;
+}
+
+const { size = 26 } = Astro.props;
+const width = Math.round((size * 50) / 36);
+---
+
+<svg width={width} height={size} viewBox="0 0 50 36" aria-hidden="true">
+  <path d="M11 4H4.5V32H11M39 4H45.5V32H39" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"></path>
+  <rect x="10" y="8.5" width="4.6" height="13" rx="2.3" style="fill:var(--h-important)"></rect>
+  <circle cx="12.3" cy="26.4" r="2.4" style="fill:var(--h-important)"></circle>
+  <rect x="19.5" y="8.5" width="19.5" height="4.2" rx="2.1" style="fill:var(--h-note)"></rect>
+  <rect x="19.5" y="16.4" width="19.5" height="4.2" rx="2.1" style="fill:var(--h-tip)"></rect>
+  <rect x="19.5" y="24.3" width="11.7" height="4.2" rx="2.1" style="fill:var(--h-warning)"></rect>
+</svg>

@@ -1,0 +1,79 @@
+/*
+ * Marginalia: no box. A hanging icon, a heavy rule above and a hairline below, and a
+ * small-caps label. Opt in with the variant option set to 'marginalia' and import
+ * this file next to the core stylesheet.
+ */
+
+@layer remark-notes {
+  @layer core, looks, modes;
+
+  @layer looks {
+    :where([data-remark-note][data-variant="marginalia"]) {
+      --rn-icon-sw: 1.7;
+      --rn-icon-body-fill: color-mix(in oklab, var(--_rn-rule) 18%, transparent);
+
+      position: relative;
+      padding-block: 16px 18px;
+      padding-inline: 56px 8px;
+      border: none;
+      border-block-start: 2px solid var(--_rn-rule);
+      border-block-end: 1px solid light-dark(
+        color-mix(in oklab, var(--_rn-rule) 30%, transparent),
+        color-mix(in oklab, var(--_rn-rule) 35%, transparent)
+      );
+      border-radius: 0;
+      background: linear-gradient(
+        180deg,
+        light-dark(
+          color-mix(in oklab, var(--_rn-rule) 6%, transparent),
+          color-mix(in oklab, var(--_rn-rule) 9%, transparent)
+        ),
+        transparent 70%
+      );
+    }
+
+    :where([data-remark-note][data-variant="marginalia"] [data-remark-part="header"]) {
+      align-items: center;
+      gap: normal;
+      margin-block: 0 5px;
+    }
+
+    :where([data-remark-note][data-variant="marginalia"] [data-remark-part="icon"]) {
+      position: absolute;
+      inset-inline-start: 8px;
+      inset-block-start: 15px;
+      align-items: normal;
+      flex: initial;
+      height: auto;
+    }
+
+    :where([data-remark-note][data-variant="marginalia"] [data-remark-part="icon"] svg) {
+      width: 30px;
+      height: 30px;
+      color: var(--_rn-rule);
+    }
+
+    :where([data-remark-note][data-variant="marginalia"] [data-remark-part="title"]) {
+      font-weight: 700;
+      font-size: 11.5px;
+      line-height: 16px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    :where([data-remark-note][data-variant="marginalia"] [data-remark-part="content"]) {
+      font-size: 16px;
+      line-height: 1.62;
+    }
+  }
+
+  @layer modes {
+    @media (forced-colors: active) {
+      :where([data-remark-note][data-variant="marginalia"]) {
+        border-block-start-color: CanvasText;
+        border-block-end-color: CanvasText;
+        background: none;
+      }
+    }
+  }
+}

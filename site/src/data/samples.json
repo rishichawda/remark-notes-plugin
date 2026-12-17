@@ -1,0 +1,26 @@
+{
+  "note": {
+    "title": "Good to know",
+    "body": "`info` is an alias for `note`, so GitHub-style markers keep working."
+  },
+  "tip": {
+    "title": "Pick a look",
+    "body": "Import one extra stylesheet next to the core file and set `variant`."
+  },
+  "important": {
+    "title": "Order does not matter",
+    "body": "Looks live in a cascade layer, so either import order gives the same result."
+  },
+  "warning": {
+    "title": "Breaking in 3.0",
+    "body": "Notes now render as `<aside>` instead of `<blockquote>`."
+  },
+  "quote": {
+    "title": "Same markup, new voice",
+    "body": "A note is plain markdown until a look gives it a face."
+  },
+  "bonus": {
+    "title": "Dark mode included",
+    "body": "It follows the OS, or your `data-theme` attribute."
+  }
+}

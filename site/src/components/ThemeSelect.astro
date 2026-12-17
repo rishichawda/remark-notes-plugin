@@ -1,0 +1,24 @@
+---
+// Replaces Starlight's theme picker with the board's single button. It switches between
+// light and dark and stores the choice under the key Starlight's own head script reads
+// before first paint, so a reload shows the chosen scheme without a flash.
+---
+
+<button class="iconbtn" type="button" data-theme-toggle aria-label="Switch colour scheme">
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"></path></svg>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('starlight-theme', next);
+      } catch {
+        // storage blocked: the choice lasts for this page view
+      }
+    });
+  });
+</script>

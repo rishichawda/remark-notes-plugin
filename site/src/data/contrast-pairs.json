@@ -1,0 +1,810 @@
+[
+  {
+    "fg": "--site-text",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "body text on page"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "muted text on page"
+  },
+  {
+    "fg": "--site-accent",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "accent as text on page"
+  },
+  {
+    "fg": "--site-on-accent",
+    "bg": "--site-accent",
+    "scheme": "light",
+    "label": "chip text on accent fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-dot",
+    "scheme": "light",
+    "label": "body text over the dotted background"
+  },
+  {
+    "fg": "--site-accent",
+    "bg": "--site-page",
+    "scheme": "light",
+    "min": 3,
+    "label": "squiggle underline on page (non-text)"
+  },
+  {
+    "fg": "--site-accent",
+    "bg": "--site-dot",
+    "scheme": "light",
+    "min": 3,
+    "label": "squiggle underline over the dotted background (non-text)"
+  },
+  {
+    "fg": "--site-note",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "note hue as text on page"
+  },
+  {
+    "fg": "--site-note-on-rule",
+    "bg": "--site-note-rule",
+    "scheme": "light",
+    "label": "note ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-note-rule",
+    "bg": "--site-page",
+    "scheme": "light",
+    "min": 3,
+    "label": "note rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-tip",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "tip hue as text on page"
+  },
+  {
+    "fg": "--site-tip-on-rule",
+    "bg": "--site-tip-rule",
+    "scheme": "light",
+    "label": "tip ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-tip-rule",
+    "bg": "--site-page",
+    "scheme": "light",
+    "min": 3,
+    "label": "tip rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-important",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "important hue as text on page"
+  },
+  {
+    "fg": "--site-important-on-rule",
+    "bg": "--site-important-rule",
+    "scheme": "light",
+    "label": "important ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-important-rule",
+    "bg": "--site-page",
+    "scheme": "light",
+    "min": 3,
+    "label": "important rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-warning",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "warning hue as text on page"
+  },
+  {
+    "fg": "--site-warning-on-rule",
+    "bg": "--site-warning-rule",
+    "scheme": "light",
+    "label": "warning ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-warning-rule",
+    "bg": "--site-page",
+    "scheme": "light",
+    "min": 3,
+    "label": "warning rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-quote",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "quote hue as text on page"
+  },
+  {
+    "fg": "--site-quote-on-rule",
+    "bg": "--site-quote-rule",
+    "scheme": "light",
+    "label": "quote ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-quote-rule",
+    "bg": "--site-page",
+    "scheme": "light",
+    "min": 3,
+    "label": "quote rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-bonus",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "bonus hue as text on page"
+  },
+  {
+    "fg": "--site-bonus-on-rule",
+    "bg": "--site-bonus-rule",
+    "scheme": "light",
+    "label": "bonus ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-bonus-rule",
+    "bg": "--site-page",
+    "scheme": "light",
+    "min": 3,
+    "label": "bonus rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-note",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-note-rule",
+      "over": "--site-page",
+      "amount": "--site-note-tint-mix"
+    },
+    "scheme": "light",
+    "label": "note hue (note title and icon) on the note note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-note-rule",
+      "over": "--site-page",
+      "amount": "--site-note-tint-mix"
+    },
+    "scheme": "light",
+    "label": "body text on the note note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-note-rule",
+      "over": "--site-page",
+      "amount": "--site-note-tint-mix"
+    },
+    "scheme": "light",
+    "label": "muted text on the note note fill"
+  },
+  {
+    "fg": "--site-tip",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-tip-rule",
+      "over": "--site-page",
+      "amount": "--site-tip-tint-mix"
+    },
+    "scheme": "light",
+    "label": "tip hue (note title and icon) on the tip note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-tip-rule",
+      "over": "--site-page",
+      "amount": "--site-tip-tint-mix"
+    },
+    "scheme": "light",
+    "label": "body text on the tip note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-tip-rule",
+      "over": "--site-page",
+      "amount": "--site-tip-tint-mix"
+    },
+    "scheme": "light",
+    "label": "muted text on the tip note fill"
+  },
+  {
+    "fg": "--site-important",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-important-rule",
+      "over": "--site-page",
+      "amount": "--site-important-tint-mix"
+    },
+    "scheme": "light",
+    "label": "important hue (note title and icon) on the important note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-important-rule",
+      "over": "--site-page",
+      "amount": "--site-important-tint-mix"
+    },
+    "scheme": "light",
+    "label": "body text on the important note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-important-rule",
+      "over": "--site-page",
+      "amount": "--site-important-tint-mix"
+    },
+    "scheme": "light",
+    "label": "muted text on the important note fill"
+  },
+  {
+    "fg": "--site-warning",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-warning-rule",
+      "over": "--site-page",
+      "amount": "--site-warning-tint-mix"
+    },
+    "scheme": "light",
+    "label": "warning hue (note title and icon) on the warning note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-warning-rule",
+      "over": "--site-page",
+      "amount": "--site-warning-tint-mix"
+    },
+    "scheme": "light",
+    "label": "body text on the warning note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-warning-rule",
+      "over": "--site-page",
+      "amount": "--site-warning-tint-mix"
+    },
+    "scheme": "light",
+    "label": "muted text on the warning note fill"
+  },
+  {
+    "fg": "--site-quote",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-quote-rule",
+      "over": "--site-page",
+      "amount": "--site-quote-tint-mix"
+    },
+    "scheme": "light",
+    "label": "quote hue (note title and icon) on the quote note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-quote-rule",
+      "over": "--site-page",
+      "amount": "--site-quote-tint-mix"
+    },
+    "scheme": "light",
+    "label": "body text on the quote note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-quote-rule",
+      "over": "--site-page",
+      "amount": "--site-quote-tint-mix"
+    },
+    "scheme": "light",
+    "label": "muted text on the quote note fill"
+  },
+  {
+    "fg": "--site-bonus",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-bonus-rule",
+      "over": "--site-page",
+      "amount": "--site-bonus-tint-mix"
+    },
+    "scheme": "light",
+    "label": "bonus hue (note title and icon) on the bonus note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-bonus-rule",
+      "over": "--site-page",
+      "amount": "--site-bonus-tint-mix"
+    },
+    "scheme": "light",
+    "label": "body text on the bonus note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-bonus-rule",
+      "over": "--site-page",
+      "amount": "--site-bonus-tint-mix"
+    },
+    "scheme": "light",
+    "label": "muted text on the bonus note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "body text on page"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "muted text on page"
+  },
+  {
+    "fg": "--site-accent",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "accent as text on page"
+  },
+  {
+    "fg": "--site-on-accent",
+    "bg": "--site-accent",
+    "scheme": "dark",
+    "label": "chip text on accent fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-dot",
+    "scheme": "dark",
+    "label": "body text over the dotted background"
+  },
+  {
+    "fg": "--site-accent",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "min": 3,
+    "label": "squiggle underline on page (non-text)"
+  },
+  {
+    "fg": "--site-accent",
+    "bg": "--site-dot",
+    "scheme": "dark",
+    "min": 3,
+    "label": "squiggle underline over the dotted background (non-text)"
+  },
+  {
+    "fg": "--site-note",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "note hue as text on page"
+  },
+  {
+    "fg": "--site-note-on-rule",
+    "bg": "--site-note-rule",
+    "scheme": "dark",
+    "label": "note ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-note-rule",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "min": 3,
+    "label": "note rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-tip",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "tip hue as text on page"
+  },
+  {
+    "fg": "--site-tip-on-rule",
+    "bg": "--site-tip-rule",
+    "scheme": "dark",
+    "label": "tip ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-tip-rule",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "min": 3,
+    "label": "tip rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-important",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "important hue as text on page"
+  },
+  {
+    "fg": "--site-important-on-rule",
+    "bg": "--site-important-rule",
+    "scheme": "dark",
+    "label": "important ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-important-rule",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "min": 3,
+    "label": "important rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-warning",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "warning hue as text on page"
+  },
+  {
+    "fg": "--site-warning-on-rule",
+    "bg": "--site-warning-rule",
+    "scheme": "dark",
+    "label": "warning ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-warning-rule",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "min": 3,
+    "label": "warning rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-quote",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "quote hue as text on page"
+  },
+  {
+    "fg": "--site-quote-on-rule",
+    "bg": "--site-quote-rule",
+    "scheme": "dark",
+    "label": "quote ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-quote-rule",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "min": 3,
+    "label": "quote rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-bonus",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "bonus hue as text on page"
+  },
+  {
+    "fg": "--site-bonus-on-rule",
+    "bg": "--site-bonus-rule",
+    "scheme": "dark",
+    "label": "bonus ink on its solid rule fill"
+  },
+  {
+    "fg": "--site-bonus-rule",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "min": 3,
+    "label": "bonus rule on page (non-text border or icon)"
+  },
+  {
+    "fg": "--site-note",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-note-rule",
+      "over": "--site-page",
+      "amount": "--site-note-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "note hue (note title and icon) on the note note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-note-rule",
+      "over": "--site-page",
+      "amount": "--site-note-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "body text on the note note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-note-rule",
+      "over": "--site-page",
+      "amount": "--site-note-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "muted text on the note note fill"
+  },
+  {
+    "fg": "--site-tip",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-tip-rule",
+      "over": "--site-page",
+      "amount": "--site-tip-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "tip hue (note title and icon) on the tip note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-tip-rule",
+      "over": "--site-page",
+      "amount": "--site-tip-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "body text on the tip note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-tip-rule",
+      "over": "--site-page",
+      "amount": "--site-tip-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "muted text on the tip note fill"
+  },
+  {
+    "fg": "--site-important",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-important-rule",
+      "over": "--site-page",
+      "amount": "--site-important-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "important hue (note title and icon) on the important note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-important-rule",
+      "over": "--site-page",
+      "amount": "--site-important-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "body text on the important note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-important-rule",
+      "over": "--site-page",
+      "amount": "--site-important-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "muted text on the important note fill"
+  },
+  {
+    "fg": "--site-warning",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-warning-rule",
+      "over": "--site-page",
+      "amount": "--site-warning-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "warning hue (note title and icon) on the warning note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-warning-rule",
+      "over": "--site-page",
+      "amount": "--site-warning-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "body text on the warning note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-warning-rule",
+      "over": "--site-page",
+      "amount": "--site-warning-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "muted text on the warning note fill"
+  },
+  {
+    "fg": "--site-quote",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-quote-rule",
+      "over": "--site-page",
+      "amount": "--site-quote-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "quote hue (note title and icon) on the quote note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-quote-rule",
+      "over": "--site-page",
+      "amount": "--site-quote-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "body text on the quote note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-quote-rule",
+      "over": "--site-page",
+      "amount": "--site-quote-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "muted text on the quote note fill"
+  },
+  {
+    "fg": "--site-bonus",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-bonus-rule",
+      "over": "--site-page",
+      "amount": "--site-bonus-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "bonus hue (note title and icon) on the bonus note fill"
+  },
+  {
+    "fg": "--site-text",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-bonus-rule",
+      "over": "--site-page",
+      "amount": "--site-bonus-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "body text on the bonus note fill"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": {
+      "kind": "tint",
+      "color": "--site-bonus-rule",
+      "over": "--site-page",
+      "amount": "--site-bonus-tint-mix"
+    },
+    "scheme": "dark",
+    "label": "muted text on the bonus note fill"
+  },
+  {
+    "fg": "--site-accent-text",
+    "bg": "--site-page",
+    "scheme": "light",
+    "label": "link text on page"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-chip",
+    "scheme": "light",
+    "label": "body text on chip and inline code surface"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-chip",
+    "scheme": "light",
+    "label": "muted text on chip and inline code surface"
+  },
+  {
+    "fg": "--site-accent-text",
+    "bg": "--site-chip",
+    "scheme": "light",
+    "label": "link text on chip surface"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-surface",
+    "scheme": "light",
+    "label": "body text on panel surface"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-surface",
+    "scheme": "light",
+    "label": "muted text on panel surface"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-code",
+    "scheme": "light",
+    "label": "body text on code box"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-code",
+    "scheme": "light",
+    "label": "muted text on code box"
+  },
+  {
+    "fg": "--site-accent-text",
+    "bg": "--site-page",
+    "scheme": "dark",
+    "label": "link text on page"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-chip",
+    "scheme": "dark",
+    "label": "body text on chip and inline code surface"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-chip",
+    "scheme": "dark",
+    "label": "muted text on chip and inline code surface"
+  },
+  {
+    "fg": "--site-accent-text",
+    "bg": "--site-chip",
+    "scheme": "dark",
+    "label": "link text on chip surface"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-surface",
+    "scheme": "dark",
+    "label": "body text on panel surface"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-surface",
+    "scheme": "dark",
+    "label": "muted text on panel surface"
+  },
+  {
+    "fg": "--site-text",
+    "bg": "--site-code",
+    "scheme": "dark",
+    "label": "body text on code box"
+  },
+  {
+    "fg": "--site-muted",
+    "bg": "--site-code",
+    "scheme": "dark",
+    "label": "muted text on code box"
+  }
+]

@@ -1,0 +1,69 @@
+// The changelog is one file in the repository, CHANGELOG.md. A workflow adds each release to it
+// and the docs site renders it, so these tests cover the script that edits it, the file's shape
+// and the site page that reads it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { applyRelease, normalizeBody, versionOf } from '../../.github/scripts/changelog-entry.mjs';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const file = readFileSync(`${root}CHANGELOG.md`, 'utf8');
+
+test('changelog: a tag with or without v names the same version', () => {
+  assert.equal(versionOf('v2.1.0'), '2.1.0');
+  assert.equal(versionOf('2.0.1'), '2.0.1');
+});
+
+test('changelog: release notes drop repeated headings and sit under the version heading', () => {
+  const body = "## What's Changed\n## What's Changed\n* One change by @someone in https://example.test/1\n\n\n\n**Full Changelog**: https://example.test/compare";
+  assert.equal(
+    normalizeBody(body),
+    "### What's Changed\n* One change by @someone in https://example.test/1\n\n**Full Changelog**: https://example.test/compare",
+  );
+});
+
+test('changelog: a new release goes above the older ones', () => {
+  const before = '# Changelog\n\n<!-- releases -->\n\n## 1.0.0 - 2025-04-04\n\nFirst release.\n';
+  const after = applyRelease(before, { version: '1.1.0', date: '2025-05-01', body: 'A fix.' });
+  assert.ok(after.indexOf('## 1.1.0 - 2025-05-01') < after.indexOf('## 1.0.0 - 2025-04-04'));
+  assert.match(after, /## 1\.1\.0 - 2025-05-01\n\nA fix\.\n/);
+});
+
+test('changelog: a draft section keeps its text and only gets the release date', () => {
+  const before = '<!-- releases -->\n\n## 3.0.0 - Unreleased\n\nWritten ahead of the release.\n\n## 2.1.0 - 2026-09-11\n\nOlder.\n';
+  const after = applyRelease(before, { version: '3.0.0', date: '2026-12-20', body: 'Generated notes that must not replace the draft.' });
+  assert.match(after, /## 3\.0\.0 - 2026-12-20\n\nWritten ahead of the release\./);
+  assert.ok(!after.includes('Generated notes'));
+  assert.equal(after.match(/## 3\.0\.0/g).length, 1);
+});
+
+test('changelog: running the same release twice adds it once', () => {
+  const before = '<!-- releases -->\n\n## 1.0.0 - 2025-04-04\n\nFirst release.\n';
+  const release = { version: '1.1.0', date: '2025-05-01', body: 'A fix.' };
+  const once = applyRelease(before, release);
+  assert.equal(applyRelease(once, release), once);
+});
+
+test('changelog: an empty release body still gets an entry', () => {
+  const after = applyRelease('<!-- releases -->\n', { version: '1.0.1', date: '2025-04-04', body: '' });
+  assert.match(after, /## 1\.0\.1 - 2025-04-04\n\nNo notes were written for this release\./);
+});
+
+test('changelog: CHANGELOG.md lists every published release, newest first, each with a date', () => {
+  const versions = [...file.matchAll(/^## (\d+\.\d+\.\d+) - (\S+)$/gm)];
+  assert.ok(file.includes('<!-- releases -->'), 'the marker line the workflow inserts after');
+  assert.deepEqual(
+    versions.map((m) => m[1]),
+    ['3.0.0', '2.1.0', '2.0.1', '2.0.0', '1.0.2', '1.0.1', '1.0.0'],
+  );
+  for (const [, version, date] of versions) {
+    assert.match(date, /^(\d{4}-\d{2}-\d{2}|Unreleased)$/, `${version} has a date`);
+  }
+});
+
+test('changelog: the site shows CHANGELOG.md, not a copy of it', () => {
+  assert.ok(!existsSync(`${root}site/src/content/docs/reference/changelog.md`), 'no hand-written copy under docs');
+  const page = readFileSync(`${root}site/src/pages/reference/changelog.astro`, 'utf8');
+  assert.match(page, /CHANGELOG\.md|changelog/i);
+});

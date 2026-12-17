@@ -1,0 +1,20 @@
+---
+// The board's page head: a mono crumb (the sidebar group the page sits in), then the title
+// in the display face. A page on the splash template without a `hero` writes its own <h1>
+// in its own hero (the home page does), so this renders nothing for it and the page has
+// exactly one h1.
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const { data } = entry;
+const pageOwnsHeading = data.template === 'splash' && !data.hero;
+const group = sidebar.find((item) => item.type === 'group' && item.entries.some((e) => e.type === 'link' && e.isCurrent));
+const crumb = group?.type === 'group' ? group.label : undefined;
+---
+
+{
+  !pageOwnsHeading && (
+    <>
+      {crumb && <p class="crumb">{crumb}</p>}
+      <h1 id="_top" class="doc-title">{data.title}</h1>
+    </>
+  )
+}

@@ -4,12 +4,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/**'
+      - 'site/**'
       - 'lib/**'
+      - 'looks/**'
       - 'index.ts'
+      - 'browser.ts'
       - 'styles.css'
       - 'package.json'
-      - 'README.md'
+      - 'CHANGELOG.md'
       - '.github/workflows/deploy-docs.yml'
 
   # Allow manual trigger
@@ -29,6 +31,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Name of Astro's output folder inside the site package.
+      SITE_OUT: dist
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,30 +43,32 @@ jobs:
         with:
           node-version: '24'
           cache: 'yarn'
-          cache-dependency-path: docs/yarn.lock
+          cache-dependency-path: |
+            yarn.lock
+            site/yarn.lock
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Install Root Dependencies & Build Plugin
         run: |
-          yarn install --frozen-lockfile
+          yarn install --immutable
           yarn build
 
       - name: Install Docs Dependencies
         run: |
-          cd docs
-          yarn install --frozen-lockfile
+          cd site
+          yarn install --immutable
 
       - name: Build Documentation Site
         run: |
-          cd docs
+          cd site
           yarn build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./docs/build
+          path: site/${{ env.SITE_OUT }}
 
   deploy:
     environment:

@@ -1,0 +1,44 @@
+[
+  {
+    "type": "note",
+    "title": "Note",
+    "aliases": ["info"],
+    "whenToUse": "General information the reader should know.",
+    "defaultTitle": "note"
+  },
+  {
+    "type": "tip",
+    "title": "Tip",
+    "aliases": ["hint"],
+    "whenToUse": "Suggestions and best practices.",
+    "defaultTitle": "tip"
+  },
+  {
+    "type": "important",
+    "title": "Important",
+    "aliases": [],
+    "whenToUse": "Information the reader must not miss.",
+    "defaultTitle": "important"
+  },
+  {
+    "type": "warning",
+    "title": "Warning",
+    "aliases": ["caution", "attention", "danger", "error"],
+    "whenToUse": "Risks and breaking behavior.",
+    "defaultTitle": "warning"
+  },
+  {
+    "type": "quote",
+    "title": "Quote",
+    "aliases": ["cite"],
+    "whenToUse": "Quotations and references.",
+    "defaultTitle": "quote"
+  },
+  {
+    "type": "bonus",
+    "title": "Bonus",
+    "aliases": [],
+    "whenToUse": "Optional extra material.",
+    "defaultTitle": "bonus"
+  }
+]

@@ -1,0 +1,16 @@
+---
+// Loads the plugin's stylesheets for the custom pages: the core file (the default tint look
+// and every note's base) and the nine look files. Markdown pages get the core styles from
+// the plugin itself; a custom Astro page has to import them, and only the pages that render
+// notes use this component, so a page never loads the core file twice.
+import 'remark-notes-plugin/styles.css';
+import 'remark-notes-plugin/looks/band.css';
+import 'remark-notes-plugin/looks/eyebrow.css';
+import 'remark-notes-plugin/looks/glass.css';
+import 'remark-notes-plugin/looks/gradient.css';
+import 'remark-notes-plugin/looks/layered.css';
+import 'remark-notes-plugin/looks/marginalia.css';
+import 'remark-notes-plugin/looks/neo.css';
+import 'remark-notes-plugin/looks/pill.css';
+import 'remark-notes-plugin/looks/terminal.css';
+---

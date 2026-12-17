@@ -1,0 +1,17 @@
+---
+// One card per supported setup, each linking to its own page. Used by Get started.
+import frameworks from '../data/frameworks.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<ul class="fwgrid not-content">
+  {
+    frameworks.map((framework) => (
+      <li class="fwcard">
+        <h3><a href={`${base}/frameworks/${framework.slug}/`}>{framework.name}</a></h3>
+        <p>{framework.blurb}</p>
+      </li>
+    ))
+  }
+</ul>

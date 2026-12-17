@@ -1,0 +1,73 @@
+---
+// The board's "Try it" panel: type chips over the markdown, look chips over the stage. The
+// server renders the first state (a tip in the default look), so the panel is complete
+// without JavaScript, where the chips are hidden. The script re-renders the note with the
+// plugin's browser entry when a chip is pressed. The markdown is the sample the note was
+// made from, so the code and the note cannot disagree.
+import Aside from './Aside.astro';
+import looks from '../data/looks.json';
+import notes from '../data/notes.json';
+import samples from '../data/samples.json';
+import { sampleMarkdown } from '../lib/snippets.mjs';
+
+const initial = { type: 'tip', look: 'tint' };
+const markdown = Object.fromEntries(
+  notes.map((note) => [note.type, sampleMarkdown(note.type, samples[note.type as keyof typeof samples])]),
+);
+---
+
+<div class="panel try" id="try-panel" data-markdown={JSON.stringify(markdown)}>
+  <div>
+    <div class="try-h">
+      <span class="lbl" id="try-type-label">Markdown</span>
+      <div class="chips" role="group" aria-labelledby="try-type-label" data-js hidden>
+        {notes.map((note) => <button class="chip" type="button" data-type={note.type} aria-pressed={note.type === initial.type}>{note.type}</button>)}
+      </div>
+    </div>
+    <pre class="md"><code id="try-md">{markdown[initial.type]}</code></pre>
+  </div>
+  <div>
+    <div class="try-h">
+      <span class="lbl" id="try-look-label">Look</span>
+      <div class="chips" role="group" aria-labelledby="try-look-label" data-js hidden>
+        {looks.map((look) => <button class="chip" type="button" data-look={look.id} aria-pressed={look.id === initial.look}>{look.id}</button>)}
+      </div>
+    </div>
+    <div class="stage" id="try-stage"><Aside type={initial.type} look="tint" /></div>
+    <p class="visually-hidden" id="try-status" role="status"></p>
+  </div>
+</div>
+
+<script>
+  import { renderNotes } from '../lib/render-browser';
+  import type { NoteVariant } from 'remark-notes-plugin/browser';
+
+  const panel = document.querySelector<HTMLElement>('#try-panel');
+  const md = document.querySelector<HTMLElement>('#try-md');
+  const stage = document.querySelector<HTMLElement>('#try-stage');
+  const status = document.querySelector<HTMLElement>('#try-status');
+  if (panel && md && stage && status) {
+    const markdown: Record<string, string> = JSON.parse(panel.dataset.markdown ?? '{}');
+    const state = { type: 'tip', look: 'tint' };
+    panel.querySelectorAll<HTMLElement>('[data-js]').forEach((el) => (el.hidden = false));
+
+    const draw = async (announce: string) => {
+      md.textContent = markdown[state.type];
+      // The plugin's output for a fixed sample: the pipeline drops raw HTML from its input.
+      stage.innerHTML = await renderNotes(markdown[state.type], { variant: state.look as NoteVariant });
+      stage.classList.toggle('vivid', state.look === 'glass');
+      status.textContent = announce;
+    };
+
+    panel.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-type], button[data-look]');
+      if (!button) return;
+      if (button.dataset.type) state.type = button.dataset.type;
+      if (button.dataset.look) state.look = button.dataset.look;
+      panel.querySelectorAll<HTMLButtonElement>('button[data-type]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === state.type)));
+      panel.querySelectorAll<HTMLButtonElement>('button[data-look]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.look === state.look)));
+      void draw(`Showing the ${state.type} note in the ${state.look} look`);
+    });
+    stage.classList.toggle('vivid', false);
+  }
+</script>

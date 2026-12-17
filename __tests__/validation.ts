@@ -12,7 +12,7 @@ import rehypeStringify from 'rehype-stringify'
 import remarkNotes from '../index.js'
 
 test('remark-notes: invalid note type is ignored (graceful degradation)', async () => {
-  const markdown = '> [!warning]\n> This is an invalid note type'
+  const markdown = '> [!unknown]\n> This is an invalid note type'
   
   const file = await unified()
     .use(remarkParse)
@@ -33,7 +33,7 @@ test('remark-notes: invalid note type is ignored (graceful degradation)', async 
     'Invalid note type should not be transformed into a note')
   
   // Should still contain the original marker
-  assert.ok(output.includes('[!warning]'), 
+  assert.ok(output.includes('[!unknown]'), 
     'Original marker should be preserved for invalid types')
 })
 
@@ -90,7 +90,7 @@ test('remark-notes: multiple notes with mixed valid and invalid types', async ()
 > [!note]
 > Valid note
 
-> [!warning]
+> [!unknown]
 > Invalid type
 
 > [!tip]
@@ -114,7 +114,7 @@ test('remark-notes: multiple notes with mixed valid and invalid types', async ()
     'Second valid note should be transformed')
   
   // Invalid note should remain as blockquote
-  assert.ok(output.includes('[!warning]'), 
+  assert.ok(output.includes('[!unknown]'), 
     'Invalid note marker should be preserved')
   
   // Count blockquotes (should have 1 for the invalid type)

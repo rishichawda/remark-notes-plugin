@@ -1,0 +1,176 @@
+[
+  {
+    "label": "Start",
+    "items": [
+      {
+        "slug": "start/introduction",
+        "label": "Introduction"
+      },
+      {
+        "slug": "start/get-started",
+        "label": "Get started"
+      },
+      {
+        "slug": "start/upgrading",
+        "label": "Upgrading from 2.x"
+      }
+    ]
+  },
+  {
+    "label": "Frameworks",
+    "items": [
+      {
+        "slug": "frameworks/astro",
+        "label": "Astro"
+      },
+      {
+        "slug": "frameworks/docusaurus",
+        "label": "Docusaurus"
+      },
+      {
+        "slug": "frameworks/nextjs",
+        "label": "Next.js"
+      },
+      {
+        "slug": "frameworks/eleventy",
+        "label": "Eleventy"
+      },
+      {
+        "slug": "frameworks/gatsby",
+        "label": "Gatsby"
+      },
+      {
+        "slug": "frameworks/node",
+        "label": "Node and unified"
+      },
+      {
+        "slug": "frameworks/other-tools",
+        "label": "Other tools"
+      }
+    ]
+  },
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "slug": "guides/choosing-a-look",
+        "label": "Choosing a look"
+      },
+      {
+        "slug": "guides/theming",
+        "label": "Theming and tokens"
+      },
+      {
+        "slug": "guides/titles-and-icons",
+        "label": "Titles and icons"
+      },
+      {
+        "slug": "guides/sanitizing",
+        "label": "Sanitizing"
+      },
+      {
+        "slug": "guides/accessibility",
+        "label": "Accessibility"
+      },
+      {
+        "slug": "guides/troubleshooting",
+        "label": "Troubleshooting"
+      }
+    ]
+  },
+  {
+    "label": "Notes",
+    "items": [
+      {
+        "slug": "notes/note",
+        "label": "Note"
+      },
+      {
+        "slug": "notes/tip",
+        "label": "Tip"
+      },
+      {
+        "slug": "notes/important",
+        "label": "Important"
+      },
+      {
+        "slug": "notes/warning",
+        "label": "Warning"
+      },
+      {
+        "slug": "notes/quote",
+        "label": "Quote"
+      },
+      {
+        "slug": "notes/bonus",
+        "label": "Bonus"
+      }
+    ]
+  },
+  {
+    "label": "Looks",
+    "items": [
+      {
+        "slug": "looks/tint",
+        "label": "Tint"
+      },
+      {
+        "slug": "looks/band",
+        "label": "Band"
+      },
+      {
+        "slug": "looks/pill",
+        "label": "Pill"
+      },
+      {
+        "slug": "looks/terminal",
+        "label": "Terminal"
+      },
+      {
+        "slug": "looks/marginalia",
+        "label": "Marginalia"
+      },
+      {
+        "slug": "looks/layered",
+        "label": "Layered"
+      },
+      {
+        "slug": "looks/eyebrow",
+        "label": "Eyebrow"
+      },
+      {
+        "slug": "looks/neo",
+        "label": "Neo"
+      },
+      {
+        "slug": "looks/gradient",
+        "label": "Gradient"
+      },
+      {
+        "slug": "looks/glass",
+        "label": "Glass"
+      }
+    ]
+  },
+  {
+    "label": "Reference",
+    "items": [
+      {
+        "slug": "reference/options",
+        "label": "Options"
+      },
+      {
+        "slug": "reference/tokens",
+        "label": "Tokens"
+      },
+      {
+        "slug": "reference/parts",
+        "label": "Parts and data attributes"
+      },
+      {
+        "slug": "reference/changelog",
+        "label": "Changelog"
+      }
+    ]
+  }
+]

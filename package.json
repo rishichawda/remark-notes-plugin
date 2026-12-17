@@ -1,7 +1,7 @@
 {
   "name": "remark-notes-plugin",
   "version": "2.1.0",
-  "description": "A remark plugin that transforms markdown quotes into styled note elements",
+  "description": "A remark plugin that turns markdown blockquotes into styled note callouts: six types, custom titles, light and dark themes, ten looks.",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/rishichawda/remark-notes-plugin/issues"
@@ -21,7 +21,13 @@
       "require": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js",
+      "default": "./dist/browser.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./looks/*.css": "./dist/looks/*.css"
   },
   "files": [
     "dist/",
@@ -31,8 +37,8 @@
   "scripts": {
     "build:ts": "tsc",
     "watch:ts": "tsc -w",
-    "build:css": "postcss styles.css -o dist/styles.css",
-    "watch:css": "postcss styles.css -o dist/styles.css --watch",
+    "build:css": "postcss styles.css -o dist/styles.css && postcss \"looks/*.css\" --dir dist/looks",
+    "watch:css": "postcss styles.css -o dist/styles.css --watch & postcss \"looks/*.css\" --dir dist/looks --watch",
     "build": "yarn build:ts && yarn build:css",
     "watch": "yarn watch:ts & yarn watch:css",
     "test": "node --loader ts-node/esm __tests__/index.ts",
@@ -40,24 +46,37 @@
     "test:custom-prefix": "node --loader ts-node/esm __tests__/custom-prefix.ts",
     "test:validation": "node --loader ts-node/esm __tests__/validation.ts",
     "test:edge-cases": "node --loader ts-node/esm __tests__/edge-cases.ts",
-    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases",
+    "test:types": "node --loader ts-node/esm __tests__/types.ts",
+    "test:titles": "node --loader ts-node/esm __tests__/titles.ts",
+    "test:markup": "node --loader ts-node/esm __tests__/markup.ts",
+    "test:sanitize": "node --loader ts-node/esm __tests__/sanitize.ts",
+    "test:icons": "node --loader ts-node/esm __tests__/icons.ts",
+    "test:looks": "node --loader ts-node/esm __tests__/looks.ts",
+    "test:browser": "node --loader ts-node/esm __tests__/browser.ts",
+    "test:package-deps": "node --loader ts-node/esm __tests__/package-deps.ts",
+    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:markup && yarn test:sanitize && yarn test:icons && yarn test:looks && yarn test:browser",
     "generate:fixtures": "node --loader ts-node/esm __tests__/generate-fixtures.ts"
   },
   "keywords": [
     "remark",
     "remark-plugin",
+    "unified",
     "markdown",
     "notes",
+    "callout",
+    "admonition",
+    "blockquote",
     "astro"
   ],
   "dependencies": {
-    "hast": "^1.0.0",
-    "mdast": "^3.0.0",
+    "@types/hast": "^3.0.4",
+    "@types/unist": "^3.0.3",
+    "hast-util-sanitize": "^5.0.2",
     "unified": "^11.0.4",
-    "unist": "^0.0.1",
     "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
+    "@types/mdast": "^4.0.4",
     "@types/node": "^20.10.5",
     "autoprefixer": "^10.4.21",
     "cssnano": "^7.0.6",
@@ -65,10 +84,12 @@
     "postcss-cli": "^11.0.1",
     "rehype-parse": "^9.0.1",
     "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
     "rehype-stringify": "^10.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
-  }
+  },
+  "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba"
 }

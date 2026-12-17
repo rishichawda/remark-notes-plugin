@@ -1,0 +1,120 @@
+/*
+ * Neo-brutalist: a thick ink border, a hard offset shadow in the note color and a
+ * flat, slightly tilted sticker label. The shadow grows with severity. Opt in with
+ * the variant option set to 'neo' and import this file next to the core stylesheet.
+ * Reads --rn-ink for the border and --rn-surface for the fill; set them when the page
+ * is not white or #1b1b1f.
+ */
+
+@layer remark-notes {
+  @layer core, looks, modes;
+
+  @layer looks {
+    :where([data-remark-note][data-variant="neo"]) {
+      --rn-icon-sw: 2;
+      --rn-icon-cap: square;
+      --rn-icon-join: miter;
+      --rn-icon-body-fill: none;
+      --_rn-neo-offset: 4px;
+      --_rn-neo-border: 3px;
+
+      padding: 14px 18px 16px;
+      border: var(--_rn-neo-border) solid var(--_rn-ink);
+      border-radius: 6px;
+      background: var(--_rn-surface);
+      box-shadow: var(--_rn-neo-offset) var(--_rn-neo-offset) 0 var(--_rn-rule);
+    }
+
+    :where([data-remark-note="important"][data-variant="neo"]) {
+      --_rn-neo-offset: 5px;
+    }
+
+    :where([data-remark-note="warning"][data-variant="neo"]) {
+      --_rn-neo-offset: 7px;
+    }
+
+    /* Half the border and shadow on narrow screens, so the offset shadow stays inside the column. */
+    @media (max-width: 480px) {
+      :where([data-remark-note][data-variant="neo"]) {
+        --_rn-neo-border: 1.5px;
+
+        box-shadow: calc(var(--_rn-neo-offset) / 2) calc(var(--_rn-neo-offset) / 2) 0 var(--_rn-rule);
+      }
+    }
+
+    :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-block: 0 10px;
+      padding: 4px 10px 4px 8px;
+      border: 2px solid var(--_rn-ink);
+      border-radius: 4px;
+      background: var(--_rn-rule);
+      transform: rotate(-1deg);
+    }
+
+    :where([data-remark-note][data-variant="neo"] [data-remark-part="icon"]) {
+      align-items: normal;
+      flex: initial;
+      height: auto;
+    }
+
+    :where([data-remark-note][data-variant="neo"] [data-remark-part="icon"] svg) {
+      width: 15px;
+      height: 15px;
+      color: var(--_rn-on-rule);
+    }
+
+    :where([data-remark-note][data-variant="neo"] [data-remark-part="title"]) {
+      color: var(--_rn-on-rule);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    :where([data-remark-note][data-variant="neo"] [data-remark-part="content"]) {
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+  }
+
+  @layer modes {
+    @media (forced-colors: active) {
+      :where([data-remark-note][data-variant="neo"]) {
+        border-color: CanvasText;
+        background: Canvas;
+        box-shadow: none;
+      }
+
+      :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
+        border-color: CanvasText;
+        background: Canvas;
+      }
+
+      :where([data-remark-note][data-variant="neo"] [data-remark-part="icon"] svg),
+      :where([data-remark-note][data-variant="neo"] [data-remark-part="title"]) {
+        color: CanvasText;
+      }
+    }
+
+    /* Browsers drop backgrounds when printing, so the label cannot rely on its fill for contrast. */
+    @media print {
+      :where([data-remark-note][data-variant="neo"]) {
+        box-shadow: none;
+      }
+
+      :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
+        background: none;
+      }
+
+      :where([data-remark-note][data-variant="neo"] [data-remark-part="icon"] svg),
+      :where([data-remark-note][data-variant="neo"] [data-remark-part="title"]) {
+        color: var(--_rn-text);
+      }
+    }
+  }
+}

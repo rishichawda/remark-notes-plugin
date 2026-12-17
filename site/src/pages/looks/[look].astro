@@ -1,0 +1,13 @@
+---
+// One page per look, tint included. `/looks/` redirects to `/looks/tint/` (astro.config.mjs).
+import LooksDoc from '../../components/LooksDoc.astro';
+import looks from '../../data/looks.json';
+
+export function getStaticPaths() {
+  return looks.map((look) => ({ params: { look: look.id }, props: { look: look.id } }));
+}
+
+const { look } = Astro.props;
+---
+
+<LooksDoc look={look} />

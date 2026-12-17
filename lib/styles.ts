@@ -12,6 +12,7 @@ const __dirname = dirname(__filename)
 
 // Read CSS file once at module load time
 const cssPath = join(__dirname, '..', 'styles.css')
+// Named export only: a default export makes jiti-based config loaders (Docusaurus) hand back
+// the string instead of the module, so `styles` reads as undefined in index.ts.
 export const styles = readFileSync(cssPath, 'utf-8')
 
-export default styles

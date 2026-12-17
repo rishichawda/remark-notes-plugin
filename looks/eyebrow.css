@@ -1,0 +1,117 @@
+/*
+ * Eyebrow + watermark: a small-caps label, a larger body and a faint outline of the
+ * icon behind the text. Opt in with the variant option set to 'eyebrow' and import
+ * this file next to the core stylesheet. The watermark draws the built-in icon of the
+ * type; custom icons set with the icons option do not change it. Needs --rn-surface
+ * when the page background is not white or #1b1b1f.
+ */
+
+@layer remark-notes {
+  @layer core, looks, modes;
+
+  @layer looks {
+    :where([data-remark-note][data-variant="eyebrow"]) {
+      --rn-icon-sw: 2.2;
+      --rn-icon-body-fill: none;
+
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 16px 64px 18px 22px;
+      border: 1px solid light-dark(
+        color-mix(in oklab, var(--_rn-rule) 30%, transparent),
+        color-mix(in oklab, var(--_rn-rule) 36%, transparent)
+      );
+      border-radius: 12px;
+      background: light-dark(
+        color-mix(in oklab, var(--_rn-rule) 7%, var(--_rn-surface)),
+        color-mix(in oklab, var(--_rn-rule) 10%, var(--_rn-surface))
+      );
+    }
+
+    /* The watermark is the icon outline as a mask, filled with the rule color so it follows the scheme. */
+    :where([data-remark-note][data-variant="eyebrow"])::after {
+      content: "" / "";
+      position: absolute;
+      inset-inline-end: -10px;
+      inset-block-start: 50%;
+      width: 92px;
+      height: 92px;
+      z-index: -1;
+      translate: 0 -50%;
+      background: var(--_rn-rule);
+      opacity: 0.16;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+      pointer-events: none;
+    }
+
+    :where([data-remark-note="note"][data-variant="eyebrow"])::after {
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%202.5h7.5l5%205V19a2.5%202.5%200%200%201-2.5%202.5H7A2.5%202.5%200%200%201%204.5%2019V5A2.5%202.5%200%200%201%207%202.5Z%27%2F%3E%3Cpath%20d%3D%27M14.5%202.5v3.5a1.5%201.5%200%200%200%201.5%201.5h3.5M8.5%2012.5h7M8.5%2016.5h4%27%2F%3E%3C%2Fsvg%3E");
+    }
+
+    :where([data-remark-note="tip"][data-variant="eyebrow"])::after {
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2017v-1.2c0-.8-.3-1.3-.9-1.9A6.2%206.2%200%200%201%206%209.5a6%206%200%200%201%2012%200c0%201.9-.8%203.5-2.1%204.4-.6.5-.9%201.1-.9%201.9V17H9Z%27%2F%3E%3Cpath%20d%3D%27M9.5%2020.5h5%27%2F%3E%3C%2Fsvg%3E");
+    }
+
+    :where([data-remark-note="important"][data-variant="eyebrow"])::after {
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%203.5h12A2.5%202.5%200%200%201%2020.5%206v8a2.5%202.5%200%200%201-2.5%202.5h-5.5L8%2021v-4.5H6A2.5%202.5%200%200%201%203.5%2014V6A2.5%202.5%200%200%201%206%203.5Z%27%2F%3E%3Cpath%20d%3D%27M12%207.3v3.7M12%2013.6h.01%27%2F%3E%3C%2Fsvg%3E");
+    }
+
+    :where([data-remark-note="warning"][data-variant="eyebrow"])::after {
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203.5%2021.2%2019.5H2.8L12%203.5Z%27%2F%3E%3Cpath%20d%3D%27M12%209.8v3.6M12%2016.4h.01%27%2F%3E%3C%2Fsvg%3E");
+    }
+
+    :where([data-remark-note="quote"][data-variant="eyebrow"])::after {
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%204.5v15%27%2F%3E%3Cpath%20d%3D%27M9%207.5h11M9%2012h11M9%2016.5h6%27%2F%3E%3C%2Fsvg%3E");
+    }
+
+    :where([data-remark-note="bonus"][data-variant="eyebrow"])::after {
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203c.7%205.3%203.7%208.3%209%209-5.3.7-8.3%203.7-9%209-.7-5.3-3.7-8.3-9-9%205.3-.7%208.3-3.7%209-9Z%27%2F%3E%3C%2Fsvg%3E");
+    }
+
+    :where([data-remark-note][data-variant="eyebrow"] [data-remark-part="header"]) {
+      align-items: center;
+      gap: 7px;
+      margin-block: 0 7px;
+    }
+
+    :where([data-remark-note][data-variant="eyebrow"] [data-remark-part="icon"]) {
+      align-items: normal;
+      flex: initial;
+      height: auto;
+    }
+
+    :where([data-remark-note][data-variant="eyebrow"] [data-remark-part="icon"] svg) {
+      width: 15px;
+      height: 15px;
+    }
+
+    :where([data-remark-note][data-variant="eyebrow"] [data-remark-part="title"]) {
+      font-weight: 700;
+      font-size: 11.5px;
+      line-height: 16px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    :where([data-remark-note][data-variant="eyebrow"] [data-remark-part="content"]) {
+      font-size: 16.5px;
+      line-height: 1.62;
+    }
+  }
+
+  @layer modes {
+    @media (forced-colors: active) {
+      :where([data-remark-note][data-variant="eyebrow"]) {
+        border-color: CanvasText;
+        background: Canvas;
+      }
+
+      :where([data-remark-note][data-variant="eyebrow"])::after {
+        display: none;
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ import rehypeStringify from 'rehype-stringify'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 
-const FIXTURE_TYPES = ['note', 'tip', 'important', 'quote', 'bonus']
+const FIXTURE_TYPES = ['note', 'tip', 'important', 'warning', 'quote', 'bonus']
 const FIXTURE_DIR = join(__dirname, '__fixtures__')
 
 async function generateFixtures() {

@@ -1,0 +1,94 @@
+/*
+ * Outline + title band: a hairline frame around a tinted header strip with an
+ * uppercase label. Opt in with the variant option set to 'band' and import this
+ * file next to the core stylesheet. Warning gets a solid strip and a heavier frame.
+ */
+
+@layer remark-notes {
+  @layer core, looks, modes;
+
+  @layer looks {
+    :where([data-remark-note][data-variant="band"]) {
+      --rn-border-mix: 40%;
+      --rn-icon-sw: 1.75;
+      --rn-icon-body-fill: none;
+      --_rn-band-ink: var(--_rn-text);
+
+      padding: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: none;
+    }
+
+    :where([data-remark-note="important"][data-variant="band"]) {
+      --rn-border-mix: 44%;
+    }
+
+    :where([data-remark-note="warning"][data-variant="band"]) {
+      --rn-border-mix: 70%;
+      --_rn-band-ink: var(--_rn-on-rule);
+
+      border-width: 1.5px;
+    }
+
+    :where([data-remark-note][data-variant="band"] [data-remark-part="header"]) {
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 8px 14px;
+      background: color-mix(in oklab, var(--_rn-rule) 10%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--_rn-rule) 28%, transparent);
+    }
+
+    :where([data-remark-note="warning"][data-variant="band"] [data-remark-part="header"]) {
+      background: var(--_rn-rule);
+    }
+
+    :where([data-remark-note][data-variant="band"] [data-remark-part="icon"]) {
+      align-items: normal;
+      flex: initial;
+      height: auto;
+    }
+
+    :where([data-remark-note][data-variant="band"] [data-remark-part="icon"] svg) {
+      width: 15px;
+      height: 15px;
+      color: var(--_rn-band-ink);
+    }
+
+    :where([data-remark-note][data-variant="band"] [data-remark-part="title"]) {
+      color: var(--_rn-band-ink);
+      font-size: 12px;
+      line-height: 1.3;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    :where([data-remark-note][data-variant="band"] [data-remark-part="content"]) {
+      padding: 12px 14px 14px;
+    }
+  }
+
+  @layer modes {
+    @media (forced-colors: active) {
+      :where([data-remark-note][data-variant="band"]) {
+        --_rn-band-ink: CanvasText;
+      }
+
+      :where([data-remark-note][data-variant="band"] [data-remark-part="header"]) {
+        background: Canvas;
+        border-bottom-color: CanvasText;
+      }
+    }
+
+    @media print {
+      :where([data-remark-note][data-variant="band"]) {
+        --_rn-band-ink: var(--_rn-text);
+      }
+
+      :where([data-remark-note][data-variant="band"] [data-remark-part="header"]) {
+        background: none;
+      }
+    }
+  }
+}

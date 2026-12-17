@@ -1,0 +1,30 @@
+---
+// One real note: the sample for `type`, rendered by the plugin at build time in `look`.
+// With `scheme` set, the note sits in its own light or dark surface (a data-theme scope
+// that also resets the site tokens), so it shows in that scheme whatever the page uses.
+import type { NoteVariant } from 'remark-notes-plugin/browser';
+import { renderNotes } from '../lib/render-build';
+import { sampleMarkdown } from '../lib/snippets.mjs';
+import samples from '../data/samples.json';
+
+interface Props {
+  type: string;
+  look: NoteVariant;
+  scheme?: 'light' | 'dark';
+}
+
+const { type, look, scheme } = Astro.props;
+const sample = (samples as Record<string, { title: string; body: string }>)[type];
+if (!sample) throw new Error(`No sample for note type "${type}"`);
+const html = await renderNotes(sampleMarkdown(type, sample), { variant: look });
+---
+
+{
+  scheme ? (
+    <div class="scheme-surface" data-theme={scheme}>
+      <Fragment set:html={html} />
+    </div>
+  ) : (
+    <Fragment set:html={html} />
+  )
+}

@@ -8,45 +8,65 @@
  */
 
 import type { Node } from 'unist'
-import { ICON_HAST_MAP, ValidNoteType } from './icons-hast.js'
+import type { PhrasingContent } from 'mdast'
+import type { Element } from 'hast'
+import type { ValidNoteType } from './icons-hast.js'
+
+/**
+ * What a note needs to be built
+ */
+export interface NoteStructureInput {
+  /** Canonical note type (note, tip, important, warning, quote, bonus) */
+  noteType: ValidNoteType
+  /** Inline nodes shown as the note title */
+  title: PhrasingContent[]
+  /** Content nodes (markdown) to include in the note */
+  children: Node[]
+  /** Prefix prepended to every class name (default: none) */
+  classPrefix?: string
+  /** Optional look name written to `data-variant` */
+  variant?: string
+  /** Icon element; omit to render the note without an icon */
+  icon?: Element
+}
 
 /**
  * Creates a properly structured mdast node for a note callout
- * 
+ *
  * The structure uses standard mdast node types (paragraph, text) with data hints
  * (hName, hProperties) to tell remark-rehype how to transform them into the
  * desired HTML structure without requiring manual handlers.
- * 
- * SVG icons are embedded as hast nodes using data.hast property for direct transformation.
- * 
- * @param noteType - The type of note (note, tip, important, etc.)
- * @param children - The content nodes (markdown) to include in the note
- * @param classPrefix - The prefix for all CSS class names (default: 'remark-note')
+ *
+ * The SVG icon is embedded as a hast node using the data.hChildren property for direct transformation.
+ *
  * @returns A mdast node that will be transformed to the note HTML structure
  */
-export function createNoteStructure(
-  noteType: ValidNoteType,
-  children: Node[],
-  classPrefix: string = ''
-): any {
+export function createNoteStructure({
+  noteType,
+  title,
+  children,
+  classPrefix = '',
+  variant,
+  icon
+}: NoteStructureInput): any {
   // Build class names: prefix is prepended to standard 'remark-note' names
   // Default: 'remark-note-icon', With prefix 'my': 'my-remark-note-icon'
   const baseClass = classPrefix ? `${classPrefix}-remark-note` : 'remark-note'
   const makeClass = (suffix: string) => classPrefix ? `${classPrefix}-remark-note-${suffix}` : `remark-note-${suffix}`
-  // Get the hast representation of the icon
-  const iconHast = ICON_HAST_MAP[noteType]
-
-  // Create icon span with embedded hast node
-  // Using data.hast tells remark-rehype to use this hast node directly
-  const iconNode: any = {
+  // Create icon span with embedded hast node (only when there is an icon)
+  // Using data.hChildren tells remark-rehype to use this hast node directly
+  const iconNode: any = icon && {
     type: 'paragraph',
     data: {
       hName: 'span',
       hProperties: {
-        className: [makeClass('icon')]
+        className: [makeClass('icon')],
+        dataRemarkPart: 'icon'
       },
-      hChildren: [iconHast]  // Embed hast node directly
+      hChildren: [icon]  // Embed hast node directly
     },
+    // mdast paragraphs always have children; walkers such as remark-unwrap-images read children.length
+    children: []
   }
 
   // Create title span
@@ -55,15 +75,11 @@ export function createNoteStructure(
     data: {
       hName: 'span',
       hProperties: {
-        className: [makeClass('title')]
+        className: [makeClass('title')],
+        dataRemarkPart: 'title'
       }
     },
-    children: [
-      {
-        type: 'text',
-        value: noteType
-      }
-    ]
+    children: title
   }
 
   // Create header div
@@ -72,10 +88,11 @@ export function createNoteStructure(
     data: {
       hName: 'div',
       hProperties: {
-        className: [makeClass('header')]
+        className: [makeClass('header')],
+        dataRemarkPart: 'header'
       }
     },
-    children: [iconNode, titleNode]
+    children: iconNode ? [iconNode, titleNode] : [titleNode]
   }
 
   // Create content wrapper div
@@ -84,20 +101,25 @@ export function createNoteStructure(
     data: {
       hName: 'div',
       hProperties: {
-        className: [makeClass('content')]
+        className: [makeClass('content')],
+        dataRemarkPart: 'content'
       }
     },
     children: children
   }
 
-  // Build the structure: wrap everything in a blockquote container with data hints
-  // Using blockquote for semantic HTML since the source is a blockquote
+  // Build the structure: wrap everything in an <aside role="note"> container.
+  // The shipped CSS selects the data attributes, so class names (and classPrefix)
+  // never affect styling. data-variant is written only when a variant is requested.
   const noteContainer: any = {
     type: 'paragraph', // Use a standard mdast type
     data: {
-      hName: 'blockquote',  // Transform to blockquote for semantic HTML
+      hName: 'aside',
       hProperties: {
-        className: [baseClass, makeClass(noteType)]
+        className: [baseClass, makeClass(noteType)],
+        role: 'note',
+        dataRemarkNote: noteType,
+        ...(variant ? { dataVariant: variant } : {})
       }
     },
     children: [headerNode, contentNode]

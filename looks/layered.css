@@ -1,0 +1,86 @@
+/*
+ * Layered: a gradient wash, a two-layer shadow, a light top edge and a larger icon.
+ * Depth without weight. Opt in with the variant option set to 'layered' and import
+ * this file next to the core stylesheet. Needs --rn-surface when the page background
+ * is not white or #1b1b1f.
+ */
+
+@layer remark-notes {
+  @layer core, looks, modes;
+
+  @layer looks {
+    :where([data-remark-note][data-variant="layered"]) {
+      --rn-icon-sw: 1.8;
+      --rn-icon-body-fill: color-mix(in oklab, var(--_rn-rule) 22%, transparent);
+
+      padding: 18px 22px 20px;
+      border: 1px solid light-dark(
+        color-mix(in oklab, var(--_rn-rule) 26%, transparent),
+        color-mix(in oklab, var(--_rn-rule) 34%, transparent)
+      );
+      border-radius: 16px;
+      background: linear-gradient(
+        170deg,
+        light-dark(
+          color-mix(in oklab, var(--_rn-rule) 15%, var(--_rn-surface)),
+          color-mix(in oklab, var(--_rn-rule) 20%, var(--_rn-surface))
+        ) 0%,
+        light-dark(
+          color-mix(in oklab, var(--_rn-rule) 3%, var(--_rn-surface)),
+          color-mix(in oklab, var(--_rn-rule) 6%, var(--_rn-surface))
+        ) 62%,
+        var(--_rn-surface) 100%
+      );
+      box-shadow:
+        0 1px 2px light-dark(rgb(15 19 24 / 0.06), rgb(15 19 24 / 0.5)),
+        0 10px 24px -14px light-dark(
+          color-mix(in oklab, var(--_rn-rule) 55%, transparent),
+          color-mix(in oklab, var(--_rn-rule) 70%, transparent)
+        ),
+        inset 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.07));
+    }
+
+    :where([data-remark-note="warning"][data-variant="layered"]) {
+      border-color: light-dark(
+        color-mix(in oklab, var(--_rn-rule) 40%, transparent),
+        color-mix(in oklab, var(--_rn-rule) 48%, transparent)
+      );
+    }
+
+    :where([data-remark-note][data-variant="layered"] [data-remark-part="header"]) {
+      align-items: center;
+      margin-block: 0 6px;
+    }
+
+    :where([data-remark-note][data-variant="layered"] [data-remark-part="icon"]) {
+      align-items: normal;
+      height: auto;
+    }
+
+    :where([data-remark-note][data-variant="layered"] [data-remark-part="icon"] svg) {
+      width: 24px;
+      height: 24px;
+      color: var(--_rn-rule);
+    }
+
+    :where([data-remark-note][data-variant="layered"] [data-remark-part="title"]) {
+      font-weight: 700;
+      font-size: 16.5px;
+      line-height: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    :where([data-remark-note][data-variant="layered"] [data-remark-part="content"]) {
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+  }
+
+  @layer modes {
+    @media (forced-colors: active) {
+      :where([data-remark-note][data-variant="layered"]) {
+        background: Canvas;
+      }
+    }
+  }
+}

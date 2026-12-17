@@ -1,0 +1,8 @@
+[
+  { "slug": "astro", "name": "Astro", "blurb": "Markdown and MDX pages, Starlight docs." },
+  { "slug": "docusaurus", "name": "Docusaurus", "blurb": "The classic preset's docs." },
+  { "slug": "nextjs", "name": "Next.js", "blurb": "Fumadocs and Nextra." },
+  { "slug": "eleventy", "name": "Eleventy", "blurb": "Markdown templates." },
+  { "slug": "gatsby", "name": "Gatsby", "blurb": "MDX pages." },
+  { "slug": "node", "name": "Node and unified", "blurb": "Scripts and any unified pipeline." }
+]

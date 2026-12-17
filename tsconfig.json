@@ -12,6 +12,7 @@
   },
   "include": [
     "index.ts",
+    "browser.ts",
     "lib/**/*.ts"
   ],
   "exclude": [

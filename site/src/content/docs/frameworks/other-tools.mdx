@@ -1,0 +1,25 @@
+---
+title: Other tools
+description: Hugo, VitePress and other markdown tools that do not run remark plugins, and what to use for note callouts there.
+head:
+  - tag: title
+    content: Callouts in Hugo, VitePress and other markdown tools
+---
+
+remark-notes-plugin runs inside a remark pipeline. Tools that parse markdown with a different engine cannot load it.
+
+## Hugo
+
+Hugo renders markdown with Goldmark, not remark. It supports alerts in the same `> [!NOTE]` syntax through its [blockquote render hook](https://gohugo.io/render-hooks/blockquotes/): `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`.
+
+## VitePress
+
+VitePress renders markdown with markdown-it, not remark. It supports [GitHub-flavored alerts](https://vitepress.dev/guide/markdown) natively: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` and `> [!CAUTION]`.
+
+## A tool that runs remark plugins
+
+If your tool runs remark plugins, add `remark-notes-plugin` the way it adds any other plugin. [Node and unified](../node/) shows the plugin's position in a pipeline.
+
+## Next steps
+
+- [Get started](../../start/get-started/) lists the supported setups.

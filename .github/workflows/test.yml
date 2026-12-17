@@ -25,7 +25,7 @@ jobs:
           cache: 'yarn'
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: yarn install --immutable
 
       - name: Build package
         run: yarn build
@@ -51,7 +51,7 @@ jobs:
           cache: 'yarn'
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: yarn install --immutable
 
       - name: Build package
         run: yarn build
@@ -75,15 +75,15 @@ jobs:
 
       - name: Install Root Dependencies & Build Plugin
         run: |
-          yarn install --frozen-lockfile
+          yarn install --immutable
           yarn build
 
       - name: Install Docs Dependencies
         run: |
-          cd docs
-          yarn install --frozen-lockfile
+          cd site
+          yarn install --immutable
 
       - name: Build Documentation Site
         run: |
-          cd docs
+          cd site
           yarn build

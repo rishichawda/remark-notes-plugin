@@ -1,0 +1,49 @@
+---
+// One page per note type: when to use it, its marker and aliases, its default title, the
+// markup and the rendered note in both schemes.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Aside from '../../components/Aside.astro';
+import CopyCode from '../../components/CopyCode.astro';
+import NoteStyles from '../../components/NoteStyles.astro';
+import { sampleMarkdown } from '../../lib/snippets.mjs';
+import notes from '../../data/notes.json';
+import samples from '../../data/samples.json';
+
+export function getStaticPaths() {
+  return notes.map((note) => ({ params: { type: note.type }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const markup = sampleMarkdown(note.type, samples[note.type as keyof typeof samples]);
+---
+
+<StarlightPage frontmatter={{ title: `${note.title} note`, description: note.whenToUse, tableOfContents: false }}>
+  <NoteStyles />
+  <p>{note.whenToUse}</p>
+
+  <h2>Rendered</h2>
+  <div class="preview">
+    <Aside type={note.type} look="tint" scheme="light" />
+    <Aside type={note.type} look="tint" scheme="dark" />
+  </div>
+
+  <h2>Markup</h2>
+  <CopyCode code={markup} label={`markdown for the ${note.type} note`} />
+
+  <h2>Marker, aliases and title</h2>
+  <div class="tblwrap" tabindex="0" role="region" aria-label="Note facts">
+    <table class="tbl">
+      <tbody>
+        <tr><td>Marker</td><td><code>[!{note.type}]</code></td></tr>
+        <tr>
+          <td>Aliases</td>
+          <td>{note.aliases.length > 0 ? note.aliases.map((alias, i) => <><code>{alias}</code>{i < note.aliases.length - 1 ? ', ' : ''}</>) : 'No aliases'}</td>
+        </tr>
+        <tr><td>Default title</td><td><code>{note.defaultTitle}</code>, used when the marker has no text after it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Every look draws this note in its own way. <a href={`${base}/guides/choosing-a-look/`}>Choosing a look</a> compares them.</p>
+</StarlightPage>

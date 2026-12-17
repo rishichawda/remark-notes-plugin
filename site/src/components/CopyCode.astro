@@ -1,0 +1,73 @@
+---
+// A code block that works without JavaScript: the text is a plain, selectable <pre>. A
+// script adds a Copy button (it starts hidden, so a browser that cannot copy never shows
+// a dead control). `label` names what is copied: it names the group and is the rest of the
+// button's accessible name, "Copy <label>".
+interface Props {
+  code: string;
+  label: string;
+}
+
+const { code, label } = Astro.props;
+---
+
+<div class="copycode" role="group" aria-label={label}>
+  <pre><code>{code}</code></pre>
+  <div class="copycode-actions">
+    <button type="button" class="copycode-button" data-copy aria-label={`Copy ${label}`} hidden>
+      <span class="copycode-idle" aria-hidden="true">Copy</span>
+      <span class="copycode-done" aria-hidden="true"></span>
+    </button>
+    <span class="copycode-status" role="status"></span>
+  </div>
+</div>
+
+<script>
+  // One listener for every block on the page. The status element sits outside the button
+  // and is the live region; the visible "Copied" is the button's second face (see site.css).
+  const timers = new WeakMap<HTMLElement, number>();
+  let lastMessage = '';
+
+  function report(button: HTMLButtonElement, ok: boolean) {
+    const status = button.nextElementSibling as HTMLElement;
+    const done = button.querySelector('.copycode-done') as HTMLElement;
+    clearTimeout(timers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    let message = ok ? 'Copied' : 'Copy failed';
+    done.textContent = message;
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    // A repeat of the last message gets a no-break space so a screen reader announces it again.
+    if (message === lastMessage) message += ' ';
+    lastMessage = message;
+    status.textContent = '';
+    requestAnimationFrame(() => (status.textContent = message));
+    timers.set(
+      button,
+      window.setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        status.textContent = '';
+      }, 2000),
+    );
+  }
+
+  async function copy(button: HTMLButtonElement) {
+    const text = button.closest('.copycode')?.querySelector('code')?.textContent ?? '';
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      report(button, true);
+    } catch {
+      report(button, false);
+    }
+  }
+
+  if (navigator.clipboard) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) button.hidden = false;
+    document.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-copy]');
+      if (button) copy(button);
+    });
+  }
+</script>

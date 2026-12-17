@@ -1,0 +1,54 @@
+---
+title: Choosing a look
+description: Compare the ten looks, see which modes each one adapts to, and pick one for your site.
+head:
+  - tag: title
+    content: Choose a look for your remark-notes-plugin notes
+---
+
+import LookCompare from '../../../components/LookCompare.astro';
+
+A look is a stylesheet that changes how a note is drawn. The markup never changes, so you can switch looks with one option and one import. This page helps you pick one.
+
+## Compare the ten looks
+
+The same tip in every look. Pick a name to open that look's page.
+
+<LookCompare />
+
+## Pick one look per site
+
+Start from your page, not from the looks:
+
+1. Find the tone of the surrounding text. Calm prose suits `tint`, `marginalia` or `pill`. Developer tooling suits `terminal` or `band`. Bold marketing pages suit `neo` or `gradient`.
+2. Check the background. `glass` needs an image or a gradient behind it. `layered`, `eyebrow`, `neo` and `gradient` read the page color from `--rn-surface`, so set it once if your page is not white or near-black.
+3. Import the core stylesheet and the one look file, then set `variant`. See [Theming and tokens](../theming/).
+
+## Modes every look adapts to
+
+| Mode | Looks | Behavior |
+|---|---|---|
+| Light and dark | All ten | Follows the OS preference, `[data-theme]` or `.dark`. `[data-theme="light"]` forces light. |
+| Forced colors | All ten | System colors, a real border, no tint. |
+| Print | All ten | No tint, a solid border. `neo` and `band` adapt their labels. |
+| Narrow screens | `neo` | The border and shadow halve at 480px. |
+| No `oklch` support | `gradient` | Falls back to a solid border. |
+| Reduced transparency | `glass` | Drops the blur and keeps a solid fill. |
+
+## Do and don't
+
+Do:
+
+- Keep the title when the type matters. Color alone is not enough.
+- Check the contrast of your own colors after you change `--rn-rule` or `--rn-text`. See [Accessibility](../accessibility/).
+
+Don't:
+
+- Stack three notes in a row. Merge them or cut one.
+- Use a warning for something that is not one. It loses its meaning.
+- Style notes by class name. Use the data attributes: see [Parts and data attributes](../../reference/parts/).
+
+## Next steps
+
+- [Theming and tokens](../theming/) shows how to import a look and change its colors.
+- Open a look's page for its preview, usage and the tokens it reads. Start with [tint](../../looks/tint/).
