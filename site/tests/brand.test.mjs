@@ -73,3 +73,19 @@ test('brand: pages link the touch icon under the base path', () => {
     assert.ok(link[0].includes(`href="${config.base}/apple-touch-icon.png"`), `${page || 'home'}: ${link[0]}`);
   }
 });
+
+test('brand: the README shows the logo, light and dark, from files the docs site serves', () => {
+  const readme = readFileSync(join(siteDir, '..', 'README.md'), 'utf8');
+  const picture = readme.match(/<picture>[\s\S]*?<\/picture>/)?.[0];
+  assert.ok(picture, 'README has a <picture> element');
+  const dark = picture.match(/<source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)"/)?.[1];
+  const light = picture.match(/<img [^>]*src="([^"]+)"/)?.[1];
+  assert.match(picture, /<img [^>]*alt="remark notes"/, 'the fallback image has alt text');
+  for (const [name, url] of [['dark', dark], ['light', light]]) {
+    assert.ok(url?.startsWith(`${origin}/`), `${name} logo URL is on the docs site: ${url}`);
+    const file = join(dist, url.slice(origin.length + 1));
+    assert.ok(existsSync(file), `${name} logo is served at ${url}`);
+    assert.equal(pngSize(file).width, 1172, `${name} logo is the 1172 px lockup`);
+  }
+  assert.notEqual(dark, light, 'dark and light use different files');
+});

@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://rishichawda.github.io/remark-notes-plugin/logo-dark.png">
+    <img src="https://rishichawda.github.io/remark-notes-plugin/logo-light.png" alt="remark notes" width="320">
+  </picture>
+</p>
+
 # remark-notes-plugin
 
 A remark plugin that turns markdown blockquotes into styled note callouts, with a custom title, six types, light and dark themes and ten looks.
