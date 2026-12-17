@@ -19,7 +19,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   frontmatter={{
     title: 'Six kinds of note. Ten looks. One blockquote.',
     description:
-      'A remark plugin that turns markdown blockquotes into accessible note callouts: six types, ten looks, light and dark.',
+      'Turn markdown blockquotes such as > [!tip] into accessible note callouts. Six types, ten looks, light and dark. Works in Astro, Docusaurus and Next.js.',
+    head: [{ tag: 'title', content: 'remark-notes-plugin: note callouts for markdown and remark' }],
     template: 'splash',
   }}
 >

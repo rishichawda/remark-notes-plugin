@@ -167,3 +167,12 @@ test('docs: search titles and descriptions are unique and fit a results page', (
     descriptions.set(description, name);
   }
 });
+
+test('docs: the home page has a search title that names the package and a description that fits', () => {
+  const html = readFileSync(join(siteDir, OUT_DIR, 'index.html'), 'utf8');
+  const title = html.match(/<title>([^<]*)<\/title>/)[1];
+  const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
+  assert.ok(title.includes('remark-notes-plugin'), `the home title names the package: ${title}`);
+  assert.ok(title.length <= 70, `the home title is ${title.length} characters`);
+  assert.ok(description.length <= 160, `the home description is ${description.length} characters`);
+});
