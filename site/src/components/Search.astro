@@ -1,0 +1,15 @@
+---
+// Starlight's search button, with its accessible name widened to the visible text. The stock
+// button is labelled "Search" but also shows the shortcut ("Ctrl K"), which axe reports as
+// label-content-name-mismatch (WCAG 2.5.3: the name must contain the visible label). Starlight's
+// own inline script reveals the shortcut and swaps it for the Mac key, so the label is set after it.
+import Default from '@astrojs/starlight/components/Search.astro';
+---
+
+<Default {...Astro.props}><slot /></Default>
+
+<script>
+  const button = document.querySelector('button[data-open-modal]');
+  const visible = (button?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  if (button && visible) button.setAttribute('aria-label', visible);
+</script>

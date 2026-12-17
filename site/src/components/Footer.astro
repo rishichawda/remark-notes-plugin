@@ -1,0 +1,20 @@
+---
+// Starlight's footer, plus one fix for code blocks. A scrollable <pre> that cannot take focus
+// fails axe's scrollable-region-focusable in WebKit (Safari does not make scroll containers
+// focusable the way Chrome does), so a keyboard user could not scroll a long line. The script
+// gives every <pre> that overflows tabindex="0", and re-checks when the window is resized.
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default {...Astro.props}><slot /></Default>
+
+<script>
+  const mark = () => {
+    for (const pre of document.querySelectorAll('pre')) {
+      if (pre.scrollWidth > pre.clientWidth) pre.setAttribute('tabindex', '0');
+      else pre.removeAttribute('tabindex');
+    }
+  };
+  mark();
+  window.addEventListener('resize', mark);
+</script>
