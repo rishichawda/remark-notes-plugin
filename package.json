@@ -1,7 +1,7 @@
 {
   "name": "remark-notes-plugin",
   "version": "2.1.0",
-  "description": "A remark plugin that transforms markdown quotes into styled note elements",
+  "description": "A remark plugin that turns markdown blockquotes into styled note callouts: six types, custom titles, light and dark themes, ten looks.",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/rishichawda/remark-notes-plugin/issues"
@@ -60,8 +60,12 @@
   "keywords": [
     "remark",
     "remark-plugin",
+    "unified",
     "markdown",
     "notes",
+    "callout",
+    "admonition",
+    "blockquote",
     "astro"
   ],
   "dependencies": {
