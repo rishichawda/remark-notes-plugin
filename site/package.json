@@ -11,7 +11,8 @@
     "test": "astro build && node --import tsx --test tests/*.test.mjs",
     "a11y": "node scripts/a11y.mjs",
     "shots": "node scripts/shots.mjs",
-    "brand": "node scripts/brand-assets.mjs"
+    "brand": "node scripts/brand-assets.mjs",
+    "readme-assets": "node scripts/readme-assets.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",

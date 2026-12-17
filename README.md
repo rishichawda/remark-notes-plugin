@@ -7,30 +7,31 @@
 
 # remark-notes-plugin
 
-A remark plugin that turns markdown blockquotes into styled note callouts, with a custom title, six types, light and dark themes and ten looks.
+Turn markdown blockquotes into note callouts. Six types, inline titles, ten looks, light and dark mode, and an accessible `<aside>`. A remark plugin for Astro, Docusaurus, Next.js, Eleventy, Gatsby and any unified pipeline.
 
 ![Test Status](https://img.shields.io/github/actions/workflow/status/rishichawda/remark-notes-plugin/test.yml?branch=main&label=tests)
 ![npm](https://img.shields.io/npm/v/remark-notes-plugin)
 ![License](https://img.shields.io/npm/l/remark-notes-plugin)
 
-[Documentation](https://rishichawda.github.io/remark-notes-plugin/) · [npm](https://www.npmjs.com/package/remark-notes-plugin) · [Issues](https://github.com/rishichawda/remark-notes-plugin/issues)
+[Documentation](https://rishichawda.github.io/remark-notes-plugin/) · [Get started](https://rishichawda.github.io/remark-notes-plugin/start/get-started/) · [Looks](https://rishichawda.github.io/remark-notes-plugin/looks/tint/) · [Upgrading from 2.x](https://rishichawda.github.io/remark-notes-plugin/start/upgrading/) · [Changelog](https://rishichawda.github.io/remark-notes-plugin/reference/changelog/)
 
 ```markdown
-> [!tip] Pro tip
-> Put the marker on the first line of a blockquote. Text after it becomes the title.
+> [!tip] Pick a look
+> Import one extra stylesheet next to the core file and set `variant`.
 ```
 
-```html
-<aside class="remark-note remark-note-tip" role="note" data-remark-note="tip">
-  <div class="remark-note-header" data-remark-part="header">
-    <span class="remark-note-icon" data-remark-part="icon"><svg>…</svg></span>
-    <span class="remark-note-title" data-remark-part="title">Pro tip</span>
-  </div>
-  <div class="remark-note-content" data-remark-part="content">
-    <p>Put the marker on the first line of a blockquote. Text after it becomes the title.</p>
-  </div>
-</aside>
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png">
+  <img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png" alt="Six notes rendered by the plugin: note, tip, important, warning, quote and bonus, each with a title, an icon and a tinted background." width="720">
+</picture>
+
+## What is this?
+
+A [remark](https://github.com/remarkjs/remark) plugin that finds blockquotes whose first line is a marker such as `[!tip]` and turns each into an `<aside role="note">` with a title, an icon and a stylesheet. The marker follows GitHub's alert syntax (`> [!NOTE]`), with an optional title after it, and the source stays a readable blockquote where the plugin does not run.
+
+## When should I use this?
+
+Use it when your docs or blog are written in markdown and you want callouts that follow the reader's light or dark setting, can be restyled with CSS custom properties and come in ten looks. It runs anywhere remark plugins run. See [Limits](#limits) for what it does not do.
 
 ## Install
 
@@ -38,30 +39,36 @@ A remark plugin that turns markdown blockquotes into styled note callouts, with 
 npm install remark-notes-plugin
 ```
 
-Requires Node.js 22 or later. The package is ESM and ships its own TypeScript types.
+The package is ESM, ships its own TypeScript types and needs Node.js 22 or later. It is tested on Node.js 22 and 24.
 
-## Quickstart
+## Use it in your framework
 
-```typescript
-import { unified } from 'unified'
-import remarkParse from 'remark-parse'
-import remarkRehype from 'remark-rehype'
-import rehypeStringify from 'rehype-stringify'
+Add the plugin to your site's markdown pipeline. In Astro:
+
+```javascript
+// astro.config.mjs
+import { defineConfig } from 'astro/config'
 import remarkNotes from 'remark-notes-plugin'
 
-const file = await unified()
-  .use(remarkParse)
-  .use(remarkNotes)
-  .use(remarkRehype)
-  .use(rehypeStringify)
-  .process('> [!note]\n> This is a note.')
-
-console.log(String(file))
+export default defineConfig({
+  markdown: {
+    remarkPlugins: [remarkNotes],
+  },
+})
 ```
 
-The plugin must run before `remark-rehype`. The default stylesheet is injected into each document as a `<style>` element, so there is nothing else to import. The documentation has setup pages for Astro, Docusaurus, Next.js (Fumadocs and Nextra), Eleventy, Gatsby and plain Node. Astro 7 needs `@astrojs/markdown-remark` installed before `markdown.remarkPlugins` works: `npm install @astrojs/markdown-remark`.
+Astro 7 also needs `npm install @astrojs/markdown-remark`. The plugin injects its stylesheet into each page, so there is nothing else to import.
 
-For bundlers that target the browser, `remark-notes-plugin/browser` gives the same output, never injects styles and imports no Node built-ins.
+| Setup | Guide |
+|---|---|
+| Astro and Starlight | [Astro](https://rishichawda.github.io/remark-notes-plugin/frameworks/astro/) |
+| Docusaurus | [Docusaurus](https://rishichawda.github.io/remark-notes-plugin/frameworks/docusaurus/) |
+| Next.js with Fumadocs or Nextra | [Next.js](https://rishichawda.github.io/remark-notes-plugin/frameworks/nextjs/) |
+| Eleventy | [Eleventy](https://rishichawda.github.io/remark-notes-plugin/frameworks/eleventy/) |
+| Gatsby | [Gatsby](https://rishichawda.github.io/remark-notes-plugin/frameworks/gatsby/) |
+| Scripts and any unified pipeline | [Node and unified](https://rishichawda.github.io/remark-notes-plugin/frameworks/node/) |
+
+The plugin must run before `remark-rehype`.
 
 ## Note types
 
@@ -74,65 +81,31 @@ For bundlers that target the browser, `remark-notes-plugin/browser` gives the sa
 | `quote` | Quotations and references | `cite` |
 | `bonus` | Optional extra material | |
 
-Markers are case-insensitive. An unknown marker, or a marker directly followed by `-` or `+` (`[!tip]-`, reserved for folding), leaves the blockquote untouched.
-
-## Titles
-
-The text after the marker on the same line is the title, and it can contain inline markdown:
-
-```markdown
-> [!warning] Breaks **existing** configs
-> The body starts on the next line.
-```
-
-Without one, the title is the type name (aliases show the canonical name: `[!caution]` shows `warning`). Set your own defaults, for example to translate them, with the `titles` option.
-
-## Options
-
-```typescript
-unified().use(remarkNotes, {
-  classPrefix: 'docs',
-  injectStyles: false,
-  titles: { tip: 'Astuce', warning: 'Attention' },
-  variant: 'band',
-  icons: { tip: { body: 'M…', mark: 'M…' } },
-})
-```
-
-| Option | Type | Default | What it does |
-|---|---|---|---|
-| `classPrefix` | `string` | `''` | Prepended to every generated class name (`remark-note` becomes `docs-remark-note`). The shipped CSS does not use classes, so the prefix does not affect styling. |
-| `injectStyles` | `boolean` | `true` | Inject the core stylesheet once per document. Set `false` to import `remark-notes-plugin/styles.css` yourself. |
-| `titles` | `Partial<Record<Type, string>>` | `{}` | Default title for each canonical type. An inline title wins. |
-| `variant` | `'tint'` or a look name | none | Sets `data-variant` on each note. Looks other than `tint` need their stylesheet (see below). |
-| `icons` | `false` or `Partial<Record<Type, { body: string; mark?: string }>>` | built in | Replace icons per type, or `false` to remove them. `body` and `mark` are SVG path data on a 24 by 24 grid. |
+Markers are case-insensitive. The text after the marker on the same line is the title, and it can contain inline markdown. Without one, the title is the type name.
 
 ## Looks
 
-The core stylesheet is the default look, `tint`. Nine more ship as opt-in files: `layered`, `marginalia`, `eyebrow`, `band`, `pill`, `neo`, `terminal`, `gradient` and `glass`. Set the option and import the file next to the core stylesheet:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://rishichawda.github.io/remark-notes-plugin/readme-looks-dark.png">
+  <img src="https://rishichawda.github.io/remark-notes-plugin/readme-looks-light.png" alt="The ten looks, each labeled with its name: tint, band, pill, terminal, marginalia, layered, eyebrow, neo, gradient and glass." width="720">
+</picture>
 
-```typescript
-unified().use(remarkNotes, { variant: 'band' })
+The default look is `tint`. Nine more ship as opt-in stylesheets: `layered`, `marginalia`, `eyebrow`, `band`, `pill`, `neo`, `terminal`, `gradient` and `glass`. Set the option and import the file next to the core stylesheet:
+
+```javascript
+remarkPlugins: [[remarkNotes, { variant: 'band' }]]
 ```
 
-```typescript
+```javascript
 import 'remark-notes-plugin/styles.css' // only when injectStyles is false
 import 'remark-notes-plugin/looks/band.css'
 ```
 
-`layered`, `eyebrow`, `neo` and `gradient` fill the note with `--rn-surface`, and `neo` draws its border in `--rn-ink` (see Theming). `glass` is made for a note that sits over an image or a gradient. The `eyebrow` watermark always draws the built-in icon, even with a custom `icons` option.
+See all ten on the [looks gallery](https://rishichawda.github.io/remark-notes-plugin/looks/tint/), and [Choosing a look](https://rishichawda.github.io/remark-notes-plugin/guides/choosing-a-look/) for which one fits.
 
 ## Theming
 
-The stylesheet reads these custom properties and never sets them, so a value on any ancestor (`:root`, a prose wrapper) or on a note applies to every note:
-
-| Property | Controls |
-|---|---|
-| `--rn-rule` | Border, tint and icon color |
-| `--rn-text` | Title and icon text color |
-| `--rn-on-rule` | Text on solid fills (the warning header in `band` and `pill`, the label in `neo`) |
-| `--rn-surface` | Page background that fills use (`layered`, `eyebrow`, `neo`, `gradient`) |
-| `--rn-ink` | Border color in `neo` |
+Every color is a CSS custom property that the stylesheet reads and never sets, so a value on `:root` or on a wrapper applies to every note:
 
 ```css
 :root {
@@ -141,49 +114,46 @@ The stylesheet reads these custom properties and never sets them, so a value on 
 }
 ```
 
-To theme one type, set the per-type tokens on the note itself: `--rn-light-rule`, `--rn-light-text`, `--rn-dark-rule` and `--rn-dark-text`.
+All rules live in `@layer remark-notes` at zero specificity, so a plain selector in your own CSS wins without `!important`. Dark mode follows `prefers-color-scheme`, `data-theme="dark"` and a `dark` class on any ancestor. The [theming guide](https://rishichawda.github.io/remark-notes-plugin/guides/theming/) lists every token.
 
-```css
-[data-remark-note="tip"] {
-  --rn-light-rule: #2f9e44;
-  --rn-light-text: #237032;
-}
-```
-
-Dark mode follows `prefers-color-scheme`, and also `data-theme="dark"` or a `dark` class on any ancestor. `data-theme="light"` overrides the OS preference. Forced-colors mode keeps the border in system colors, and print drops the tint.
-
-All rules live in `@layer remark-notes` at zero specificity, so a plain selector in your own CSS wins without `!important`. To style the markup directly, select `[data-remark-note]`, `[data-remark-note="tip"]` or `[data-remark-part="title"]`.
-
-Browser support: the stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data). It has been tested in Chrome and in WebKit 26, not in Firefox.
-
-## Sanitizing
-
-`rehype-sanitize` with its default schema removes the markup and leaves the injected CSS as visible text. Use the exported schema, turn off style injection and import the stylesheet instead:
+## Options
 
 ```typescript
-import rehypeSanitize from 'rehype-sanitize'
-import remarkNotes, { remarkNotesSanitizeSchema } from 'remark-notes-plugin'
-
-unified()
-  .use(remarkParse)
-  .use(remarkNotes, { injectStyles: false })
-  .use(remarkRehype)
-  .use(rehypeSanitize, remarkNotesSanitizeSchema)
-  .use(rehypeStringify)
+unified().use(remarkNotes, {
+  titles: { tip: 'Astuce', warning: 'Attention' },
+  variant: 'band',
+  icons: false,
+  injectStyles: false,
+  classPrefix: 'docs',
+})
 ```
 
-The schema keeps the note markup, restricts every attribute value to what the plugin writes, and strips `<style>`.
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `titles` | `Partial<Record<Type, string>>` | `{}` | Default title for each type. An inline title wins. |
+| `variant` | `'tint'` or a look name | none | Sets `data-variant` on each note. Looks other than `tint` need their stylesheet. |
+| `icons` | `false` or per-type SVG paths | built in | Replace the icons, or `false` to remove them. |
+| `injectStyles` | `boolean` | `true` | Inject the core stylesheet into each document. Set `false` to import `remark-notes-plugin/styles.css` yourself. |
+| `classPrefix` | `string` | `''` | Prepended to every generated class name. The shipped CSS selects data attributes, so the prefix does not affect styling. |
+
+The [options reference](https://rishichawda.github.io/remark-notes-plugin/reference/options/) has the details, and [Titles and icons](https://rishichawda.github.io/remark-notes-plugin/guides/titles-and-icons/) shows how to translate titles and swap icons.
+
+## Limits
+
+- The six types are fixed. There are no custom types.
+- Folding is not supported. A marker directly followed by `-` or `+` (`[!tip]-`) leaves the blockquote untouched.
+- The stylesheet uses `@layer`, `color-mix()` and `light-dark()`, so it needs Chrome and Edge 123, Firefox 120 or Safari 17.5. It has been tested in Chrome and WebKit, not in Firefox.
+- `rehype-sanitize` with its default schema removes the notes. Use the exported `remarkNotesSanitizeSchema`, as the [sanitizing guide](https://rishichawda.github.io/remark-notes-plugin/guides/sanitizing/) shows.
 
 ## Upgrading from 2.x
 
-- Notes render as `<aside role="note">`, not `<blockquote>`. CSS that targets `blockquote.remark-note` must target `.remark-note` or `[data-remark-note]`.
+3.0 changes the markup and the stylesheet:
+
+- Notes render as `<aside role="note">`, not `<blockquote>`, so CSS that targets `blockquote.remark-note` must change.
 - Text after the marker on the same line is the title. It was body text before.
-- `warning` is a new type, so `> [!warning]` is now a note and no longer a plain blockquote. `caution`, `danger`, `error`, `attention`, `info`, `hint` and `cite` are aliases.
-- `important` is purple, and `quote` and `bonus` have new colors. Each type has a new icon.
 - `--rn-accent` is gone. Use `--rn-rule` and `--rn-text`.
-- The stylesheet no longer matches `[class*="remark-note"]`. It selects `data-remark-note` and `data-remark-part`, so `classPrefix` only renames the classes.
-- The CSS is in `@layer remark-notes`, and rules have zero specificity. Your own unlayered rules now win regardless of load order.
-- `hast-util-sanitize` is a new runtime dependency.
+
+The [upgrade guide](https://rishichawda.github.io/remark-notes-plugin/start/upgrading/) covers every change, and the [changelog](https://rishichawda.github.io/remark-notes-plugin/reference/changelog/) lists them by release.
 
 ## Development
 

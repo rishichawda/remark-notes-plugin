@@ -89,3 +89,14 @@ test('brand: the README shows the logo, light and dark, from files the docs site
   }
   assert.notEqual(dark, light, 'dark and light use different files');
 });
+
+test('brand: every docs-site link and image in the README exists in the built site', () => {
+  const readme = readFileSync(join(siteDir, '..', 'README.md'), 'utf8');
+  const urls = [...new Set([...readme.matchAll(/https:\/\/rishichawda\.github\.io\/remark-notes-plugin[^\s)"']*/g)].map((m) => m[0]))];
+  assert.ok(urls.length >= 15, `README links to the docs site ${urls.length} times`);
+  for (const url of urls) {
+    const path = url.slice(origin.length).split('#')[0].replace(/^\//, '');
+    const file = path === '' || path.endsWith('/') ? join(dist, path, 'index.html') : join(dist, path);
+    assert.ok(existsSync(file), `${url} is not in the built site (${file})`);
+  }
+});
