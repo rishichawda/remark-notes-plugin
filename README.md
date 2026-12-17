@@ -187,7 +187,7 @@ yarn test:all   # run the test suites
 yarn watch      # rebuild on change
 ```
 
-The repository uses Yarn 4 through Corepack (`corepack enable`).
+The repository commits its Yarn 4 release in `.yarn/releases` and points to it from `.yarnrc.yml`, so `yarn` needs no setup beyond a Yarn already on your path (Corepack or a global install).
 
 ## Contributing
 
