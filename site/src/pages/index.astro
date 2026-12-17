@@ -1,88 +1,104 @@
 ---
-// The home page: a hero with the install line, the try-it playground, the six notes and a
-// teaser for the ten looks. It uses Starlight's splash template (no sidebar, no table of
-// contents) through StarlightPage. The splash template's own hero is not used: its title and
-// tagline could not hold the install line inside the dotted hero, so the page writes its own
-// hero and its own h1 (PageTitle renders nothing for a splash page without `hero`).
-// Every note on the page is the plugin's real output, rendered at build time.
+// The home page, built from the design board's direction C home: hero, "Try it", six notes,
+// ten looks, four reasons. It sits in Starlight's splash template (no sidebar), so the nav
+// and footer are the site's own. Every note on the page is the plugin's real output,
+// rendered at build time; copy and order follow the board.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import type { NoteVariant } from 'remark-notes-plugin/browser';
 import Aside from '../components/Aside.astro';
-import CopyCode from '../components/CopyCode.astro';
 import NoteStyles from '../components/NoteStyles.astro';
-import Playground from '../components/Playground.astro';
+import TryIt from '../components/TryIt.astro';
 import looks from '../data/looks.json';
 import notes from '../data/notes.json';
+import reasons from '../data/reasons.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <StarlightPage
   frontmatter={{
-    title: 'Notes and callouts for remark',
+    title: 'Six kinds of note. Ten looks. One blockquote.',
     description:
-      'A remark plugin that turns markdown blockquotes into styled note callouts: six types, light and dark, ten looks.',
+      'A remark plugin that turns markdown blockquotes into accessible note callouts: six types, ten looks, light and dark.',
     template: 'splash',
   }}
 >
   <NoteStyles />
-  <div class="home not-content">
-    <section class="hero site-dots">
-      <h1 id="_top" data-page-title class="hero-title">
-        Blockquotes, made into <span class="site-squiggle">notes</span>.
+  <section class="hero not-content">
+    <div class="wrap">
+      <div class="six6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="kicker">A remark plugin</p>
+      <h1 class="display">
+        Six kinds of note. Ten looks. <span class="u">One blockquote.<svg class="squig" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 28 2, 48 14, 78 7 S 136 3, 197 8"></path></svg></span>
       </h1>
-      <p class="hero-lead">
-        remark-notes-plugin is a remark plugin. Start a quote with a marker such as <code>[!tip]</code> and it comes out as
-        a styled note: six types, light and dark, ten looks.
+      <p class="lede">
+        Write <code>&gt; [!tip]</code> in markdown. Get an accessible <code>&lt;aside&gt;</code>, six note types, ten looks, and the colors already worked out for light, dark, forced colors and print.
       </p>
-      <CopyCode code="npm install remark-notes-plugin" label="install command" />
-      <p class="hero-links">
-        <a href={`${base}/looks/`}>Browse the looks</a>
-        <a href={`${base}/notes/note/`}>See the note types</a>
-        <a href="https://github.com/rishichawda/remark-notes-plugin">GitHub</a>
-        <a href="https://www.npmjs.com/package/remark-notes-plugin">npm</a>
-      </p>
-    </section>
-
-    <section class="home-section">
-      <h2>Try it</h2>
-      <p class="home-lede">Edit the markdown. The preview is the plugin running in your browser.</p>
-      <Playground />
-    </section>
-
-    <section class="home-section">
-      <h2>Six kinds of note</h2>
-      <p class="home-lede">Pick the type with the marker. Each one has its own color and icon.</p>
-      <div class="home-notes">
-        {
-          notes.map((note) => (
-            <div class="home-note">
-              <Aside type={note.type} look="tint" />
-              <p class="home-note-meta">
-                <a href={`${base}/notes/${note.type}/`}>{note.title}</a>: {note.whenToUse}
-              </p>
-            </div>
-          ))
-        }
+      <div class="install"><span class="pr">$</span><span>npm install remark-notes-plugin</span></div>
+      <div class="cta">
+        <a class="btn primary" href={`${base}/start/introduction/`}>Read the docs</a>
+        <a class="btn" href="#try">Try it</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="home-section">
-      <h2>Ten looks</h2>
-      <p class="home-lede">
-        One option, <code>variant</code>, changes how every note looks. <a href={`${base}/looks/`}>The gallery</a> shows all
-        six notes in all ten, in light and dark.
+  <section class="sec not-content" id="try">
+    <div class="wrap">
+      <div class="sec-h"><h2>Try it</h2></div>
+      <p class="sec-p">Pick a type and a look. Every note below is the plugin's real output.</p>
+      <TryIt />
+    </div>
+  </section>
+
+  <section class="sec not-content">
+    <div class="wrap">
+      <div class="sec-h"><h2>Six notes</h2></div>
+      <p class="sec-p">
+        Aliases such as <code>info</code>, <code>hint</code> and <code>danger</code> resolve to the six canonical types. Titles are optional.
       </p>
-      <div class="home-looks">
+      <div class="six">
+        {notes.map((note) => <Aside type={note.type} look="tint" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec not-content">
+    <div class="wrap">
+      <div class="sec-h"><h2>Ten looks</h2></div>
+      <p class="sec-p">One structure, ten skins. Import a single file and set one option. Looks never change the markup.</p>
+      <div class="lookgrid">
         {
           looks.map((look) => (
-            <div class="home-look">
-              <p class="home-look-name"><a href={`${base}/looks/${look.id}/`}>{look.name}</a></p>
-              <Aside type="tip" look={look.id as NoteVariant} />
+            <article class="lookcard">
+              <header>
+                <h3><a href={`${base}/looks/${look.id}/`}>{look.id}</a></h3>
+                <code>{look.id === 'tint' ? 'core' : `looks/${look.id}.css`}</code>
+              </header>
+              <div class={look.id === 'glass' ? 'stage vivid' : 'stage'}>
+                <Aside type="tip" look={look.id as NoteVariant} />
+              </div>
+              <p>{look.blurb}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec not-content">
+    <div class="wrap">
+      <div class="sec-h"><h2>Small, sturdy, themeable</h2></div>
+      <div class="why" style="margin-top:26px">
+        {
+          reasons.map((reason) => (
+            <div>
+              <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">{reason.paths.map((d) => <path d={d} />)}{reason.shapes?.map((s) => (s.tag === 'rect' ? <rect x={s.x} y={s.y} width={s.width} height={s.height} rx={s.rx} /> : <circle cx={s.cx} cy={s.cy} r={s.r} />))}</svg></div>
+              <h3>{reason.title}</h3>
+              <p set:html={reason.body} />
             </div>
           ))
         }
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </StarlightPage>

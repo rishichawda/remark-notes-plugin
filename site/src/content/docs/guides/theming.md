@@ -3,6 +3,7 @@ title: Theming and tokens
 description: Choose a look, change colors with --rn-* custom properties, and follow your site's light and dark mode.
 ---
 
+Change how notes look without touching the markup: pick a look, recolor with `--rn-*` custom properties, and follow your site's light and dark mode.
 ## Choose a look
 
 The core stylesheet is the default look, `tint`. Nine more ship as opt-in files. Set the option and import the file next to the core stylesheet:
@@ -16,7 +17,7 @@ import 'remark-notes-plugin/styles.css' // only when injectStyles is false
 import 'remark-notes-plugin/looks/band.css'
 ```
 
-Without a look's stylesheet, `data-variant` has no visual effect. Looks are never injected for you. Browse them in the [looks gallery](../../looks/).
+Without a look's stylesheet, `data-variant` has no visual effect. Looks are never injected for you. [Choosing a look](../choosing-a-look/) compares all ten.
 
 A few looks have a requirement:
 
@@ -68,3 +69,8 @@ If another layered stylesheet sits ahead of yours, declare the layer order yours
 ## Browser support
 
 The stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data). It was tested in Chrome and in WebKit 26. It was not tested in Firefox.
+
+## Next steps
+
+- [Tokens](../../reference/tokens/) lists every custom property and its default.
+- [Choosing a look](../choosing-a-look/) compares the ten looks.

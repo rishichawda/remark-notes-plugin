@@ -119,3 +119,8 @@ The `.default` is required: `require()` of an ESM package returns the module nam
 ## Other tools
 
 VitePress renders markdown with markdown-it, not remark, so this plugin does not apply. Its documentation describes GitHub-style alerts; that was read, not built. Gatsby and Hugo are not covered here because no build was run for them.
+
+## Next steps
+
+- [Sanitizing](../../guides/sanitizing/) is required if your site runs `rehype-sanitize`.
+- [Theming and tokens](../../guides/theming/) loads a look and sets colors.

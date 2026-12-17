@@ -3,11 +3,10 @@ title: Install
 description: Install remark-notes-plugin and see what the package contains.
 ---
 
+Install the package with npm. It is ESM, ships its own TypeScript types and was tested on Node.js 22 and 24.
 ```bash
 npm install remark-notes-plugin
 ```
-
-The package is ESM and ships its own TypeScript types. It was tested on Node.js 22 and 24.
 
 ## What the package exports
 
@@ -27,3 +26,8 @@ The package is ESM. A plain `require('remark-notes-plugin')` returns the module 
 ```javascript
 const remarkNotes = require('remark-notes-plugin').default
 ```
+
+## Next steps
+
+- [Quickstart](../quickstart/) turns a markdown string into a note.
+- [Frameworks](../frameworks/) wires the plugin into your site.

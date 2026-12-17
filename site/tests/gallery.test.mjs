@@ -28,10 +28,9 @@ const textOf = (html) => decode(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, '
 test('snippets: sampleMarkdown writes the marker, the title and a quoted body', () => {
   const md = sampleMarkdown('tip', samples.tip);
   const lines = md.split('\n');
-  assert.equal(lines[0], '> [!tip] Pro tip');
-  assert.ok(lines.every((line) => line === '>' || line.startsWith('> ') || line.startsWith('> [!')), 'every line is quoted');
-  assert.ok(lines.includes('>'), 'a blank line in the body stays inside the quote');
-  assert.ok(md.includes('> - Leave `variant` out to keep the default tint.'));
+  assert.equal(lines[0], `> [!tip] ${samples.tip.title}`);
+  assert.ok(lines.every((line) => line === '>' || line.startsWith('> ')), 'every line is quoted');
+  assert.ok(md.includes(`> ${samples.tip.body}`), 'the body is quoted');
 });
 
 test('snippets: importLine names the look file, and tint has none', () => {
@@ -39,63 +38,38 @@ test('snippets: importLine names the look file, and tint has none', () => {
   assert.equal(importLine('tint'), null);
 });
 
-test('gallery: built gallery has 6 types x 10 looks asides per scheme', () => {
-  const html = builtPage('looks');
-  const regions = [...html.matchAll(/<section\b[^>]*\bdata-gallery-scheme="(light|dark)"[^>]*>([\s\S]*?)<\/section>/g)];
-  assert.deepEqual(regions.map((m) => m[1]), ['light', 'dark'], 'one light and one dark region, in that order');
-
-  for (const [open, scheme, body] of regions) {
-    assert.match(open, new RegExp(`data-theme="${scheme}"`), `${scheme} region carries data-theme`);
-    const asides = [...body.matchAll(/<aside\b[^>]*\bdata-remark-note="(\w+)"[^>]*>/g)];
-    assert.equal(asides.length, notes.length * looks.length, `${scheme}: ${notes.length} types x ${looks.length} looks`);
-
-    for (const { id } of looks) {
-      const n = asides.filter((a) => a[0].includes(`data-variant="${id}"`)).length;
-      assert.equal(n, notes.length, `${scheme}: look ${id} has one aside per type`);
-    }
-    for (const { type } of notes) {
-      const n = asides.filter((a) => a[1] === type).length;
-      assert.equal(n, looks.length, `${scheme}: type ${type} has one aside per look`);
-    }
-
-    // Each cell carries the copyable markdown snippet and the import line.
-    const text = decode(body);
-    for (const { type } of notes) {
-      const first = sampleMarkdown(type, samples[type]).split('\n')[0];
-      assert.equal(text.split(first).length - 1 >= looks.length, true, `${scheme}: snippet for ${type} appears in every look`);
-    }
-    // Every cell, not only the look header, shows the import line (or says tint needs none).
-    const cellNotes = [...body.matchAll(/<p class="gallery-note"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => decode(m[1]));
-    for (const { id } of looks) {
-      const line = importLine(id);
-      if (line) {
-        assert.ok(text.includes(line), `${scheme}: import line for ${id}`);
-        const perCell = cellNotes.filter((note) => note.includes(`<code>${line}</code>`)).length;
-        assert.equal(perCell, notes.length, `${scheme}: ${id} shows its import line in each of ${notes.length} cells`);
-      }
-    }
-    const tintCells = cellNotes.filter((note) => note.includes('needs no import')).length;
-    assert.ok(tintCells >= notes.length, `${scheme}: each tint cell says it needs no import`);
-  }
-});
-
-test('look page: each of the ten looks has a built page with its import line', () => {
+test('look page: each look has its own page with the six notes in that look, its usage and its facts', async () => {
+  const { lookModes, lookTokens, readLookCss } = await import('../src/lib/look-facts.mjs');
   assert.equal(looks.length, 10);
   for (const look of looks) {
     const html = builtPage('looks', look.id);
     const text = textOf(html);
-    assert.ok(text.includes(look.name), `${look.id}: name`);
-    assert.ok(text.includes(look.summary), `${look.id}: summary`);
-    for (const part of look.parts) assert.ok(html.includes(`>${part}<`), `${look.id}: part ${part}`);
-    assert.ok(html.includes('data-remark-note'), `${look.id}: renders notes`);
-    assert.ok(html.includes(`data-variant="${look.id}"`), `${look.id}: renders notes in this look`);
-    const line = importLine(look.id);
-    if (line) assert.ok(decode(html).includes(line), `${look.id}: import line`);
-    else {
-      assert.ok(text.includes('needs no import'), 'tint says it needs no import');
-      assert.ok(!decode(html).includes('looks/tint.css'), 'tint has no stylesheet to import');
+    assert.ok(text.includes(look.use), `${look.id}: says when to use it`);
+    const asides = [...html.matchAll(/<aside\b[^>]*\bdata-remark-note="(\w+)"[^>]*>/g)];
+    assert.deepEqual(asides.map((a) => a[1]), notes.map((n) => n.type), `${look.id}: one aside per type, in order`);
+    if (look.id !== 'tint') {
+      assert.ok(asides.every((a) => a[0].includes(`data-variant="${look.id}"`)), `${look.id}: notes use this look`);
     }
+    const usage = decode(html.match(/<code id="looks-usage">([\s\S]*?)<\/code>/)?.[1] ?? '');
+    assert.ok(usage.includes("import 'remark-notes-plugin/styles.css'"), `${look.id}: core import`);
+    assert.ok(usage.includes(`variant: '${look.id}'`), `${look.id}: option`);
+    const line = importLine(look.id);
+    if (line) assert.ok(usage.includes(line), `${look.id}: import line`);
+    else assert.ok(!usage.includes('looks/tint.css'), 'tint has no stylesheet to import');
+    // The facts come from the stylesheet, not from copy.
+    const css = readLookCss(look.id);
+    for (const name of lookTokens(css).reads) assert.ok(html.includes(`<code>${name}</code>`), `${look.id}: reads ${name}`);
+    for (const mode of lookModes(css)) assert.ok(text.includes(mode), `${look.id}: mode ${mode}`);
+    assert.ok(!html.includes('class="chip"') && !html.includes('lookgrid'), `${look.id}: no chip bar and no comparison grid`);
   }
+});
+
+test('guide: Choosing a look compares all ten looks and links each look page', () => {
+  const html = builtPage('guides', 'choosing-a-look');
+  const cards = html.match(/<article class="lookcard">/g) ?? [];
+  assert.equal(cards.length, looks.length);
+  for (const look of looks) assert.ok(html.includes(`/looks/${look.id}/`), `links ${look.id}`);
+  assert.ok(textOf(html).includes('Reduced transparency'), 'modes table');
 });
 
 test('note page: each of the six types has a built page with aliases and default title', () => {
@@ -124,7 +98,7 @@ test('nav: every Notes and Looks link resolves to a built page', () => {
       checked += 1;
     }
   }
-  assert.equal(checked, notes.length + looks.length + 1);
+  assert.equal(checked, notes.length + looks.length);
 });
 
 test('look facts: tokens and modes come from the look stylesheet', async () => {
@@ -137,4 +111,14 @@ test('look facts: tokens and modes come from the look stylesheet', async () => {
   assert.ok(lookModes(readLookCss('glass')).includes('Reduced transparency'));
   assert.ok(lookModes(readLookCss('neo')).includes('Narrow screens (480px and below)'));
   assert.deepEqual(lookModes(readLookCss('eyebrow')).slice(0, 2), ['Light and dark', 'Forced colors']);
+});
+
+test('looks: /looks/ is a redirect to the tint page, and the header has only Docs and Playground', () => {
+  const html = builtPage('looks');
+  assert.ok(html.includes('url=/remark-notes-plugin/looks/tint/'), '/looks/ redirects to the tint page under the site base');
+  const intro = builtPage('start', 'introduction');
+  const header = intro.match(/<nav class="nav-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+  const labels = [...header.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+  assert.deepEqual(labels, ['Docs', 'Playground']);
+  assert.ok(!intro.includes('class="chip"'), 'no look chips in docs pages');
 });

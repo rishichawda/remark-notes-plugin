@@ -29,3 +29,8 @@ Version 3.0 changes the markup and the stylesheet. Check each item against your 
 ## New options
 
 `titles`, `variant` and `icons` are new. See [Options](../../reference/options/).
+
+## Next steps
+
+- [Changelog](../../reference/changelog/) lists every change in 3.0.0.
+- [Quickstart](../quickstart/) runs the new version end to end.

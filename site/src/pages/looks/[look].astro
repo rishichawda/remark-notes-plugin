@@ -1,84 +1,13 @@
 ---
-// One page per look: the import line, the option, the six notes in both schemes, and the
-// parts, tokens and modes read from the look's own stylesheet.
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import type { NoteVariant } from 'remark-notes-plugin/browser';
-import Aside from '../../components/Aside.astro';
-import CopyCode from '../../components/CopyCode.astro';
-import NoteStyles from '../../components/NoteStyles.astro';
-import { importLine } from '../../lib/snippets.mjs';
-import { lookModes, lookTokens, readLookCss } from '../../lib/look-facts.mjs';
+// One page per look, tint included. `/looks/` redirects to `/looks/tint/` (astro.config.mjs).
+import LooksDoc from '../../components/LooksDoc.astro';
 import looks from '../../data/looks.json';
-import notes from '../../data/notes.json';
 
 export function getStaticPaths() {
-  return looks.map((look) => ({ params: { look: look.id }, props: { look } }));
+  return looks.map((look) => ({ params: { look: look.id }, props: { look: look.id } }));
 }
 
 const { look } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const line = importLine(look.id);
-const css = readLookCss(look.id);
-const tokens = lookTokens(css);
-const modes = lookModes(css);
-const option = `unified().use(remarkNotes, { variant: '${look.id}' })`;
 ---
 
-<StarlightPage frontmatter={{ title: `${look.name} look`, description: look.summary, tableOfContents: false }}>
-  <NoteStyles />
-  <p>{look.summary}</p>
-
-  <h2>Use it</h2>
-  {
-    line ? (
-      <CopyCode code={line} label={`import line for the ${look.name} look`} />
-    ) : (
-      <p>
-        This is the default look. It lives in the core stylesheet and needs no import: leave <code>variant</code> out, or
-        set it to <code>tint</code>.
-      </p>
-    )
-  }
-  <CopyCode code={option} label={`variant option for the ${look.name} look`} />
-
-  <h2>All six notes</h2>
-  <p>The same note in each scheme. The <a href={`${base}/looks/`}>gallery</a> shows every look side by side.</p>
-  <div class="look-pairs">
-    {
-      notes.map((note) => (
-        <div class="look-pair">
-          <p class="gallery-cell-type">{note.title}</p>
-          <Aside type={note.type} look={look.id as NoteVariant} scheme="light" />
-          <Aside type={note.type} look={look.id as NoteVariant} scheme="dark" />
-        </div>
-      ))
-    }
-  </div>
-
-  <h2>Parts</h2>
-  <p>The elements inside the note that this look styles, as <code>data-remark-part</code> values.</p>
-  <ul class="chip-list">
-    {look.parts.map((part) => <li><code>{part}</code></li>)}
-  </ul>
-
-  <h2>Tokens</h2>
-  <p>Public tokens this look paints with. Set them on a note or an ancestor.</p>
-  <ul class="chip-list">
-    {tokens.reads.map((name) => <li><code>{name}</code></li>)}
-  </ul>
-  {
-    tokens.sets.length > 0 && (
-      <>
-        <p>Values this look sets itself:</p>
-        <ul class="chip-list">
-          {tokens.sets.map((name) => <li><code>{name}</code></li>)}
-        </ul>
-      </>
-    )
-  }
-
-  <h2>Modes</h2>
-  <ul>
-    {modes.map((mode) => <li>{mode}</li>)}
-  </ul>
-</StarlightPage>
+<LooksDoc look={look} />

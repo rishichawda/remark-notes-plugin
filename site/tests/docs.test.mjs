@@ -14,8 +14,8 @@ const OUT_DIR = 'dist';
 const nav = JSON.parse(readFileSync(new URL('../src/data/nav.json', import.meta.url), 'utf8'));
 
 const readPage = (slug) => {
-  const file = join(docsDir, `${slug}.md`);
-  assert.ok(existsSync(file), `page is missing: src/content/docs/${slug}.md`);
+  const file = ['.md', '.mdx'].map((ext) => join(docsDir, `${slug}${ext}`)).find((f) => existsSync(f));
+  assert.ok(file, `page is missing: src/content/docs/${slug}.md or .mdx`);
   return readFileSync(file, 'utf8');
 };
 
@@ -98,7 +98,8 @@ test('docs: no tracked page mentions local or private paths', () => {
   const files = mdFiles(docsDir);
   assert.ok(files.length > 0, 'there are docs pages to scan');
   for (const file of files) {
-    const text = readFileSync(file, 'utf8');
+    // MDX import lines name components (`.astro` files in the repo); they are not page text.
+    const text = readFileSync(file, 'utf8').replace(/^import .* from .*$/gm, '');
     for (const word of banned) {
       assert.ok(!text.includes(word), `${relative(siteDir, file)} mentions ${word}`);
     }

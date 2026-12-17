@@ -3,6 +3,7 @@ title: Accessibility
 description: The roles, contrast, forced-colors, print and motion behavior of a note, and what was not tested.
 ---
 
+A note says what it is through its markup, not through color alone. This page lists the roles, contrast ratios and mode behavior that were measured, and what was not tested.
 ## Markup
 
 A note is an `<aside role="note">`. A plain `<aside>` exposes an unnamed `complementary` landmark in Chrome's accessibility tree. `role="note"` removes that landmark. The visible title labels the note, and the plugin does not use `role="alert"`, which is for content that changes while the page is open.
@@ -31,3 +32,8 @@ The default look has no motion. The `glass` look drops its blur under `prefers-r
 ## Not tested
 
 Real screen readers were not run. The `role="note"` behavior above comes from Chrome's accessibility tree only. Firefox was not tested.
+
+## Next steps
+
+- [Theming and tokens](../theming/) changes colors and follows your site's light and dark mode.
+- [Titles and icons](../titles-and-icons/) controls the title and icon that carry the meaning.

@@ -3,6 +3,7 @@ title: Options
 description: Every option of remarkNotes, its type and default, plus the exported types and sanitizer schema.
 ---
 
+Every option of the plugin, with its type and default, and the types and schema the package exports.
 ```typescript
 import remarkNotes from 'remark-notes-plugin'
 

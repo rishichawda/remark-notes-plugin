@@ -1,0 +1,39 @@
+---
+// The parts of a note: a rendered tip and a tree of its four data-remark-part values. Pressing
+// a part outlines it in the note. Used on Reference > Parts. The note is the plugin's real output.
+import Aside from './Aside.astro';
+import NoteStyles from './NoteStyles.astro';
+import doc from '../data/looks-doc.json';
+---
+
+<NoteStyles />
+<div class="anat not-content" data-anatomy>
+  <div class="stage" data-anatomy-stage><Aside type="tip" look="tint" /></div>
+  <div class="tree" role="group" aria-label="Note anatomy">
+    <div>aside[data-remark-note]</div>
+    {
+      doc.parts.map((p) => (
+        <div style={`padding-left:${p.depth * 16}px`}>
+          {p.tag} <button type="button" data-part={p.part} aria-pressed="false">{`[data-remark-part="${p.part}"]`}</button>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-anatomy]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-anatomy-stage]');
+    const buttons = root.querySelectorAll<HTMLButtonElement>('button[data-part]');
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const on = button.getAttribute('aria-pressed') !== 'true';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', String(on));
+        if (!stage) return;
+        if (on) stage.dataset.hl = button.dataset.part;
+        else delete stage.dataset.hl;
+      }),
+    );
+  });
+</script>

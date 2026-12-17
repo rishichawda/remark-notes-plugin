@@ -15,6 +15,8 @@ const base = '/remark-notes-plugin';
 export default defineConfig({
   site: 'https://rishichawda.github.io',
   base,
+  // The looks overview was the tint page under another URL, so the old address goes there.
+  redirects: { '/looks': `${base}/looks/tint/` },
   // The plugin is the parent folder's package (a workspace link), so in dev its stylesheets sit
   // outside the site folder. Without this Vite refuses to serve them and the notes show unstyled.
   vite: { server: { fs: { allow: ['..'] } } },

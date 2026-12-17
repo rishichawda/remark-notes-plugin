@@ -22,34 +22,26 @@ const markup = sampleMarkdown(note.type, samples[note.type as keyof typeof sampl
   <NoteStyles />
   <p>{note.whenToUse}</p>
 
-  <dl class="facts">
-    <dt>Marker</dt>
-    <dd><code>[!{note.type}]</code></dd>
-    <dt>Aliases</dt>
-    <dd>
-      {
-        note.aliases.length > 0 ? (
-          <ul class="chip-list">
-            {note.aliases.map((alias) => <li><code>{alias}</code></li>)}
-          </ul>
-        ) : (
-          'No aliases'
-        )
-      }
-    </dd>
-    <dt>Default title</dt>
-    <dd>
-      <code>{note.defaultTitle}</code>, used when the marker has no text after it.
-    </dd>
-  </dl>
+  <div class="tblwrap" tabindex="0" role="region" aria-label="Note facts">
+    <table class="tbl">
+      <tbody>
+        <tr><td>Marker</td><td><code>[!{note.type}]</code></td></tr>
+        <tr>
+          <td>Aliases</td>
+          <td>{note.aliases.length > 0 ? note.aliases.map((alias, i) => <><code>{alias}</code>{i < note.aliases.length - 1 ? ', ' : ''}</>) : 'No aliases'}</td>
+        </tr>
+        <tr><td>Default title</td><td><code>{note.defaultTitle}</code>, used when the marker has no text after it.</td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <h2>Markup</h2>
   <CopyCode code={markup} label={`markdown for the ${note.type} note`} />
 
   <h2>Rendered</h2>
-  <div class="look-pair">
+  <div class="preview">
     <Aside type={note.type} look="tint" scheme="light" />
     <Aside type={note.type} look="tint" scheme="dark" />
   </div>
-  <p>Every look draws this note in its own way. See them in the <a href={`${base}/looks/`}>gallery</a>.</p>
+  <p>Every look draws this note in its own way. See them on the <a href={`${base}/looks/`}>looks page</a>.</p>
 </StarlightPage>

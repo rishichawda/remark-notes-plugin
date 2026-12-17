@@ -3,7 +3,9 @@ title: Sanitizing
 description: Run rehype-sanitize after the plugin with the exported schema, and import the stylesheet instead of injecting it.
 ---
 
-`rehype-sanitize` with its default schema removes the note markup and leaves the injected CSS as visible text. Use the exported schema, turn off style injection and import the stylesheet instead:
+`rehype-sanitize` with its default schema removes the note markup and leaves the injected CSS as visible text. The fix is the exported schema, with style injection turned off and the stylesheet imported instead.
+
+Set the pipeline up like this:
 
 ```javascript
 import { unified } from 'unified'
@@ -38,3 +40,8 @@ Every attribute value is restricted to what the plugin can write, so author-writ
 
 > [!warning] The schema removes `<style>`
 > The schema adds `style` to the stripped elements, which removes the element and its text. An author-written `<style>` in untrusted markdown would otherwise be a CSS injection. This is why a sanitizing pipeline sets `injectStyles: false`.
+
+## Next steps
+
+- [Options](../../reference/options/) lists `injectStyles` and every other option.
+- [Theming and tokens](../theming/) covers loading the stylesheet and a look.

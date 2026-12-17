@@ -3,11 +3,17 @@ title: Quickstart
 description: Turn a markdown string into HTML with a note in it, using unified.
 ---
 
+Turn a markdown string into HTML that contains a note, using unified.
+
+## Install the packages
+
 Install the plugin and the unified pieces it runs between:
 
 ```bash
 npm install unified remark-parse remark-rehype rehype-stringify remark-notes-plugin
 ```
+
+## Run the plugin
 
 ```javascript
 import { unified } from 'unified'
@@ -25,6 +31,8 @@ const file = await unified()
 
 console.log(String(file))
 ```
+
+## Read the output
 
 The output starts with a `<style>` element holding the default stylesheet, followed by the note:
 
@@ -69,4 +77,9 @@ Without one, the title is the canonical type name: `[!caution]` shows `warning`.
 
 ## Pick a look
 
-Set `variant` to one of the ten looks and import its stylesheet. See the [looks gallery](../../looks/) and [Theming and tokens](../../guides/theming/).
+Set `variant` to one of the ten looks and import its stylesheet. See [Choosing a look](../../guides/choosing-a-look/) and [Theming and tokens](../../guides/theming/).
+
+## Next steps
+
+- [Frameworks](../frameworks/) wires the plugin into Astro, Docusaurus, Next.js and Eleventy.
+- [Theming and tokens](../../guides/theming/) changes colors and picks a look.

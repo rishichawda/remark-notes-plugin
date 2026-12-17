@@ -26,8 +26,15 @@ test('nav: every group has a label and items with slug and label, no duplicate s
 test('nav: the groups are the site map, in order', () => {
   assert.deepEqual(
     nav.map((g) => g.label),
-    ['Start', 'Notes', 'Looks', 'Guides', 'Reference'],
+    ['Start', 'Guides', 'Notes', 'Looks', 'Reference'],
   );
+});
+
+test('nav: Looks lists the ten looks and no overview page', () => {
+  const looks = nav.find((g) => g.label === 'Looks').items.map((i) => i.slug);
+  assert.ok(!looks.includes('looks'), 'the overview is the tint page, so it is not listed');
+  assert.equal(looks.length, 10);
+  assert.equal(looks[0], 'looks/tint');
 });
 
 const data = [

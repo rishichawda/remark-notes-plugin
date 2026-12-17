@@ -1,0 +1,24 @@
+{
+  "parts": [
+    {
+      "part": "header",
+      "depth": 1,
+      "tag": "div"
+    },
+    {
+      "part": "icon",
+      "depth": 2,
+      "tag": "span"
+    },
+    {
+      "part": "title",
+      "depth": 2,
+      "tag": "span"
+    },
+    {
+      "part": "content",
+      "depth": 1,
+      "tag": "div"
+    }
+  ]
+}

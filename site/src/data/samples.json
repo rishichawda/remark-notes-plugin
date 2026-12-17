@@ -1,26 +1,26 @@
 {
   "note": {
-    "title": "Where the marker goes",
-    "body": "Put `[!note]` on the first line of a blockquote. The text after the marker becomes the title."
+    "title": "Good to know",
+    "body": "`info` is an alias for `note`, so GitHub-style markers keep working."
   },
   "tip": {
-    "title": "Pro tip",
-    "body": "Set `variant` once and every note gets the same look.\n\n- Import the look's stylesheet next to the core one.\n- Leave `variant` out to keep the default tint."
+    "title": "Pick a look",
+    "body": "Import one extra stylesheet next to the core file and set `variant`."
   },
   "important": {
-    "title": "Order matters",
-    "body": "The plugin must run before `remark-rehype`. Add it right after `remark-parse`."
+    "title": "Order does not matter",
+    "body": "Looks live in a cascade layer, so either import order gives the same result."
   },
   "warning": {
-    "title": "Breaks existing configs",
-    "body": "`warning` is a type in 3.0, so `> [!warning]` is now a note and no longer a plain blockquote. See the [documentation](https://rishichawda.github.io/remark-notes-plugin/) for the upgrade steps."
+    "title": "Breaking in 3.0",
+    "body": "Notes now render as `<aside>` instead of `<blockquote>`."
   },
   "quote": {
-    "title": "From the README",
-    "body": "Markers are case-insensitive. An unknown marker leaves the blockquote untouched."
+    "title": "Same markup, new voice",
+    "body": "A note is plain markdown until a look gives it a face."
   },
   "bonus": {
-    "title": "Your own icon",
-    "body": "Replace a built-in icon with the `icons` option. An icon is two SVG paths on a 24 by 24 grid: a `body` and an optional `mark`."
+    "title": "Dark mode included",
+    "body": "It follows the OS, or your `data-theme` attribute."
   }
 }

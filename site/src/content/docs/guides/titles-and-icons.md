@@ -3,6 +3,7 @@ title: Titles and icons
 description: Write inline titles, set default titles per type for translation, and replace or remove the icons.
 ---
 
+Control the text and the icon at the top of a note: write a title inline, change the default titles (for translation, say), or replace or remove the icons.
 ## Inline titles
 
 The text after the marker on the same line is the title:
@@ -48,3 +49,8 @@ unified().use(remarkNotes, { icons: false })
 ```
 
 The icon element is left out of every note.
+
+## Next steps
+
+- [Options](../../reference/options/) has the full type of `titles` and `icons`.
+- [Accessibility](../accessibility/) explains why the title carries the meaning.

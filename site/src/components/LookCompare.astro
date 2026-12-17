@@ -1,0 +1,28 @@
+---
+// The same tip in all ten looks, side by side. Each card names the look, the file that
+// loads it and one line on what it is for. Used by the guide "Choosing a look".
+import type { NoteVariant } from 'remark-notes-plugin/browser';
+import Aside from './Aside.astro';
+import NoteStyles from './NoteStyles.astro';
+import looks from '../data/looks.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<NoteStyles />
+<div class="lookgrid not-content">
+  {
+    looks.map((look) => (
+      <article class="lookcard">
+        <header>
+          <h3><a href={`${base}/looks/${look.id}/`}>{look.id}</a></h3>
+          <code>{look.id === 'tint' ? 'core' : `looks/${look.id}.css`}</code>
+        </header>
+        <div class={look.id === 'glass' ? 'stage vivid' : 'stage'}>
+          <Aside type="tip" look={look.id as NoteVariant} />
+        </div>
+        <p>{look.blurb}</p>
+      </article>
+    ))
+  }
+</div>
