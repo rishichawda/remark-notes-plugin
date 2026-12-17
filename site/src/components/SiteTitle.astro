@@ -1,5 +1,5 @@
 ---
-// Replaces Starlight's SiteTitle: the board's brand, the mark plus "remark notes" in the
+// Replaces Starlight's SiteTitle: the brand, the mark plus "remark notes" in the
 // display face, linking to the site root. siteTitleHref already includes the base path.
 // The npm package name is not used here: the display name is "remark notes".
 import Mark from './Mark.astro';
@@ -8,6 +8,6 @@ const { siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
 <a class="brand" href={siteTitleHref} aria-label="remark notes home">
-  <Mark size={36} />
+  <Mark size={26} />
   <span class="wordmark" translate="no">remark<b style="font-weight:800"> notes</b></span>
 </a>

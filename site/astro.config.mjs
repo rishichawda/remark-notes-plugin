@@ -9,11 +9,16 @@ import { buildSidebar, siteExists } from './src/lib/sidebar.mjs';
 const nav = JSON.parse(readFileSync(new URL('./src/data/nav.json', import.meta.url), 'utf8'));
 const sidebar = buildSidebar(nav, siteExists(fileURLToPath(new URL('.', import.meta.url))));
 
+// Social card and touch icon: file names and the card's alt text live in src/data/brand.json.
+const brand = JSON.parse(readFileSync(new URL('./src/data/brand.json', import.meta.url), 'utf8'));
+
 // Astro does not add the base path to a redirect target, so it is written into the target.
 const base = '/remark-notes-plugin';
+const site = 'https://rishichawda.github.io';
+const cardUrl = `${site}${base}/${brand.card.file}`;
 
 export default defineConfig({
-  site: 'https://rishichawda.github.io',
+  site,
   base,
   // The looks overview was the tint page under another URL, so the old address goes there.
   redirects: { '/looks': `${base}/looks/tint/` },
@@ -24,6 +29,16 @@ export default defineConfig({
     starlight({
       title: 'remark notes',
       sidebar,
+      // Open Graph and Twitter image tags need absolute URLs. Starlight already writes
+      // twitter:card (summary_large_image), so only the image tags are added here.
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: cardUrl } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: String(brand.card.width) } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: String(brand.card.height) } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: brand.card.alt } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: cardUrl } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: `${base}/${brand.touchIcon}` } },
+      ],
       // Starlight's SiteTitle slot: the six-bar mark and the display name. PageTitle stays
       // Starlight's own except on a splash page that writes its own h1 (the home page). Search wraps
       // Starlight's button to fix its accessible name; Footer wraps Starlight's to make scrollable
