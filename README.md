@@ -39,7 +39,7 @@ Use it when your docs or blog are written in markdown and you want callouts that
 npm install remark-notes-plugin
 ```
 
-The package is ESM, ships its own TypeScript types and needs Node.js 22 or later. It is tested on Node.js 22 and 24.
+The package is ESM and ships its own TypeScript types. It is tested on Node.js 22 and 24.
 
 ## Use it in your framework
 
