@@ -89,10 +89,10 @@ jobs:
 
       - name: Install Docs Dependencies
         run: |
-          cd docs
+          cd site
           yarn install --immutable
 
       - name: Build Documentation Site
         run: |
-          cd docs
+          cd site
           yarn build
