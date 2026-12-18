@@ -34,6 +34,13 @@
     "LICENSE",
     "README.md"
   ],
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 114",
+    "safari >= 16.4",
+    "ios_saf >= 16.4"
+  ],
   "scripts": {
     "build:ts": "tsc",
     "watch:ts": "tsc -w",

@@ -64,3 +64,11 @@ for (const file of stylesheets) {
     assert.deepEqual([...source].filter((name) => !output.has(name)), [], `dist/${file} lost selectors, custom properties or layers`)
   })
 }
+
+test('dist css: the glass look keeps -webkit-backdrop-filter for browsers older than Safari 18', () => {
+  // Unprefixed backdrop-filter is Baseline "newly available" (Safari 18, September 2024), not widely
+  // available. Without a browserslist target in package.json, Autoprefixer follows the moving
+  // "defaults" query and drops the prefix once browser data moves on.
+  const glass = readFileSync(join(root, 'dist', 'looks', 'glass.css'), 'utf8')
+  assert.ok(glass.includes('-webkit-backdrop-filter'), 'dist/looks/glass.css lost -webkit-backdrop-filter')
+})
