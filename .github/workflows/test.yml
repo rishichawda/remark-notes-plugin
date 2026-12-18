@@ -83,7 +83,17 @@ jobs:
           cd site
           yarn install --immutable
 
-      - name: Build Documentation Site
+      - name: Install Playwright Chromium
         run: |
           cd site
-          yarn build
+          yarn playwright install --with-deps chromium
+
+      - name: Test Documentation Site
+        run: |
+          cd site
+          yarn test
+
+      - name: Accessibility gate
+        run: |
+          cd site
+          yarn a11y

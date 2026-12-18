@@ -53,8 +53,10 @@
     "test:icons": "node --loader ts-node/esm __tests__/icons.ts",
     "test:looks": "node --loader ts-node/esm __tests__/looks.ts",
     "test:browser": "node --loader ts-node/esm __tests__/browser.ts",
+    "test:dist-css": "node --loader ts-node/esm __tests__/dist-css.ts",
+    "test:consumer": "node --loader ts-node/esm __tests__/consumer.ts",
     "test:package-deps": "node --loader ts-node/esm __tests__/package-deps.ts",
-    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:markup && yarn test:sanitize && yarn test:icons && yarn test:looks && yarn test:browser",
+    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:markup && yarn test:sanitize && yarn test:icons && yarn test:looks && yarn test:browser && yarn test:dist-css && yarn test:consumer",
     "generate:fixtures": "node --loader ts-node/esm __tests__/generate-fixtures.ts"
   },
   "keywords": [
