@@ -15,6 +15,15 @@
   - Ensures styles are injected only once per document
   - Validates CSS content is not empty
 
+- **`dist-css.ts`**: Tests the stylesheets that `yarn build:css` writes to `dist/`
+  - Every source stylesheet has a built twin that parses and is not empty
+  - Class names, attribute selectors, custom properties and `@layer` names survive minifying
+  - Needs `yarn build` first
+
+- **`consumer.ts`**: Tests the package the way a user installs it
+  - `npm pack`, then installs the tarball into an empty project (needs network)
+  - ESM import, CommonJS require, the browser entry, every stylesheet path and the type declarations
+
 - **`generate-fixtures.ts`**: Utility script to regenerate expected outputs
   - Run when you make intentional changes to plugin output. MUST be done with caution.
   - Updates all fixture outputs to match current implementation
