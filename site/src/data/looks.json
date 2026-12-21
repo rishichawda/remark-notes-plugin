@@ -41,7 +41,7 @@
   {
     "id": "terminal",
     "name": "Terminal",
-    "summary": "Monospace text, a dashed frame and a bracketed label. The frame turns solid at warning.",
+    "summary": "Monospace text, a dashed frame and a bracketed label. The frame is solid at important and a double rule at warning.",
     "parts": [
       "header",
       "icon",
