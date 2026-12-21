@@ -9,7 +9,7 @@
 
   @layer looks {
     :where([data-remark-note][data-variant="band"]) {
-      --rn-border-mix: 40%;
+      --rn-border-mix: 36%;
       --rn-icon-sw: 1.75;
       --rn-icon-body-fill: none;
       --_rn-band-ink: var(--_rn-text);
@@ -20,12 +20,17 @@
       background: none;
     }
 
+    :where([data-remark-note="note"][data-variant="band"]),
+    :where([data-remark-note="quote"][data-variant="band"]) {
+      --rn-border-mix: 30%;
+    }
+
     :where([data-remark-note="important"][data-variant="band"]) {
-      --rn-border-mix: 44%;
+      --rn-border-mix: 50%;
     }
 
     :where([data-remark-note="warning"][data-variant="band"]) {
-      --rn-border-mix: 70%;
+      --rn-border-mix: 75%;
       --_rn-band-ink: var(--_rn-on-rule);
 
       border-width: 1.5px;
@@ -36,7 +41,7 @@
       gap: 8px;
       margin: 0;
       padding: 8px 14px;
-      background: color-mix(in oklab, var(--_rn-rule) 10%, transparent);
+      background: color-mix(in oklab, var(--_rn-rule) calc(var(--rn-bg-mix) + 2%), transparent);
       border-bottom: 1px solid color-mix(in oklab, var(--_rn-rule) 28%, transparent);
     }
 
@@ -60,7 +65,7 @@
       color: var(--_rn-band-ink);
       font-size: 12px;
       line-height: 1.3;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
