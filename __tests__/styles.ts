@@ -115,7 +115,7 @@ const PALETTE = {
   note: { light: ['#558ac3', '#386697'], dark: ['#b0d5fe', '#d7eaff'] },
   tip: { light: ['#45882d', '#35701f'], dark: ['#a9e496', '#bcefad'] },
   important: { light: ['#a25ec2', '#7b3d97'], dark: ['#dfa1fe', '#ecc8ff'] },
-  warning: { light: ['#a26209', '#824d03'], dark: ['#faae5b', '#fbb976'] },
+  warning: { light: ['#cf7e00', '#854f02'], dark: ['#ffb15e', '#ffcd9b'] },
   quote: { light: ['#696c89', '#50536c'], dark: ['#a6aac5', '#b9bcd3'] },
   bonus: { light: ['#068b77', '#00594c'], dark: ['#6bceb9', '#98ead7'] }
 }
@@ -162,7 +162,7 @@ test('remark-notes: the tint percentages grow with severity', () => {
 
   assert.deepEqual(tokens('note'), ['22%', '8%'])
   assert.deepEqual(tokens('important'), ['30%', '10%'])
-  assert.deepEqual(tokens('warning'), ['46%', '11%'])
+  assert.deepEqual(tokens('warning'), ['48%', '12%'])
 })
 
 test('remark-notes: --rn-rule and --rn-text are host inputs the stylesheet never declares', () => {
@@ -230,7 +230,7 @@ test('remark-notes: surface, ink and on-rule are host inputs with a scheme defau
 test('remark-notes: every type defines the ink for solid fills in both schemes', () => {
   const INK = {
     note: ['#0b0b0d', '#0b0b0d'], tip: ['#0b0b0d', '#0b0b0d'], important: ['#0b0b0d', '#0b0b0d'],
-    warning: ['#ffffff', '#0b0b0d'], quote: ['#ffffff', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
+    warning: ['#0b0b0d', '#0b0b0d'], quote: ['#ffffff', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
   }
   for (const [type, [light, dark]] of Object.entries(INK)) {
     const rule = rulesIn(root).find((r) => r.selector === `:where([data-remark-note="${type}"])`)!

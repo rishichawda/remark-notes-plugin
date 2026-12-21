@@ -85,15 +85,14 @@
     }
 
     :where([data-remark-note="warning"]) {
-      --rn-light-rule: #a26209;
-      --rn-light-text: #824d03;
-      --rn-light-on-rule: #ffffff;
-      --rn-dark-rule: #faae5b;
-      --rn-dark-text: #fbb976;
+      --rn-light-rule: #cf7e00;
+      --rn-light-text: #854f02;
+      --rn-light-on-rule: #0b0b0d;
+      --rn-dark-rule: #ffb15e;
+      --rn-dark-text: #ffcd9b;
       --rn-dark-on-rule: #0b0b0d;
-      --rn-border-mix: 46%;
-      --rn-bg-mix: 11%;
-      --rn-icon-sw: 2;
+      --rn-border-mix: 48%;
+      --rn-bg-mix: 12%;
     }
 
     :where([data-remark-note="quote"]) {
@@ -192,6 +191,10 @@
   @layer types {
     :where([data-remark-note="important"]) {
       --rn-icon-sw: 1.95;
+    }
+
+    :where([data-remark-note="warning"]) {
+      --rn-icon-sw: 2.2;
     }
   }
 
