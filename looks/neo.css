@@ -26,11 +26,17 @@
     }
 
     :where([data-remark-note="important"][data-variant="neo"]) {
-      --_rn-neo-offset: 5px;
+      --_rn-neo-offset: 6px;
     }
 
     :where([data-remark-note="warning"][data-variant="neo"]) {
-      --_rn-neo-offset: 7px;
+      --_rn-neo-offset: 8px;
+    }
+
+    /* The label tilt is playful: urgent notes sit square. */
+    :where([data-remark-note="important"][data-variant="neo"] [data-remark-part="header"]),
+    :where([data-remark-note="warning"][data-variant="neo"] [data-remark-part="header"]) {
+      transform: none;
     }
 
     /* Half the border and shadow on narrow screens, so the offset shadow stays inside the column. */
