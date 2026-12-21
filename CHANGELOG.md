@@ -4,6 +4,69 @@ All notable changes to remark-notes-plugin. The newest release is first. Each re
 
 <!-- releases -->
 
+## 3.1.0 - Unreleased
+
+A visual refinement of all six note types and all ten looks. Markup, options, exports and token names are unchanged. Default values of some tokens, one icon and the cascade layer list are not, so read **API changes** below before you upgrade.
+
+### Changed
+
+#### Types
+
+- **One lightness ladder.** Every type now sits on one OKLCH lightness ladder per color scheme, so no type is louder or quieter than another by accident. Severity shows as weight, not hue: tint and border strength, and icon stroke, grow from `note` to `warning`.
+- **New palette.** All rule and title colors changed. See [Tokens](https://rishichawda.github.io/remark-notes-plugin/reference/tokens/) for the values.
+- **Tint and border strength.** `note` and `quote` 6% tint, 18% border. `tip` and `bonus` 8% and 22%. `important` 10% and 30%. `warning` 12% and 48%.
+- **Icon stroke.** `important` 1.95, `warning` 2.2, the rest 1.75.
+- **Ink on solid fills** (the warning header in `band` and `pill`, the label in `neo`) is black (`#0b0b0d`) for every type. White on the lighter amber would be 3.16:1; black is 6.22:1.
+- **`quote` is a voice, not a status.** Its icon is two solid quotation marks, the body is 16px with a 1.62 line height, and the title is the page ink at 70% in the looks that color the title (`tint`, `marginalia`, `layered`, `gradient`, `glass`, `eyebrow`).
+- **Line breaks.** Note content uses `text-wrap: pretty` and titles use `balance` where the browser supports them.
+
+#### Looks
+
+- **tint**: 14px padding above and below, so the padding is even.
+- **band**: border strength steps 30, 36, 50 and 75% by severity. The header tint follows each type's own tint. Title tracking is `.06em`.
+- **pill**: the thread beside the body is gone. The body sits 12px in from the edge. The pill tint follows each type's own tint.
+- **terminal**: frames are dashed for `note`, `tip`, `quote` and `bonus`, solid for `important` and a double rule for `warning`. The text is capped at 72ch.
+- **marginalia**: the top rule is 2px, 3px for `important` and 4px for `warning`. The icon is 28px.
+- **layered**: the wash follows each type's own tint. Both shadows are tinted by the note color.
+- **eyebrow**: more room on the right, and a smaller, fainter watermark. The `quote` watermark follows the new icon.
+- **neo**: shadow offsets step 4, 4, 4, 6 and 8px by severity. The header tilt is removed for `important` and `warning`.
+- **gradient**: the second hue is computed from the note color (38 degrees away, 30 the other way for `warning`) instead of fixed per type. The border is 1px (it was 2px).
+- **glass**: a more opaque fill, `blur(14px) saturate(1.3)`, and an extra inset edge.
+
+#### Documentation
+
+The Tokens, Accessibility, Theming and Choosing a look pages describe the new values, the new cascade sublayer and the `gradient` fallback.
+
+### API changes
+
+Nothing changes in the plugin options (`titles`, `variant`, `icons`, `classPrefix`), the exports (`remark-notes-plugin`, `/browser`, `remarkNotesSanitizeSchema`), the markers and aliases, the `data-remark-note`, `data-variant` and `data-remark-part` attributes, the class names, or the names of the `--rn-*` tokens and look files.
+
+What does change:
+
+1. **New cascade sublayer.** `@layer remark-notes` now orders its sublayers as `core, looks, types, modes`. The `types` layer holds rules that must hold in every look: the icon stroke for `important` and `warning`, and the `quote` icon, body and title. If you declare the sublayer order yourself, add `types` between `looks` and `modes`. Rules you add to `remark-notes.looks` for those properties are now beaten by `remark-notes.types`. Unlayered rules still beat every sublayer, so most sites need no change. Each look file declares the new order itself, so a look still imports on its own.
+2. **Default token values changed.** The default for these tokens is different, per type: `--rn-light-rule`, `--rn-light-text`, `--rn-dark-rule`, `--rn-dark-text`, `--rn-border-mix`, `--rn-bg-mix` and `--rn-icon-sw`. `--rn-light-on-rule` is now `#0b0b0d` for `important`, `warning` and `quote`, where it was white. If your look relied on white ink on a solid fill, set `--rn-light-on-rule` on the note.
+3. **The default `quote` icon is one path.** It was two (`body` and `mark`). It is now one filled `body` path with an empty `mark`, so the `<svg>` holds one `<path>`. The `icons` option is unchanged: pass your own `body` and optional `mark`, and they replace the built-in icon as before. CSS that targets the second path of the quote icon no longer matches.
+4. **`pill` has no thread.** The left border on the body is gone. A rule of yours that restyles the border of `[data-remark-part="content"]` in the `pill` look has nothing to restyle.
+5. **`gradient` needs relative color syntax for the two-hue border, and its border is 1px.** Browsers without it, or without `oklch` gradients, keep a solid border. A custom `--rn-rule` now moves both ends of the gradient, where before it moved only the start.
+6. **`terminal` content has a maximum width of 72ch.**
+
+### Upgrading
+
+No change is required for most sites. Check these:
+
+- You set `--rn-*` tokens on the note or an ancestor: your values still win. Your page will look different only where you relied on a default.
+- You declare `@layer remark-notes.core, remark-notes.looks, remark-notes.modes` yourself: add `remark-notes.types` before `remark-notes.modes`.
+- You use `icons` to replace the `quote` icon: nothing changes.
+- You screenshot notes in tests: update the baselines.
+
+### Accessibility and browser support
+
+- Title text on its tint has a contrast of at least 5.7:1 in light mode and 7.6:1 in dark mode, measured on a white page and a `#1b1b1f` page with the default look.
+- Forced colors and print behave as in 3.0.0 in every look: forced colors keep a border in a system color, and print drops the tint and keeps the border.
+- Notes fit a 320px wide screen in every look.
+- Notes work in current Chrome, Safari and Firefox. VoiceOver reads the title, then the text, as in 3.0.0.
+- The browser floor is unchanged. `text-wrap` is ignored where it is unsupported, and the `gradient` look keeps a solid border where relative color syntax is missing.
+
 ## 3.0.0 - 2026-12-17
 
 ### Breaking changes

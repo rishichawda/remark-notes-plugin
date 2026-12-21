@@ -1,11 +1,11 @@
 /*
- * Terminal: monospace, a dashed frame and a bracketed label; the frame turns
- * solid at warning. Opt in with the variant option set to 'terminal' and import
+ * Terminal: monospace, a dashed frame and a bracketed label; the frame is solid
+ * at important and a double rule at warning. Opt in with the variant option set to 'terminal' and import
  * this file next to the core stylesheet.
  */
 
 @layer remark-notes {
-  @layer core, looks, modes;
+  @layer core, looks, types, modes;
 
   @layer looks {
     :where([data-remark-note][data-variant="terminal"]) {
@@ -17,11 +17,15 @@
       padding: 12px 16px 14px;
       border: 1px dashed var(--_rn-rule);
       border-radius: 2px;
-      background: color-mix(in oklab, var(--_rn-rule) 5%, transparent);
+      background: color-mix(in oklab, var(--_rn-rule) calc(var(--rn-bg-mix) - 1%), transparent);
+    }
+
+    :where([data-remark-note="important"][data-variant="terminal"]) {
+      border: 1px solid var(--_rn-rule);
     }
 
     :where([data-remark-note="warning"][data-variant="terminal"]) {
-      border: 2px solid var(--_rn-rule);
+      border: 4px double var(--_rn-rule);
     }
 
     :where([data-remark-note][data-variant="terminal"] [data-remark-part="header"]) {
@@ -63,6 +67,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13.5px;
       line-height: 1.6;
+      max-inline-size: 72ch;
     }
   }
 

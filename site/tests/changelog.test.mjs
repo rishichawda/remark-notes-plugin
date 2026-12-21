@@ -55,7 +55,7 @@ test('changelog: CHANGELOG.md lists every published release, newest first, each 
   assert.ok(file.includes('<!-- releases -->'), 'the marker line the workflow inserts after');
   assert.deepEqual(
     versions.map((m) => m[1]),
-    ['3.0.0', '2.1.0', '2.0.1', '2.0.0', '1.0.2', '1.0.1', '1.0.0'],
+    ['3.1.0', '3.0.0', '2.1.0', '2.0.1', '2.0.0', '1.0.2', '1.0.1', '1.0.0'],
   );
   for (const [, version, date] of versions) {
     assert.match(date, /^(\d{4}-\d{2}-\d{2}|Unreleased)$/, `${version} has a date`);

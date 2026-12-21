@@ -7,7 +7,7 @@
  */
 
 @layer remark-notes {
-  @layer core, looks, modes;
+  @layer core, looks, types, modes;
 
   @layer looks {
     :where([data-remark-note][data-variant="eyebrow"]) {
@@ -17,7 +17,7 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      padding: 16px 64px 18px 22px;
+      padding: 16px 84px 18px 22px;
       border: 1px solid light-dark(
         color-mix(in oklab, var(--_rn-rule) 30%, transparent),
         color-mix(in oklab, var(--_rn-rule) 36%, transparent)
@@ -33,14 +33,14 @@
     :where([data-remark-note][data-variant="eyebrow"])::after {
       content: "" / "";
       position: absolute;
-      inset-inline-end: -10px;
+      inset-inline-end: -6px;
       inset-block-start: 50%;
-      width: 92px;
-      height: 92px;
+      width: 84px;
+      height: 84px;
       z-index: -1;
       translate: 0 -50%;
       background: var(--_rn-rule);
-      opacity: 0.16;
+      opacity: 0.11;
       mask-repeat: no-repeat;
       mask-position: center;
       mask-size: contain;
@@ -64,7 +64,7 @@
     }
 
     :where([data-remark-note="quote"][data-variant="eyebrow"])::after {
-      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%204.5v15%27%2F%3E%3Cpath%20d%3D%27M9%207.5h11M9%2012h11M9%2016.5h6%27%2F%3E%3C%2Fsvg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2013c0-3.4%201.9-5.8%205.3-6.6l.7%201.7c-1.8.6-2.7%201.7-2.8%203.3H9.4V17H3v-4ZM14%2013c0-3.4%201.9-5.8%205.3-6.6l.7%201.7c-1.8.6-2.7%201.7-2.8%203.3H20.4V17H14v-4Z%27%2F%3E%3C%2Fsvg%3E");
     }
 
     :where([data-remark-note="bonus"][data-variant="eyebrow"])::after {

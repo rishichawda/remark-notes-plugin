@@ -27,7 +27,7 @@
 
 @layer remark-notes {
   /* One declaration, repeated in every look file, so the order holds whichever loads first. */
-  @layer core, looks, modes;
+  @layer core, looks, types, modes;
 
   @layer core {
     /* Tokens and box. The scheme defaults to light; the rules below switch it. */
@@ -47,7 +47,7 @@
       --rn-icon-body-fill: color-mix(in oklab, var(--_rn-text) 16%, transparent);
 
       margin-block: 1.5rem;
-      padding-block: 14px 15px;
+      padding-block: 14px;
       padding-inline: 18px;
       border: 1px solid color-mix(in oklab, var(--_rn-rule) var(--rn-border-mix), transparent);
       border-radius: 12px;
@@ -56,61 +56,64 @@
 
     /* Per-type colors (balanced palette) and severity: the tint grows with it. */
     :where([data-remark-note="note"]) {
-      --rn-light-rule: #558ac3;
-      --rn-light-text: #386697;
+      --rn-light-rule: #4c83c0;
+      --rn-light-text: #2f6094;
       --rn-light-on-rule: #0b0b0d;
-      --rn-dark-rule: #b0d5fe;
-      --rn-dark-text: #d7eaff;
+      --rn-dark-rule: #8dc2fe;
+      --rn-dark-text: #bcdbff;
       --rn-dark-on-rule: #0b0b0d;
+      --rn-border-mix: 18%;
+      --rn-bg-mix: 6%;
     }
 
     :where([data-remark-note="tip"]) {
-      --rn-light-rule: #45882d;
-      --rn-light-text: #35701f;
+      --rn-light-rule: #499442;
+      --rn-light-text: #2f6e2a;
       --rn-light-on-rule: #0b0b0d;
-      --rn-dark-rule: #a9e496;
-      --rn-dark-text: #bcefad;
+      --rn-dark-rule: #87d47f;
+      --rn-dark-text: #aaeca2;
       --rn-dark-on-rule: #0b0b0d;
     }
 
     :where([data-remark-note="important"]) {
-      --rn-light-rule: #904baf;
-      --rn-light-text: #692d84;
-      --rn-light-on-rule: #ffffff;
-      --rn-dark-rule: #ca8fe7;
-      --rn-dark-text: #e8bbff;
+      --rn-light-rule: #a25ec2;
+      --rn-light-text: #7b3d97;
+      --rn-light-on-rule: #0b0b0d;
+      --rn-dark-rule: #dfa1fe;
+      --rn-dark-text: #ecc8ff;
       --rn-dark-on-rule: #0b0b0d;
-      --rn-border-mix: 28%;
-      --rn-bg-mix: 9%;
+      --rn-border-mix: 30%;
+      --rn-bg-mix: 10%;
     }
 
     :where([data-remark-note="warning"]) {
-      --rn-light-rule: #a26209;
-      --rn-light-text: #824d03;
-      --rn-light-on-rule: #ffffff;
-      --rn-dark-rule: #faae5b;
-      --rn-dark-text: #fbb976;
+      --rn-light-rule: #cf7e00;
+      --rn-light-text: #854f02;
+      --rn-light-on-rule: #0b0b0d;
+      --rn-dark-rule: #ffb15e;
+      --rn-dark-text: #ffcd9b;
       --rn-dark-on-rule: #0b0b0d;
-      --rn-border-mix: 46%;
-      --rn-bg-mix: 11%;
-      --rn-icon-sw: 2;
+      --rn-border-mix: 48%;
+      --rn-bg-mix: 12%;
     }
 
     :where([data-remark-note="quote"]) {
-      --rn-light-rule: #696c89;
-      --rn-light-text: #50536c;
-      --rn-light-on-rule: #ffffff;
-      --rn-dark-rule: #a6aac5;
-      --rn-dark-text: #b9bcd3;
+      --rn-light-rule: #7c7f92;
+      --rn-light-text: #5a5c6f;
+      --rn-light-on-rule: #0b0b0d;
+      --rn-dark-rule: #adafc4;
+      --rn-dark-text: #d3d6ec;
       --rn-dark-on-rule: #0b0b0d;
+      --rn-border-mix: 18%;
+      --rn-bg-mix: 6%;
     }
 
     :where([data-remark-note="bonus"]) {
-      --rn-light-rule: #068b77;
-      --rn-light-text: #00594c;
+      --rn-light-rule: #209385;
+      --rn-light-text: #046d61;
       --rn-light-on-rule: #0b0b0d;
-      --rn-dark-rule: #6bceb9;
-      --rn-dark-text: #98ead7;
+      --rn-dark-rule: #6bd3c2;
+      --rn-dark-text: #96eadc;
       --rn-dark-on-rule: #0b0b0d;
     }
 
@@ -167,12 +170,14 @@
       font-size: 15px;
       line-height: 22px;
       letter-spacing: -0.005em;
+      text-wrap: balance;
     }
 
     /* Body: flush left under the header, in the host's text color */
     :where([data-remark-note] [data-remark-part="content"]) {
       font-size: 15px;
       line-height: 1.55;
+      text-wrap: pretty;
     }
 
     :where([data-remark-note] [data-remark-part="content"] > :first-child) {
@@ -181,6 +186,38 @@
 
     :where([data-remark-note] [data-remark-part="content"] > :last-child) {
       margin-block-end: 0;
+    }
+  }
+
+  /*
+   * Type steps beat looks. Severity is a step in weight (icon stroke, tint and border
+   * strength), and quote is a voice, not a status: both hold in every look, so they sit
+   * in a layer of their own between looks and modes.
+   */
+  @layer types {
+    :where([data-remark-note="important"]) {
+      --rn-icon-sw: 1.95;
+    }
+
+    :where([data-remark-note="warning"]) {
+      --rn-icon-sw: 2.2;
+    }
+
+    /* The quote icon is two solid quotation marks, drawn by the fill, not an outline. */
+    :where([data-remark-note="quote"] [data-remark-part="icon"] svg path) {
+      fill: currentColor;
+      stroke-width: 0.6;
+    }
+
+    :where([data-remark-note="quote"] [data-remark-part="content"]) {
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    /* Looks that set the title in the note color mute it for quote, so it reads as a speaker, not a label. */
+    :where([data-remark-note="quote"]:is([data-variant="tint"], [data-variant="marginalia"], [data-variant="layered"], [data-variant="gradient"], [data-variant="glass"], [data-variant="eyebrow"]) [data-remark-part="title"]) {
+      color: color-mix(in oklab, var(--_rn-ink) 70%, transparent);
+      font-weight: 500;
     }
   }
 

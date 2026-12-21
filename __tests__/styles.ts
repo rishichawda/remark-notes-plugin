@@ -110,14 +110,14 @@ test('remark-notes: selectors use data attributes, never class names or element 
   assert.ok(!/\.remark-note/.test(styles), 'no class selectors for the note')
 })
 
-// Balanced palette: rule/icon color then title text color.
+// Lightness-ladder palette (one OKLCH ladder): rule/icon color then title text color.
 const PALETTE = {
-  note: { light: ['#558ac3', '#386697'], dark: ['#b0d5fe', '#d7eaff'] },
-  tip: { light: ['#45882d', '#35701f'], dark: ['#a9e496', '#bcefad'] },
-  important: { light: ['#904baf', '#692d84'], dark: ['#ca8fe7', '#e8bbff'] },
-  warning: { light: ['#a26209', '#824d03'], dark: ['#faae5b', '#fbb976'] },
-  quote: { light: ['#696c89', '#50536c'], dark: ['#a6aac5', '#b9bcd3'] },
-  bonus: { light: ['#068b77', '#00594c'], dark: ['#6bceb9', '#98ead7'] }
+  note: { light: ['#4c83c0', '#2f6094'], dark: ['#8dc2fe', '#bcdbff'] },
+  tip: { light: ['#499442', '#2f6e2a'], dark: ['#87d47f', '#aaeca2'] },
+  important: { light: ['#a25ec2', '#7b3d97'], dark: ['#dfa1fe', '#ecc8ff'] },
+  warning: { light: ['#cf7e00', '#854f02'], dark: ['#ffb15e', '#ffcd9b'] },
+  quote: { light: ['#7c7f92', '#5a5c6f'], dark: ['#adafc4', '#d3d6ec'] },
+  bonus: { light: ['#209385', '#046d61'], dark: ['#6bd3c2', '#96eadc'] }
 }
 
 test('remark-notes: every type has its light and dark rule and text colors', () => {
@@ -160,9 +160,10 @@ test('remark-notes: the tint percentages grow with severity', () => {
     return [get('--rn-border-mix'), get('--rn-bg-mix')]
   }
 
-  assert.deepEqual(tokens('note'), ['22%', '8%'])
-  assert.deepEqual(tokens('important'), ['28%', '9%'])
-  assert.deepEqual(tokens('warning'), ['46%', '11%'])
+  assert.deepEqual(tokens('note'), ['18%', '6%'])
+  assert.deepEqual(tokens('tip'), ['22%', '8%'])
+  assert.deepEqual(tokens('important'), ['30%', '10%'])
+  assert.deepEqual(tokens('warning'), ['48%', '12%'])
 })
 
 test('remark-notes: --rn-rule and --rn-text are host inputs the stylesheet never declares', () => {
@@ -184,13 +185,13 @@ function atRules(container: postcss.Container, name: string): postcss.AtRule[] {
   return found
 }
 
-test('remark-notes: the layer order is declared as core, looks, modes so a look always beats the core', () => {
+test('remark-notes: the layer order is declared as core, looks, types, modes so a look always beats the core', () => {
   const outer = root.nodes.find((n): n is postcss.AtRule => n.type === 'atrule')!
   const order = (outer.nodes ?? []).find((n): n is postcss.AtRule => n.type === 'atrule' && n.name === 'layer' && !n.nodes)
 
-  assert.equal(order?.params, 'core, looks, modes')
+  assert.equal(order?.params, 'core, looks, types, modes')
   const named = (outer.nodes ?? []).filter((n): n is postcss.AtRule => n.type === 'atrule' && n.name === 'layer' && !!n.nodes)
-  assert.deepEqual(named.map((n) => n.params), ['core', 'modes'])
+  assert.deepEqual(named.map((n) => n.params), ['core', 'types', 'modes'])
 })
 
 test('remark-notes: forced colors and print live in the modes layer so no look can override them', () => {
@@ -229,8 +230,8 @@ test('remark-notes: surface, ink and on-rule are host inputs with a scheme defau
 
 test('remark-notes: every type defines the ink for solid fills in both schemes', () => {
   const INK = {
-    note: ['#0b0b0d', '#0b0b0d'], tip: ['#0b0b0d', '#0b0b0d'], important: ['#ffffff', '#0b0b0d'],
-    warning: ['#ffffff', '#0b0b0d'], quote: ['#ffffff', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
+    note: ['#0b0b0d', '#0b0b0d'], tip: ['#0b0b0d', '#0b0b0d'], important: ['#0b0b0d', '#0b0b0d'],
+    warning: ['#0b0b0d', '#0b0b0d'], quote: ['#0b0b0d', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
   }
   for (const [type, [light, dark]] of Object.entries(INK)) {
     const rule = rulesIn(root).find((r) => r.selector === `:where([data-remark-note="${type}"])`)!

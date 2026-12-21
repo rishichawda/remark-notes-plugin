@@ -13,14 +13,16 @@ The icon is an `<svg>` with `aria-hidden="true"` and `focusable="false"`, so ass
 
 ## Contrast
 
-For the default look, on a white page in light mode and a `#1b1b1f` page in dark mode, with each type's tint (8 to 11% of the rule color) over the page:
+For the default look, on a white page in light mode and a `#1b1b1f` page in dark mode, with each type's tint (6 to 12% of the rule color) over the page:
 
 | | Title and icon text on its tint | Border against the page |
 |---|---|---|
-| Light | at least 5.45:1 | between 1.37:1 and 2.10:1 |
-| Dark | at least 8.02:1 | between 1.75:1 and 3.42:1 |
+| Light | at least 5.7:1 | between 1.29:1 and 1.84:1 |
+| Dark | at least 7.6:1 | between 1.59:1 and 3.71:1 |
 
 The title and icon use `--rn-text`, so they pass the 4.5:1 text minimum for every type. The soft border is a decoration. Do not rely on it, or on color alone, to tell types apart: each note also carries a title and an icon. The ratios hold for those two page colors. If you change `--rn-rule`, `--rn-text` or the page color, or use another look, check your own pair.
+
+In the looks that color the title, the `quote` title is the page ink at 70% instead of `--rn-text`. It is included in the numbers above.
 
 ## Forced colors and print
 

@@ -65,11 +65,15 @@ If your site's toggle sets something else, such as `data-mode`, set the scheme y
 
 All rules sit in `@layer remark-notes`, and every selector is wrapped in `:where()`, so a plain selector in your own CSS wins without `!important`. Style the markup through the data attributes: `[data-remark-note]`, `[data-remark-note="tip"]` and `[data-remark-part="title"]`. See [Parts](../../reference/parts/).
 
+Inside `remark-notes` the sublayers run `core`, `looks`, `types`, `modes`, so a type step such as the heavier icon stroke on `important` and `warning`, or the quote styling, holds in every look. If you add rules to a sublayer yourself, `remark-notes.types` beats `remark-notes.looks`. Unlayered rules beat all of them.
+
 If another layered stylesheet sits ahead of yours, declare the layer order yourself: `@layer base, remark-notes, overrides;`.
 
 ## Browser support
 
 The stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data).
+
+Two refinements are progressive enhancements. `text-wrap: pretty` and `balance` improve line breaks and are ignored where unsupported. The `gradient` look derives its second hue with relative color syntax, and keeps a solid border where that syntax or `oklch` gradients are missing.
 
 ## Next steps
 

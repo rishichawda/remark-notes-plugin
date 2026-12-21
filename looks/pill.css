@@ -1,18 +1,17 @@
 /*
- * Pill + thread: a pill label, and a body that hangs off a thin thread which
- * thickens with severity. Opt in with the variant option set to 'pill' and import
- * this file next to the core stylesheet. Warning gets a solid pill and a heavier thread.
+ * Pill: a pill label over a body set in from the left edge. The pill tint grows with
+ * severity. Opt in with the variant option set to 'pill' and import this file next to
+ * the core stylesheet. Warning gets a solid pill.
  */
 
 @layer remark-notes {
-  @layer core, looks, modes;
+  @layer core, looks, types, modes;
 
   @layer looks {
     :where([data-remark-note][data-variant="pill"]) {
       --rn-icon-sw: 1.5;
       --rn-icon-body-fill: none;
       --_rn-pill-ink: var(--_rn-text);
-      --_rn-thread-width: 2px;
 
       padding-block: 2px;
       padding-inline: 0;
@@ -23,18 +22,17 @@
 
     :where([data-remark-note="warning"][data-variant="pill"]) {
       --_rn-pill-ink: var(--_rn-on-rule);
-      --_rn-thread-width: 3px;
     }
 
     :where([data-remark-note][data-variant="pill"] [data-remark-part="header"]) {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-block: 0 10px;
+      margin-block: 0 6px;
       padding: 3px 11px 3px 8px;
       border: 1px solid color-mix(in oklab, var(--_rn-rule) 34%, transparent);
       border-radius: 999px;
-      background: color-mix(in oklab, var(--_rn-rule) 10%, transparent);
+      background: color-mix(in oklab, var(--_rn-rule) calc(var(--rn-bg-mix) + 3%), transparent);
     }
 
     :where([data-remark-note="warning"][data-variant="pill"] [data-remark-part="header"]) {
@@ -61,9 +59,7 @@
     }
 
     :where([data-remark-note][data-variant="pill"] [data-remark-part="content"]) {
-      margin-inline-start: 12px;
-      padding-inline-start: 16px;
-      border-inline-start: var(--_rn-thread-width) solid color-mix(in oklab, var(--_rn-rule) 40%, transparent);
+      padding-inline-start: 12px;
     }
   }
 
@@ -76,10 +72,6 @@
       :where([data-remark-note][data-variant="pill"] [data-remark-part="header"]) {
         background: Canvas;
         border-color: CanvasText;
-      }
-
-      :where([data-remark-note][data-variant="pill"] [data-remark-part="content"]) {
-        border-inline-start-color: CanvasText;
       }
     }
 
