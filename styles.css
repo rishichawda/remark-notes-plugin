@@ -96,12 +96,14 @@
     }
 
     :where([data-remark-note="quote"]) {
-      --rn-light-rule: #696c89;
-      --rn-light-text: #50536c;
-      --rn-light-on-rule: #ffffff;
-      --rn-dark-rule: #a6aac5;
-      --rn-dark-text: #b9bcd3;
+      --rn-light-rule: #7c7f92;
+      --rn-light-text: #5a5c6f;
+      --rn-light-on-rule: #0b0b0d;
+      --rn-dark-rule: #adafc4;
+      --rn-dark-text: #d3d6ec;
       --rn-dark-on-rule: #0b0b0d;
+      --rn-border-mix: 18%;
+      --rn-bg-mix: 6%;
     }
 
     :where([data-remark-note="bonus"]) {
@@ -195,6 +197,23 @@
 
     :where([data-remark-note="warning"]) {
       --rn-icon-sw: 2.2;
+    }
+
+    /* The quote icon is two solid quotation marks, drawn by the fill, not an outline. */
+    :where([data-remark-note="quote"] [data-remark-part="icon"] svg path) {
+      fill: currentColor;
+      stroke-width: 0.6;
+    }
+
+    :where([data-remark-note="quote"] [data-remark-part="content"]) {
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    /* Looks that set the title in the note color mute it for quote, so it reads as a speaker, not a label. */
+    :where([data-remark-note="quote"]:is([data-variant="tint"], [data-variant="marginalia"], [data-variant="layered"], [data-variant="gradient"], [data-variant="glass"], [data-variant="eyebrow"]) [data-remark-part="title"]) {
+      color: color-mix(in oklab, var(--_rn-ink) 70%, transparent);
+      font-weight: 500;
     }
   }
 
