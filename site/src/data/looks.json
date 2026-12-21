@@ -106,7 +106,7 @@
   {
     "id": "gradient",
     "name": "Gradient",
-    "summary": "A two-hue border that runs from the note color to a partner hue 60 to 80 degrees away. The partner hue is fixed per type, so a custom --rn-rule changes the start of the edge but not its end.",
+    "summary": "A two-hue border that runs from the note color to a partner hue 38 degrees away (30 degrees the other way for warning). The partner is derived from the note color, so a custom --rn-rule moves both ends of the edge. Browsers without relative color syntax keep a solid border.",
     "parts": [
       "header",
       "icon",

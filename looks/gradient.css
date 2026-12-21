@@ -1,7 +1,8 @@
 /*
  * Gradient edge: a two-hue border that runs from the note color to a partner hue
- * 60 to 80 degrees away. The partner is a precomputed color per type and scheme, so
- * a custom --rn-rule changes the start of the edge but not its end. Opt in with the
+ * 38 degrees away (30 degrees the other way for warning), so the edge stays analogous.
+ * The partner is derived from the note color with relative color syntax, so a custom
+ * --rn-rule moves both ends of the edge. Without that syntax the note keeps a solid border. Opt in with the
  * variant option set to 'gradient' and import this file next to the core stylesheet.
  * Reads --rn-surface for the fill; set it when the page is not white or #1b1b1f.
  */
@@ -15,43 +16,25 @@
       --rn-icon-body-fill: color-mix(in oklab, var(--_rn-text) 18%, transparent);
 
       padding: 14px 18px;
-      border: 2px solid var(--_rn-rule);
+      border: 1.5px solid var(--_rn-rule);
       border-radius: 14px;
       background: var(--_rn-surface);
     }
 
-    /* Without gradient interpolation in oklch the note keeps the solid border above. */
-    @supports (background: linear-gradient(135deg in oklch, red, blue)) {
+    /* Without gradient interpolation in oklch, or without relative color syntax, the note keeps the solid border above. */
+    @supports (background: linear-gradient(135deg in oklch, red, blue)) and (color: oklch(from red l c h)) {
       :where([data-remark-note][data-variant="gradient"]) {
+        --_rn-partner: oklch(from var(--_rn-rule) l c calc(h + 38));
+
         border-color: transparent;
         background:
           linear-gradient(var(--_rn-surface), var(--_rn-surface)) padding-box,
           linear-gradient(135deg in oklch, var(--_rn-rule), var(--_rn-partner)) border-box;
       }
-    }
 
-    :where([data-remark-note="note"][data-variant="gradient"]) {
-      --_rn-partner: light-dark(#ab6ea3, #edc1e6);
-    }
-
-    :where([data-remark-note="tip"][data-variant="gradient"]) {
-      --_rn-partner: light-dark(#ad5e04, #fec396);
-    }
-
-    :where([data-remark-note="important"][data-variant="gradient"]) {
-      --_rn-partner: light-dark(#ba3c3d, #f5857f);
-    }
-
-    :where([data-remark-note="warning"][data-variant="gradient"]) {
-      --_rn-partner: light-dark(#ac5168, #fca3b5);
-    }
-
-    :where([data-remark-note="quote"][data-variant="gradient"]) {
-      --_rn-partner: light-dark(#507581, #91b2bd);
-    }
-
-    :where([data-remark-note="bonus"][data-variant="gradient"]) {
-      --_rn-partner: light-dark(#4f78b4, #91bbf8);
+      :where([data-remark-note="warning"][data-variant="gradient"]) {
+        --_rn-partner: oklch(from var(--_rn-rule) l c calc(h - 30));
+      }
     }
 
     :where([data-remark-note][data-variant="gradient"] [data-remark-part="header"]) {
