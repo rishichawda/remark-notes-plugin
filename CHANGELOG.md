@@ -4,7 +4,7 @@ All notable changes to remark-notes-plugin. The newest release is first. Each re
 
 <!-- releases -->
 
-## 3.1.0 - Unreleased
+## 3.1.0 - 2026-12-21
 
 A visual refinement of all six note types and all ten looks. Markup, options, exports and token names are unchanged. Default values of some tokens, one icon and the cascade layer list are not, so read **API changes** below before you upgrade.
 
