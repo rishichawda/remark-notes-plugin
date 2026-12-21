@@ -16,7 +16,7 @@
       padding-block: 16px 18px;
       padding-inline: 56px 8px;
       border: none;
-      border-block-start: 2px solid var(--_rn-rule);
+      border-block-start: 1.5px solid var(--_rn-rule);
       border-block-end: 1px solid light-dark(
         color-mix(in oklab, var(--_rn-rule) 30%, transparent),
         color-mix(in oklab, var(--_rn-rule) 35%, transparent)
@@ -30,6 +30,19 @@
         ),
         transparent 70%
       );
+    }
+
+    :where([data-remark-note="tip"][data-variant="marginalia"]),
+    :where([data-remark-note="bonus"][data-variant="marginalia"]) {
+      border-block-start-width: 2px;
+    }
+
+    :where([data-remark-note="important"][data-variant="marginalia"]) {
+      border-block-start-width: 2.5px;
+    }
+
+    :where([data-remark-note="warning"][data-variant="marginalia"]) {
+      border-block-start-width: 3px;
     }
 
     :where([data-remark-note][data-variant="marginalia"] [data-remark-part="header"]) {
@@ -48,8 +61,8 @@
     }
 
     :where([data-remark-note][data-variant="marginalia"] [data-remark-part="icon"] svg) {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       color: var(--_rn-rule);
     }
 
@@ -57,7 +70,7 @@
       font-weight: 700;
       font-size: 11.5px;
       line-height: 16px;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
