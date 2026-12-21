@@ -112,7 +112,7 @@ test('remark-notes: selectors use data attributes, never class names or element 
 
 // Lightness-ladder palette (one OKLCH ladder): rule/icon color then title text color.
 const PALETTE = {
-  note: { light: ['#558ac3', '#386697'], dark: ['#b0d5fe', '#d7eaff'] },
+  note: { light: ['#4c83c0', '#2f6094'], dark: ['#8dc2fe', '#bcdbff'] },
   tip: { light: ['#45882d', '#35701f'], dark: ['#a9e496', '#bcefad'] },
   important: { light: ['#a25ec2', '#7b3d97'], dark: ['#dfa1fe', '#ecc8ff'] },
   warning: { light: ['#cf7e00', '#854f02'], dark: ['#ffb15e', '#ffcd9b'] },
@@ -160,7 +160,8 @@ test('remark-notes: the tint percentages grow with severity', () => {
     return [get('--rn-border-mix'), get('--rn-bg-mix')]
   }
 
-  assert.deepEqual(tokens('note'), ['22%', '8%'])
+  assert.deepEqual(tokens('note'), ['18%', '6%'])
+  assert.deepEqual(tokens('tip'), ['22%', '8%'])
   assert.deepEqual(tokens('important'), ['30%', '10%'])
   assert.deepEqual(tokens('warning'), ['48%', '12%'])
 })
