@@ -16,7 +16,7 @@
       --rn-icon-body-fill: color-mix(in oklab, var(--_rn-text) 18%, transparent);
 
       padding: 14px 18px;
-      border: 1.5px solid var(--_rn-rule);
+      border: 1px solid var(--_rn-rule);
       border-radius: 14px;
       background: var(--_rn-surface);
     }
