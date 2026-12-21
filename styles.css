@@ -47,7 +47,7 @@
       --rn-icon-body-fill: color-mix(in oklab, var(--_rn-text) 16%, transparent);
 
       margin-block: 1.5rem;
-      padding-block: 14px 15px;
+      padding-block: 14px;
       padding-inline: 18px;
       border: 1px solid color-mix(in oklab, var(--_rn-rule) var(--rn-border-mix), transparent);
       border-radius: 12px;
@@ -170,12 +170,14 @@
       font-size: 15px;
       line-height: 22px;
       letter-spacing: -0.005em;
+      text-wrap: balance;
     }
 
     /* Body: flush left under the header, in the host's text color */
     :where([data-remark-note] [data-remark-part="content"]) {
       font-size: 15px;
       line-height: 1.55;
+      text-wrap: pretty;
     }
 
     :where([data-remark-note] [data-remark-part="content"] > :first-child) {
