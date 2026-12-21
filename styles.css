@@ -109,11 +109,11 @@
     }
 
     :where([data-remark-note="bonus"]) {
-      --rn-light-rule: #068b77;
-      --rn-light-text: #00594c;
+      --rn-light-rule: #209385;
+      --rn-light-text: #046d61;
       --rn-light-on-rule: #0b0b0d;
-      --rn-dark-rule: #6bceb9;
-      --rn-dark-text: #98ead7;
+      --rn-dark-rule: #6bd3c2;
+      --rn-dark-text: #96eadc;
       --rn-dark-on-rule: #0b0b0d;
     }
 

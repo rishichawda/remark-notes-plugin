@@ -117,7 +117,7 @@ const PALETTE = {
   important: { light: ['#a25ec2', '#7b3d97'], dark: ['#dfa1fe', '#ecc8ff'] },
   warning: { light: ['#cf7e00', '#854f02'], dark: ['#ffb15e', '#ffcd9b'] },
   quote: { light: ['#7c7f92', '#5a5c6f'], dark: ['#adafc4', '#d3d6ec'] },
-  bonus: { light: ['#068b77', '#00594c'], dark: ['#6bceb9', '#98ead7'] }
+  bonus: { light: ['#209385', '#046d61'], dark: ['#6bd3c2', '#96eadc'] }
 }
 
 test('remark-notes: every type has its light and dark rule and text colors', () => {
