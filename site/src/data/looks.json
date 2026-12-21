@@ -28,15 +28,15 @@
   {
     "id": "pill",
     "name": "Pill",
-    "summary": "A pill label, and a body that hangs off a thin thread which thickens with severity. Warning gets a solid pill and a heavier thread.",
+    "summary": "A pill label over a body set in from the left edge. The pill tint grows with severity, and warning gets a solid pill.",
     "parts": [
       "header",
       "icon",
       "title",
       "content"
     ],
-    "blurb": "A pill label and a body hanging off a thread.",
-    "use": "Use it for short, conversational notes inside running text: a small pill label and a thread down the left."
+    "blurb": "A pill label over an indented body.",
+    "use": "Use it for short, conversational notes inside running text: a small pill label over a body set in from the left."
   },
   {
     "id": "terminal",
