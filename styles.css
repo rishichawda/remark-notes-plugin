@@ -67,11 +67,11 @@
     }
 
     :where([data-remark-note="tip"]) {
-      --rn-light-rule: #45882d;
-      --rn-light-text: #35701f;
+      --rn-light-rule: #499442;
+      --rn-light-text: #2f6e2a;
       --rn-light-on-rule: #0b0b0d;
-      --rn-dark-rule: #a9e496;
-      --rn-dark-text: #bcefad;
+      --rn-dark-rule: #87d47f;
+      --rn-dark-text: #aaeca2;
       --rn-dark-on-rule: #0b0b0d;
     }
 

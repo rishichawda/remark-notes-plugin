@@ -113,7 +113,7 @@ test('remark-notes: selectors use data attributes, never class names or element 
 // Lightness-ladder palette (one OKLCH ladder): rule/icon color then title text color.
 const PALETTE = {
   note: { light: ['#4c83c0', '#2f6094'], dark: ['#8dc2fe', '#bcdbff'] },
-  tip: { light: ['#45882d', '#35701f'], dark: ['#a9e496', '#bcefad'] },
+  tip: { light: ['#499442', '#2f6e2a'], dark: ['#87d47f', '#aaeca2'] },
   important: { light: ['#a25ec2', '#7b3d97'], dark: ['#dfa1fe', '#ecc8ff'] },
   warning: { light: ['#cf7e00', '#854f02'], dark: ['#ffb15e', '#ffcd9b'] },
   quote: { light: ['#7c7f92', '#5a5c6f'], dark: ['#adafc4', '#d3d6ec'] },
