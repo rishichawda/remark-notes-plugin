@@ -46,7 +46,7 @@ for (const look of SHIPPED) {
     assert.equal(outer.length, 1)
     assert.equal(outer[0].params, 'remark-notes')
     const inner = (outer[0].nodes ?? []).filter((n): n is postcss.AtRule => n.type === 'atrule')
-    assert.equal(inner[0].params, 'core, looks, modes', 'the order statement comes first')
+    assert.equal(inner[0].params, 'core, looks, types, modes', 'the order statement comes first')
     for (const layer of inner.slice(1)) assert.ok(['looks', 'modes'].includes(layer.params), `unexpected layer ${layer.params}`)
     assert.ok(inner.some((l) => l.params === 'looks' && !!l.nodes?.length))
   })

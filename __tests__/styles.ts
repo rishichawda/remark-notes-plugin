@@ -110,11 +110,11 @@ test('remark-notes: selectors use data attributes, never class names or element 
   assert.ok(!/\.remark-note/.test(styles), 'no class selectors for the note')
 })
 
-// Balanced palette: rule/icon color then title text color.
+// Lightness-ladder palette (one OKLCH ladder): rule/icon color then title text color.
 const PALETTE = {
   note: { light: ['#558ac3', '#386697'], dark: ['#b0d5fe', '#d7eaff'] },
   tip: { light: ['#45882d', '#35701f'], dark: ['#a9e496', '#bcefad'] },
-  important: { light: ['#904baf', '#692d84'], dark: ['#ca8fe7', '#e8bbff'] },
+  important: { light: ['#a25ec2', '#7b3d97'], dark: ['#dfa1fe', '#ecc8ff'] },
   warning: { light: ['#a26209', '#824d03'], dark: ['#faae5b', '#fbb976'] },
   quote: { light: ['#696c89', '#50536c'], dark: ['#a6aac5', '#b9bcd3'] },
   bonus: { light: ['#068b77', '#00594c'], dark: ['#6bceb9', '#98ead7'] }
@@ -161,7 +161,7 @@ test('remark-notes: the tint percentages grow with severity', () => {
   }
 
   assert.deepEqual(tokens('note'), ['22%', '8%'])
-  assert.deepEqual(tokens('important'), ['28%', '9%'])
+  assert.deepEqual(tokens('important'), ['30%', '10%'])
   assert.deepEqual(tokens('warning'), ['46%', '11%'])
 })
 
@@ -184,13 +184,13 @@ function atRules(container: postcss.Container, name: string): postcss.AtRule[] {
   return found
 }
 
-test('remark-notes: the layer order is declared as core, looks, modes so a look always beats the core', () => {
+test('remark-notes: the layer order is declared as core, looks, types, modes so a look always beats the core', () => {
   const outer = root.nodes.find((n): n is postcss.AtRule => n.type === 'atrule')!
   const order = (outer.nodes ?? []).find((n): n is postcss.AtRule => n.type === 'atrule' && n.name === 'layer' && !n.nodes)
 
-  assert.equal(order?.params, 'core, looks, modes')
+  assert.equal(order?.params, 'core, looks, types, modes')
   const named = (outer.nodes ?? []).filter((n): n is postcss.AtRule => n.type === 'atrule' && n.name === 'layer' && !!n.nodes)
-  assert.deepEqual(named.map((n) => n.params), ['core', 'modes'])
+  assert.deepEqual(named.map((n) => n.params), ['core', 'types', 'modes'])
 })
 
 test('remark-notes: forced colors and print live in the modes layer so no look can override them', () => {
@@ -229,7 +229,7 @@ test('remark-notes: surface, ink and on-rule are host inputs with a scheme defau
 
 test('remark-notes: every type defines the ink for solid fills in both schemes', () => {
   const INK = {
-    note: ['#0b0b0d', '#0b0b0d'], tip: ['#0b0b0d', '#0b0b0d'], important: ['#ffffff', '#0b0b0d'],
+    note: ['#0b0b0d', '#0b0b0d'], tip: ['#0b0b0d', '#0b0b0d'], important: ['#0b0b0d', '#0b0b0d'],
     warning: ['#ffffff', '#0b0b0d'], quote: ['#ffffff', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
   }
   for (const [type, [light, dark]] of Object.entries(INK)) {

@@ -5,7 +5,7 @@
  */
 
 @layer remark-notes {
-  @layer core, looks, modes;
+  @layer core, looks, types, modes;
 
   @layer looks {
     :where([data-remark-note][data-variant="terminal"]) {
