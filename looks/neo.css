@@ -34,8 +34,8 @@
     }
 
     /* The label tilt is playful: urgent notes sit square. */
-    :where([data-remark-note="important"][data-variant="neo"] [data-remark-part="header"]),
-    :where([data-remark-note="warning"][data-variant="neo"] [data-remark-part="header"]) {
+    :where([data-remark-note="important"][data-variant="neo"] > [data-remark-part="header"]),
+    :where([data-remark-note="warning"][data-variant="neo"] > [data-remark-part="header"]) {
       transform: none;
     }
 

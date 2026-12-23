@@ -35,7 +35,7 @@
       background: color-mix(in oklab, var(--_rn-rule) calc(var(--rn-bg-mix) + 3%), transparent);
     }
 
-    :where([data-remark-note="warning"][data-variant="pill"] [data-remark-part="header"]) {
+    :where([data-remark-note="warning"][data-variant="pill"] > [data-remark-part="header"]) {
       background: var(--_rn-rule);
     }
 

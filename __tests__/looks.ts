@@ -169,3 +169,19 @@ test('remark-notes: sizing: a nested terminal note keeps the size of the outer n
   assert.equal(size, '1.1429em')
   assert.equal(sizesOf('terminal', 'content').filter((f) => f.selector.startsWith(nested.slice(0, -1))).length, 0)
 })
+
+test('remark-notes: a rule for one type never reaches the parts of a note nested inside it', () => {
+  const sheets = [readFileSync(join(__dirname, '..', 'styles.css'), 'utf8'), ...SHIPPED.map(lookSource)]
+  const leaking: string[] = []
+
+  for (const sheet of sheets) {
+    postcss.parse(sheet).walkRules((rule) => {
+      for (const selector of rule.selectors) {
+        // A type followed by a descendant combinator and a part also matches the parts of inner notes.
+        if (/\[data-remark-note="\w+"\](?:\[[^\]]*\]|:is\([^)]*\))* \[data-remark-part/.test(selector)) leaking.push(selector)
+      }
+    })
+  }
+
+  assert.deepEqual(leaking, [])
+})

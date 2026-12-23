@@ -219,13 +219,13 @@
     }
 
     /* The quote icon is two solid quotation marks, drawn by the fill, not an outline. */
-    :where([data-remark-note="quote"] [data-remark-part="icon"] svg path) {
+    :where([data-remark-note="quote"] > [data-remark-part="header"] > [data-remark-part="icon"] svg path) {
       fill: currentColor;
       stroke-width: 0.6;
     }
 
     /* Looks that set the title in the note color mute it for quote, so it reads as a speaker, not a label. */
-    :where([data-remark-note="quote"]:is([data-variant="tint"], [data-variant="marginalia"], [data-variant="layered"], [data-variant="gradient"], [data-variant="glass"], [data-variant="eyebrow"]) [data-remark-part="title"]) {
+    :where([data-remark-note="quote"]:is([data-variant="tint"], [data-variant="marginalia"], [data-variant="layered"], [data-variant="gradient"], [data-variant="glass"], [data-variant="eyebrow"]) > [data-remark-part="header"] > [data-remark-part="title"]) {
       color: color-mix(in oklab, var(--_rn-ink) 70%, transparent);
       font-weight: 500;
     }
