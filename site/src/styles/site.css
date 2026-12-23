@@ -761,6 +761,11 @@ body {
 .doc-body [data-remark-note] [data-remark-part="content"] > :last-child {
   margin-block-end: 0;
 }
+/* The reading measure is for page text. A note's text fills the note, so the text and
+   the frame end together. */
+.doc-body [data-remark-note] :is(p, ul, ol, dl) {
+  max-width: none;
+}
 .doc-body :is(p, li):not(.not-content *) {
   text-wrap: pretty;
 }

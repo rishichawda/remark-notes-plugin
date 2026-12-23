@@ -128,3 +128,15 @@ test('layout: a notes page keeps one reading column and a styled code box', asyn
   assert.notEqual(facts.boxRadius, '0px', 'the code box has rounded corners');
   await context.close();
 });
+
+test('layout: note text fills the width of its note', async () => {
+  for (const path of ['/start/introduction/', '/looks/terminal/']) {
+    const { page, context } = await open(path, { width: 1440, height: 900 });
+    const capped = await page.evaluate(() =>
+      [...document.querySelectorAll('[data-remark-note] [data-remark-part="content"] :is(p, ul, ol, dl)')]
+        .map((element) => getComputedStyle(element).maxWidth)
+        .filter((value) => value !== 'none'));
+    assert.deepEqual(capped, [], `${path}: note text has a maximum width`);
+    await context.close();
+  }
+});

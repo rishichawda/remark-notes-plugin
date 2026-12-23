@@ -4,6 +4,12 @@ All notable changes to remark-notes-plugin. The newest release is first. Each re
 
 <!-- releases -->
 
+## 3.1.1 - Unreleased
+
+### Fixed
+
+- **terminal**: the text is no longer capped at 72ch. It fills the width of the note, as in the other looks, so the frame and the text end together. The host page sets the line length. ([#35](https://github.com/rishichawda/remark-notes-plugin/issues/35))
+
 ## 3.1.0 - 2026-12-21
 
 A visual refinement of all six note types and all ten looks. Markup, options, exports and token names are unchanged. Default values of some tokens, one icon and the cascade layer list are not, so read **API changes** below before you upgrade.
