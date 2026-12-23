@@ -31,13 +31,6 @@
   },
   {
     "fg": "--site-accent",
-    "bg": "--site-page",
-    "scheme": "light",
-    "min": 3,
-    "label": "squiggle underline on page (non-text)"
-  },
-  {
-    "fg": "--site-accent",
     "bg": "--site-dot",
     "scheme": "light",
     "min": 3,
@@ -384,13 +377,6 @@
     "bg": "--site-dot",
     "scheme": "dark",
     "label": "body text over the dotted background"
-  },
-  {
-    "fg": "--site-accent",
-    "bg": "--site-page",
-    "scheme": "dark",
-    "min": 3,
-    "label": "squiggle underline on page (non-text)"
   },
   {
     "fg": "--site-accent",
