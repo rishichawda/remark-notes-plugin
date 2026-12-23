@@ -108,3 +108,9 @@ test('deploy: only the latest full release resets docs-live', () => {
   assert.match(changelog, /releases\/latest/);
   assert.match(changelog, /prerelease/);
 });
+
+test('deploy: a waiting run is never replaced by a later one', () => {
+  for (const name of ['docs-now.yml', 'changelog.yml']) {
+    assert.match(workflow(name), /group: docs-live\n  cancel-in-progress: false\n  queue: max/, name);
+  }
+});
