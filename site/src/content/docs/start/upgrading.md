@@ -33,6 +33,10 @@ Version 3.0 changes the markup and the stylesheet. Check each item against your 
 
 `titles`, `variant` and `icons` are new. See [Options](../../reference/options/).
 
+## Upgrading to 3.2
+
+Notes now take the text size of the page. Before 3.2 each look had its own pixel size, between 13.5px and 16.5px. On a page with 16px text most notes grow by 1px, and `quote` notes now match the other types. For the previous default size on such a page, set `--rn-font-size: 0.9375rem`. See [Theming](../../guides/theming/).
+
 ## Next steps
 
 - [Changelog](../../reference/changelog/) lists every change in 3.0.0.

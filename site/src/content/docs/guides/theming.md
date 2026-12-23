@@ -29,7 +29,7 @@ A few looks have a requirement:
 
 ## Change colors
 
-The stylesheet reads five custom properties and never sets them, so a value on any ancestor (`:root`, a prose wrapper) or on a note applies to every note.
+The stylesheet reads six custom properties and never sets them, so a value on any ancestor (`:root`, a prose wrapper) or on a note applies to every note.
 
 ```css
 :root {
@@ -48,6 +48,20 @@ To theme one type, set the per-type tokens on the note itself. A value set on an
 ```
 
 The full list is on the [tokens reference](../../reference/tokens/).
+
+## Change the text size
+
+A note takes the text size of the page around it, so it follows your article text and the reader's browser font size. Titles, icons and spacing scale with it. The `terminal` body is a little smaller, because monospace text looks larger at the same size.
+
+To set another size, use `--rn-font-size`:
+
+```css
+:root {
+  --rn-font-size: 0.9375rem; /* 15px at the default browser font size */
+}
+```
+
+A note inside another note keeps the size of the outer note.
 
 ## Light and dark
 
