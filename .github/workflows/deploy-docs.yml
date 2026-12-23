@@ -1,9 +1,12 @@
 name: Deploy Documentation
 
-# The site documents the published package, so a push never deploys it. The "Changelog" workflow
-# starts this one when a GitHub release is published; it can also be run by hand.
+# The site documents the published package, so a push never deploys it. It is built from the
+# docs-live branch, which holds the last release plus the documentation fixes published since.
+# "Docs now" calls this workflow, for a docs fix and after a release (the "Changelog" workflow
+# starts it); it can also be run by hand.
 on:
   workflow_dispatch:
+  workflow_call:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -25,6 +28,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          ref: docs-live
 
       - name: Setup Node.js
         uses: actions/setup-node@v6

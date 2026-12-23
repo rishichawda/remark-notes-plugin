@@ -53,10 +53,11 @@ test('changelog: an empty release body still gets an entry', () => {
 test('changelog: CHANGELOG.md lists every published release, newest first, each with a date', () => {
   const versions = [...file.matchAll(/^## (\d+\.\d+\.\d+) - (\S+)$/gm)];
   assert.ok(file.includes('<!-- releases -->'), 'the marker line the workflow inserts after');
-  assert.deepEqual(
-    versions.map((m) => m[1]),
-    ['3.1.1', '3.1.0', '3.0.0', '2.1.0', '2.0.1', '2.0.0', '1.0.2', '1.0.1', '1.0.0'],
-  );
+  const listed = versions.map((m) => m[1]);
+  const history = ['3.1.1', '3.1.0', '3.0.0', '2.1.0', '2.0.1', '2.0.0', '1.0.2', '1.0.1', '1.0.0'];
+  assert.deepEqual(listed.slice(-history.length), history);
+  const newestFirst = [...listed].sort((x, y) => y.localeCompare(x, 'en', { numeric: true }));
+  assert.deepEqual(listed, [...new Set(newestFirst)], 'newest first, each once');
   for (const [, version, date] of versions) {
     assert.match(date, /^(\d{4}-\d{2}-\d{2}|Unreleased)$/, `${version} has a date`);
   }
@@ -79,6 +80,54 @@ test('deploy: the documentation is published for a release, never for a push', (
 
 test('deploy: a release starts the deploy even when the changelog already lists it', () => {
   const run = workflow('changelog.yml').split('- name: Commit and push')[1].split('run: |')[1];
-  assert.match(run, /gh workflow run deploy-docs\.yml --ref main/);
+  assert.match(run, /gh workflow run docs-now\.yml --ref main/);
   assert.doesNotMatch(run, /exit 0/, 'an early exit would skip the deploy');
+});
+
+test('deploy: the site is built from docs-live', () => {
+  const deploy = workflow('deploy-docs.yml');
+  assert.match(deploy, /ref: docs-live/);
+  assert.match(deploy, /^\s+workflow_call:/m);
+});
+
+test('deploy: docs-now publishes only after the site tests pass', () => {
+  const docsNow = workflow('docs-now.yml');
+  const at = ['docs-live.mjs" pick', 'yarn test', 'yarn a11y', 'git push'].map((s) => docsNow.indexOf(s));
+  assert.ok(at.every((i) => i > -1), `every step is there: ${at}`);
+  assert.deepEqual(at, [...at].sort((x, y) => x - y), 'pick, test, a11y, then push');
+  assert.match(docsNow, /pull_request_target:/);
+  assert.match(docsNow, /group: docs-live/);
+  assert.match(docsNow, /uses: \.\/\.github\/workflows\/deploy-docs\.yml/);
+  assert.doesNotMatch(docsNow, /--force|head\.sha|head\.ref/, 'no forced push, and no pull request code runs');
+});
+
+test('deploy: only the latest full release resets docs-live', () => {
+  const changelog = workflow('changelog.yml');
+  assert.match(changelog, /group: docs-live/);
+  assert.match(changelog, /docs-live\.mjs" reset/);
+  assert.match(changelog, /docs-live\.mjs newest/);
+  assert.match(changelog, /prerelease/);
+});
+
+test('deploy: a waiting run is never replaced by a later one', () => {
+  for (const name of ['docs-now.yml', 'changelog.yml']) {
+    assert.match(workflow(name), /group: docs-live\n  cancel-in-progress: false\n  queue: max/, name);
+  }
+});
+
+test('deploy: the release run can commit to docs-live when main already lists the release', () => {
+  const run = workflow('changelog.yml').split('- name: Commit and push')[1];
+  assert.ok(run.indexOf('git config user.email') < run.indexOf('git diff --quiet'), 'identity is set on every path');
+});
+
+test('changelog: a patch on an older line goes below the newer releases', () => {
+  const before = '<!-- releases -->\n\n## 3.2.0 - 2026-12-30\n\nNewer.\n\n## 3.0.0 - 2026-12-17\n\nOlder.\n';
+  const after = applyRelease(before, { version: '3.0.1', date: '2027-01-02', body: 'A patch.' });
+  assert.deepEqual([...after.matchAll(/^## (\S+)/gm)].map((m) => m[1]), ['3.2.0', '3.0.1', '3.0.0']);
+});
+
+test('deploy: only the deploy job of docs-now may publish Pages', () => {
+  const [top, jobs] = workflow('docs-now.yml').split(/^jobs:/m);
+  assert.doesNotMatch(top, /pages: write|id-token: write/);
+  assert.match(jobs.split(/^  deploy:/m)[1], /pages: write[\s\S]*id-token: write/);
 });
