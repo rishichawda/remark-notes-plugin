@@ -384,3 +384,14 @@ test('remark-notes: marker followed by trailing spaces does not render a stray l
   assert.ok(!output.includes('<br'), 'Marker line break should be dropped')
   assert.ok(output.includes('Body text'), 'Body text should be kept')
 })
+
+test('remark-notes: a note written directly inside a note is converted too', async () => {
+  const render = async (markdown: string) =>
+    String(await unified().use(remarkParse).use(remarkNotes, { injectStyles: false }).use(remarkRehype).use(rehypeStringify).process(markdown))
+
+  for (const markdown of ['> [!note]\n> outer\n>\n> > [!tip]\n> > inner', '> [!note]\n> > [!tip]\n> > inner']) {
+    const html = await render(markdown)
+    assert.equal(html.match(/<aside/g)?.length, 2, markdown)
+    assert.ok(!html.includes('<blockquote'), markdown)
+  }
+})
