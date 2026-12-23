@@ -209,11 +209,6 @@
       stroke-width: 0.6;
     }
 
-    :where([data-remark-note="quote"] [data-remark-part="content"]) {
-      font-size: 16px;
-      line-height: 1.62;
-    }
-
     /* Looks that set the title in the note color mute it for quote, so it reads as a speaker, not a label. */
     :where([data-remark-note="quote"]:is([data-variant="tint"], [data-variant="marginalia"], [data-variant="layered"], [data-variant="gradient"], [data-variant="glass"], [data-variant="eyebrow"]) [data-remark-part="title"]) {
       color: color-mix(in oklab, var(--_rn-ink) 70%, transparent);

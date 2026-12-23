@@ -248,3 +248,12 @@ test('remark-notes: the styles module has no default export', async () => {
   const mod = await import('../lib/styles.js')
   assert.deepEqual(Object.keys(mod), ['styles'])
 })
+
+const sizingRules = () => rulesIn(postcss.parse(styles))
+const valueOf = (rule: postcss.Rule, prop: string) =>
+  rule.nodes.find((n): n is postcss.Declaration => n.type === 'decl' && n.prop === prop)?.value
+
+test('remark-notes: sizing: quote has no body size of its own', () => {
+  const sized = sizingRules().filter((r) => /quote/.test(r.selector) && /content/.test(r.selector) && (valueOf(r, 'font-size') || valueOf(r, 'line-height')))
+  assert.deepEqual(sized.map((r) => r.selector), [])
+})
