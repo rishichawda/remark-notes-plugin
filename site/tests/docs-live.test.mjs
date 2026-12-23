@@ -111,3 +111,13 @@ test('newest: only the highest full version moves the site', (t) => {
   assert.ok(isNewest(r.dir, 'v3.10.0'));
   assert.ok(!isNewest(r.dir, 'v3.2.0'));
 });
+
+test('pick: a commit that is not there fails alone', (t) => {
+  const r = repo(t);
+  const sha = r.merge('fix', 'fix.md', 'fixed\n');
+  r.live();
+  const missing = '0'.repeat(40);
+  const result = pick(r.dir, [missing, sha]);
+  assert.deepEqual(result.failed.map((f) => f.sha), [missing]);
+  assert.deepEqual(result.applied, [sha]);
+});

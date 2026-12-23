@@ -31,6 +31,10 @@ const isApplied = (dir, sha) =>
 export function pick(dir, shas) {
   const result = { applied: [], skipped: [], failed: [] };
   for (const sha of shas) {
+    if (!succeeds(dir, 'cat-file', '-e', `${sha}^{commit}`)) {
+      result.failed.push({ sha, reason: 'not in this checkout; run Docs now again' });
+      continue;
+    }
     if (isApplied(dir, sha)) {
       result.skipped.push(sha);
       continue;
