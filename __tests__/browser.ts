@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isBuiltin } from 'node:module'
 import { unified } from 'unified'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
@@ -72,7 +73,7 @@ test('browser entry: its import graph has no node builtins', () => {
   assert.ok(seen.size > 1, 'the walk should follow relative imports')
   for (const specifier of specifiers) {
     assert.ok(
-      !/^(node:|fs$|url$|path$)/.test(specifier),
+      !isBuiltin(specifier),
       `dist/browser.js import graph imports node builtin "${specifier}"`
     )
   }
