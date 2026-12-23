@@ -1,0 +1,27 @@
+{
+  "publicTokens": [
+    "rule",
+    "text",
+    "on-rule",
+    "surface",
+    "ink"
+  ],
+  "modes": [
+    {
+      "pattern": "@media\\s*\\(forced-colors:\\s*active\\)",
+      "label": "Forced colors"
+    },
+    {
+      "pattern": "@media\\s+print",
+      "label": "Print"
+    },
+    {
+      "pattern": "@media\\s*\\(prefers-reduced-transparency:\\s*reduce\\)",
+      "label": "Reduced transparency"
+    },
+    {
+      "pattern": "@media\\s*\\(max-width:\\s*480px\\)",
+      "label": "Narrow screens (480px and below)"
+    }
+  ]
+}

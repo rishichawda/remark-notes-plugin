@@ -5,16 +5,10 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-// The color tokens a project may set (README, "Theming"). A stylesheet reads one through
-// its private twin, `--_rn-<name>`, which the core file fills from the public token.
-const PUBLIC_TOKENS = ['rule', 'text', 'on-rule', 'surface', 'ink'];
-
-const MODES = [
-  { pattern: /@media\s*\(forced-colors:\s*active\)/, label: 'Forced colors' },
-  { pattern: /@media\s+print/, label: 'Print' },
-  { pattern: /@media\s*\(prefers-reduced-transparency:\s*reduce\)/, label: 'Reduced transparency' },
-  { pattern: /@media\s*\(max-width:\s*480px\)/, label: 'Narrow screens (480px and below)' },
-];
+// Which tokens are public and how each mode shows in a stylesheet.
+const data = JSON.parse(readFileSync(join(process.cwd(), 'src/data/look-facts.json'), 'utf8'));
+const PUBLIC_TOKENS = data.publicTokens;
+const MODES = data.modes.map(({ pattern, label }) => ({ pattern: new RegExp(pattern), label }));
 
 /** The stylesheet source for a look: the core file for `tint`, `looks/<id>.css` otherwise. */
 export function readLookCss(look) {
