@@ -64,8 +64,9 @@ export function createRemarkNotes(styles: string | undefined) {
         const noteType = resolveNoteType(match[1])
         if (!noteType) return
 
-        // Clone children to preserve original markdown structure
-        const children = [...node.children]
+        // Keep the same array: the walk goes on inside this blockquote, so a note written
+        // directly in it is converted in the list the new element holds.
+        const children = node.children
 
         // Take the marker and the inline title off the first paragraph; the rest is body
         const titleNodes = takeTitle(firstParagraph, match[0].length)
