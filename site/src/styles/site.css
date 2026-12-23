@@ -854,7 +854,7 @@ body {
   background: var(--bg);
   display: grid;
   gap: 18px;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
 }
 .preview aside {
   margin: 0;
