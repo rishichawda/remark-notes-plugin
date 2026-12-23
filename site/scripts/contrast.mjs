@@ -107,6 +107,11 @@ export function resolveTokens(css, scheme) {
  *   { kind: 'mix',  color, over, amount }  color-mix(in oklab, color amount, over)
  */
 export function checkPairs(css, pairs) {
+  // An empty block means a selector changed: fail, so one scheme is never checked on the other's colors.
+  const blocks = readBlocks(css);
+  for (const { scheme } of pairs) {
+    if (blocks[scheme] && !Object.keys(blocks[scheme]).length) throw new Error(`contrast: no ${scheme} tokens found`);
+  }
   const maps = { light: resolveTokens(css, 'light'), dark: resolveTokens(css, 'dark') };
   const failures = [];
   for (const pair of pairs) {
