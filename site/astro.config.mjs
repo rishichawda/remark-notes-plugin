@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { buildSidebar, siteExists } from './src/lib/sidebar.mjs';
 
 // The site map lives in src/data/nav.json; the sidebar keeps only the pages that exist.
+// It is computed when the config loads, so `astro dev` shows a new page only after a restart.
 const nav = JSON.parse(readFileSync(new URL('./src/data/nav.json', import.meta.url), 'utf8'));
 const sidebar = buildSidebar(nav, siteExists(fileURLToPath(new URL('.', import.meta.url))));
 
