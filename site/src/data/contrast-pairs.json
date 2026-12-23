@@ -166,7 +166,7 @@
       "amount": "--site-note-tint-mix"
     },
     "scheme": "light",
-    "label": "note hue (note title and icon) on the note note fill"
+    "label": "note hue (note title and icon) on the note fill"
   },
   {
     "fg": "--site-text",
@@ -177,7 +177,7 @@
       "amount": "--site-note-tint-mix"
     },
     "scheme": "light",
-    "label": "body text on the note note fill"
+    "label": "body text on the note fill"
   },
   {
     "fg": "--site-muted",
@@ -188,7 +188,7 @@
       "amount": "--site-note-tint-mix"
     },
     "scheme": "light",
-    "label": "muted text on the note note fill"
+    "label": "muted text on the note fill"
   },
   {
     "fg": "--site-tip",
@@ -522,7 +522,7 @@
       "amount": "--site-note-tint-mix"
     },
     "scheme": "dark",
-    "label": "note hue (note title and icon) on the note note fill"
+    "label": "note hue (note title and icon) on the note fill"
   },
   {
     "fg": "--site-text",
@@ -533,7 +533,7 @@
       "amount": "--site-note-tint-mix"
     },
     "scheme": "dark",
-    "label": "body text on the note note fill"
+    "label": "body text on the note fill"
   },
   {
     "fg": "--site-muted",
@@ -544,7 +544,7 @@
       "amount": "--site-note-tint-mix"
     },
     "scheme": "dark",
-    "label": "muted text on the note note fill"
+    "label": "muted text on the note fill"
   },
   {
     "fg": "--site-tip",
