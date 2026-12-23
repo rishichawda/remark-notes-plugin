@@ -83,3 +83,28 @@ test('deploy: a release starts the deploy even when the changelog already lists 
   assert.match(run, /gh workflow run deploy-docs\.yml --ref main/);
   assert.doesNotMatch(run, /exit 0/, 'an early exit would skip the deploy');
 });
+
+test('deploy: the site is built from docs-live', () => {
+  const deploy = workflow('deploy-docs.yml');
+  assert.match(deploy, /ref: docs-live/);
+  assert.match(deploy, /^\s+workflow_call:/m);
+});
+
+test('deploy: docs-now publishes only after the site tests pass', () => {
+  const docsNow = workflow('docs-now.yml');
+  const at = ['docs-live.mjs" pick', 'yarn test', 'yarn a11y', 'git push'].map((s) => docsNow.indexOf(s));
+  assert.ok(at.every((i) => i > -1), `every step is there: ${at}`);
+  assert.deepEqual(at, [...at].sort((x, y) => x - y), 'pick, test, a11y, then push');
+  assert.match(docsNow, /pull_request_target:/);
+  assert.match(docsNow, /group: docs-live/);
+  assert.match(docsNow, /uses: \.\/\.github\/workflows\/deploy-docs\.yml/);
+  assert.doesNotMatch(docsNow, /--force|head\.sha|head\.ref/, 'no forced push, and no pull request code runs');
+});
+
+test('deploy: only the latest full release resets docs-live', () => {
+  const changelog = workflow('changelog.yml');
+  assert.match(changelog, /group: docs-live/);
+  assert.match(changelog, /docs-live\.mjs" reset/);
+  assert.match(changelog, /releases\/latest/);
+  assert.match(changelog, /prerelease/);
+});

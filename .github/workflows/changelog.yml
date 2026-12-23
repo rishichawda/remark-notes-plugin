@@ -1,6 +1,7 @@
 name: Changelog
 
-# Adds each published release to CHANGELOG.md, which the documentation site renders, then deploys the site.
+# Adds each published release to CHANGELOG.md, which the documentation site renders, then moves docs-live to the release and
+# deploys the site.
 on:
   release:
     types: [published]
@@ -10,7 +11,7 @@ permissions:
   actions: write  # to start the docs deploy: a push made with GITHUB_TOKEN does not trigger workflows
 
 concurrency:
-  group: changelog
+  group: docs-live
   cancel-in-progress: false
 
 jobs:
@@ -20,6 +21,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -37,6 +39,9 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
           GH_TOKEN: ${{ github.token }}
+          RELEASE_DATE: ${{ github.event.release.published_at }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           if git diff --quiet CHANGELOG.md; then
             echo "CHANGELOG.md already lists ${RELEASE_TAG}"
@@ -47,5 +52,13 @@ jobs:
             git commit -m "Add ${RELEASE_TAG} to the changelog"
             git push origin HEAD:main
           fi
-          # This is the only automatic docs deploy, so it runs for every release.
-          gh workflow run deploy-docs.yml --ref main
+          # A prerelease, or a patch on an older line, must not move the site.
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          if [ "$PRERELEASE" != "true" ] && [ "$latest" = "$RELEASE_TAG" ]; then
+            git worktree add ../live docs-live
+            (cd ../live && node "$GITHUB_WORKSPACE/.github/scripts/docs-live.mjs" reset "$RELEASE_TAG")
+            git push --force origin docs-live
+            gh workflow run deploy-docs.yml --ref main
+          else
+            echo "The site stays as it is: ${RELEASE_TAG} is not the latest full release"
+          fi

@@ -1,0 +1,91 @@
+name: Docs now
+
+# Publishes documentation changes that do not wait for a release. Label a pull request
+# "docs-now": once it is merged, it is applied to docs-live, the branch the site is built from.
+# Every run applies all labelled merges that are not there yet, so a skipped run loses nothing.
+on:
+  # pull_request_target runs this file from main with a token that can push, also for forks.
+  # It never checks out the pull request's own code.
+  pull_request_target:
+    types: [closed, labeled]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: docs-live
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged && contains(github.event.pull_request.labels.*.name, 'docs-now'))
+    runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Apply the labelled merges to docs-live
+        id: pick
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shas=$(gh pr list --state merged --base main --label docs-now --limit 200 \
+            --json mergeCommit,mergedAt --jq 'sort_by(.mergedAt)[].mergeCommit.oid')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add ../live docs-live
+          cd ../live
+          node "$GITHUB_WORKSPACE/.github/scripts/docs-live.mjs" pick $shas
+
+      - name: Test the site as it would be published
+        id: test
+        working-directory: ../live
+        run: |
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/docs-live)" ]; then
+            echo "Nothing new for docs-live"
+            exit 0
+          fi
+          yarn install --immutable
+          yarn build
+          cd site
+          yarn install --immutable
+          yarn playwright install --with-deps chromium
+          yarn test
+          yarn a11y
+
+      - name: Push docs-live
+        id: push
+        working-directory: ../live
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/docs-live)" ]; then
+            git push origin docs-live
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report merges that did not apply
+        if: steps.pick.outcome == 'failure'
+        run: exit 1
+
+  deploy:
+    needs: pick
+    # A merge that did not apply fails the job above; what did apply is still published.
+    # A run by hand always deploys, so it can repeat a deploy that failed.
+    if: ${{ !cancelled() && (needs.pick.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch') }}
+    uses: ./.github/workflows/deploy-docs.yml
