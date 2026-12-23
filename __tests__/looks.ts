@@ -109,3 +109,11 @@ test('remark-notes: gradient keeps a solid border where oklch gradients are unsu
 test('remark-notes: glass drops its blur under reduced transparency', () => {
   assert.match(lookSource('glass'), /@media \(prefers-reduced-transparency: reduce\)[\s\S]*backdrop-filter: none/)
 })
+
+test('remark-notes: terminal text fills the width of its frame', () => {
+  const root = postcss.parse(lookSource('terminal'))
+  const capped: string[] = []
+  root.walkDecls(/^max-(inline-size|width)$/, (decl) => { capped.push(decl.toString()) })
+
+  assert.deepEqual(capped, [])
+})
