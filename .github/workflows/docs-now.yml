@@ -1,14 +1,12 @@
 name: Docs now
 
 # Publishes documentation changes that do not wait for a release. Label a pull request
-# "docs-now": once it is merged, it is applied to docs-live, the branch the site is built from.
+# "docs-now" before merging it: the push to main then applies it to docs-live, the branch the
+# site is built from. For a label added after the merge, run this workflow by hand.
 # Every run applies all labelled merges that are not there yet, so a skipped run loses nothing.
 # A merge that does not apply keeps failing the run until its label is removed.
 on:
-  # pull_request_target runs this file from main with a token that can push, also for forks.
-  # It never checks out the pull request's own code.
-  pull_request_target:
-    types: [closed, labeled]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -23,9 +21,6 @@ concurrency:
 
 jobs:
   pick:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.pull_request.merged && contains(github.event.pull_request.labels.*.name, 'docs-now'))
     runs-on: ubuntu-latest
     outputs:
       pushed: ${{ steps.push.outputs.pushed }}
@@ -46,8 +41,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          shas=$(gh pr list --state merged --base main --label docs-now --limit 200 \
-            --json mergeCommit,mergedAt --jq 'sort_by(.mergedAt)[].mergeCommit.oid')
+          # The pull request list, not search: it shows a merge as soon as it is pushed.
+          shas=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=closed&base=main&per_page=100" \
+            --jq '.[] | select(.merged_at and any(.labels[]; .name == "docs-now")) | "\(.merged_at) \(.merge_commit_sha)"' \
+            | sort | cut -d" " -f2)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git worktree add ../live docs-live
