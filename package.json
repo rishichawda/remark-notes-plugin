@@ -63,7 +63,8 @@
     "test:dist-css": "node --loader ts-node/esm __tests__/dist-css.ts",
     "test:consumer": "node --loader ts-node/esm __tests__/consumer.ts",
     "test:package-deps": "node --loader ts-node/esm __tests__/package-deps.ts",
-    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:markup && yarn test:sanitize && yarn test:icons && yarn test:looks && yarn test:browser && yarn test:dist-css && yarn test:consumer",
+    "test:npm-readme": "node --loader ts-node/esm __tests__/npm-readme.ts",
+    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:markup && yarn test:sanitize && yarn test:icons && yarn test:looks && yarn test:browser && yarn test:dist-css && yarn test:consumer && yarn test:npm-readme",
     "generate:fixtures": "node --loader ts-node/esm __tests__/generate-fixtures.ts"
   },
   "keywords": [

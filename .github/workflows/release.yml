@@ -26,5 +26,8 @@ jobs:
       - name: Build package
         run: yarn build
 
+      - name: Drop the dark README images for npm
+        run: node scripts/npm-readme.mjs
+
       - name: Publish package
         run: npm publish
