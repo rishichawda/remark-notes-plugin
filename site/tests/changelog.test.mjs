@@ -95,7 +95,9 @@ test('deploy: docs-now publishes only after the site tests pass', () => {
   const at = ['docs-live.mjs" pick', 'yarn test', 'yarn a11y', 'git push'].map((s) => docsNow.indexOf(s));
   assert.ok(at.every((i) => i > -1), `every step is there: ${at}`);
   assert.deepEqual(at, [...at].sort((x, y) => x - y), 'pick, test, a11y, then push');
-  assert.match(docsNow, /pull_request_target:/);
+  assert.match(docsNow, /^  push:\n    branches: \[main\]/m);
+  // GitHub blocks this event on public repositories unless an Actions policy allows it.
+  assert.doesNotMatch(docsNow, /^\s+pull_request(_target)?:/m);
   assert.match(docsNow, /group: docs-live/);
   assert.match(docsNow, /uses: \.\/\.github\/workflows\/deploy-docs\.yml/);
   assert.doesNotMatch(docsNow, /--force|head\.sha|head\.ref/, 'no forced push, and no pull request code runs');
