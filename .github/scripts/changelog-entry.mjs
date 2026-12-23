@@ -52,9 +52,15 @@ export function applyRelease(changelog, { version, date, body }) {
   const entry = `## ${version} - ${date}\n\n${normalizeBody(body) || 'No notes were written for this release.'}\n`;
   const at = changelog.indexOf(MARKER);
   if (at === -1) throw new Error(`CHANGELOG.md has no ${MARKER} line to insert after`);
-  const end = at + MARKER.length;
+  // Newest version first: a patch on an older line goes below the newer releases.
+  const older = [...changelog.matchAll(/^## (\d+\.\d+\.\d+)/gm)].find(
+    (m) => m[1].localeCompare(version, 'en', { numeric: true }) < 0,
+  );
+  const newer = /^## \d/m.test(changelog.slice(at));
+  const end = older ? older.index : newer ? changelog.length : at + MARKER.length;
+  const head = changelog.slice(0, end).replace(/\n+$/, '');
   const rest = changelog.slice(end).replace(/^\n+/, '');
-  return `${changelog.slice(0, end)}\n\n${entry}${rest ? `\n${rest}` : ''}`;
+  return `${head}\n\n${entry}${rest ? `\n${rest}` : ''}`;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

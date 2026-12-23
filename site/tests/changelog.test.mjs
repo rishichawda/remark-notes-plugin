@@ -119,3 +119,9 @@ test('deploy: the release run can commit to docs-live when main already lists th
   const run = workflow('changelog.yml').split('- name: Commit and push')[1];
   assert.ok(run.indexOf('git config user.email') < run.indexOf('git diff --quiet'), 'identity is set on every path');
 });
+
+test('changelog: a patch on an older line goes below the newer releases', () => {
+  const before = '<!-- releases -->\n\n## 3.2.0 - 2026-12-30\n\nNewer.\n\n## 3.0.0 - 2026-12-17\n\nOlder.\n';
+  const after = applyRelease(before, { version: '3.0.1', date: '2027-01-02', body: 'A patch.' });
+  assert.deepEqual([...after.matchAll(/^## (\S+)/gm)].map((m) => m[1]), ['3.2.0', '3.0.1', '3.0.0']);
+});
