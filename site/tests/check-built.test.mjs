@@ -87,3 +87,23 @@ test('checks nested pages and reports a missing note page', () => {
   assert.equal(result.ok, false);
   assert.ok(result.failures.some((f) => f.includes('missing/index.html')));
 });
+
+test('finds root-absolute urls that are unquoted, uppercase or in srcset', () => {
+  for (const tag of ['<a href=/x>x</a>', '<a HREF="/x">x</a>', `<img srcset="${BASE}/a.png 1x, /x.png 2x">`]) {
+    const result = run({ 'index.html': page(`${tag}${NOTE}`, STYLE) });
+    assert.equal(result.failures.length, 1, tag);
+    assert.match(result.failures[0], /root-absolute/, tag);
+  }
+});
+
+test('ignores markup inside a script body, but still checks the script src', () => {
+  const inline = `<script>const s = '<a href="/x">';</script>`;
+  assert.equal(run({ 'index.html': page(`${inline}${NOTE}`, STYLE) }).ok, true);
+  assert.equal(run({ 'index.html': page(`<script src="/x.js"></script>${NOTE}`, STYLE) }).ok, false);
+});
+
+test('allows data and mailto urls, and rejects a path that only starts like the base', () => {
+  const ok = `<img src="data:image/gif;base64,AA"><a href="mailto:a@example.com">m</a><a href="${BASE}?q=1">q</a><a href="${BASE}#h">h</a>`;
+  assert.equal(run({ 'index.html': page(`${ok}${NOTE}`, STYLE) }).ok, true);
+  assert.equal(run({ 'index.html': page(`<a href="${BASE}-evil">e</a>${NOTE}`, STYLE) }).ok, false);
+});
