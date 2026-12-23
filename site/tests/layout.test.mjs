@@ -140,3 +140,13 @@ test('layout: note text fills the width of its note', async () => {
     await context.close();
   }
 });
+
+test('layout: at 375px a preview note stays inside its card', async () => {
+  const { page, context } = await open('/frameworks/astro/', { width: 375, height: 800 });
+  const spill = await page.locator('.preview').first().evaluate((card) => {
+    const edge = card.getBoundingClientRect().right;
+    return Math.max(...[...card.querySelectorAll('aside')].map((note) => note.getBoundingClientRect().right - edge));
+  });
+  assert.ok(spill <= 0, `a preview note extends ${spill}px past its card`);
+  await context.close();
+});
