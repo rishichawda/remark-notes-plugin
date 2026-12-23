@@ -58,7 +58,8 @@ jobs:
             git worktree add ../live docs-live
             (cd ../live && node "$GITHUB_WORKSPACE/.github/scripts/docs-live.mjs" reset "$RELEASE_TAG")
             git push --force origin docs-live
-            gh workflow run deploy-docs.yml --ref main
+            # Re-applies docs fixes merged after the tag, then deploys.
+            gh workflow run docs-now.yml --ref main
           else
             echo "The site stays as it is: ${RELEASE_TAG} is not the newest full release"
           fi

@@ -2,8 +2,8 @@ name: Deploy Documentation
 
 # The site documents the published package, so a push never deploys it. It is built from the
 # docs-live branch, which holds the last release plus the documentation fixes published since.
-# The "Changelog" workflow starts this one for a release and "Docs now" calls it for a fix;
-# it can also be run by hand.
+# "Docs now" calls this workflow, for a docs fix and after a release (the "Changelog" workflow
+# starts it); it can also be run by hand.
 on:
   workflow_dispatch:
   workflow_call:

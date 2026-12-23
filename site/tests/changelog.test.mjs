@@ -80,7 +80,7 @@ test('deploy: the documentation is published for a release, never for a push', (
 
 test('deploy: a release starts the deploy even when the changelog already lists it', () => {
   const run = workflow('changelog.yml').split('- name: Commit and push')[1].split('run: |')[1];
-  assert.match(run, /gh workflow run deploy-docs\.yml --ref main/);
+  assert.match(run, /gh workflow run docs-now\.yml --ref main/);
   assert.doesNotMatch(run, /exit 0/, 'an early exit would skip the deploy');
 });
 
