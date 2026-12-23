@@ -196,3 +196,13 @@ test('data: looks.json parts are the data-remark-part values the look stylesheet
     assert.deepEqual([...look.parts].sort(), found, `${look.id}: parts match the stylesheet`);
   }
 });
+
+test('renderers: a javascript: URL never becomes a link or an image source', async () => {
+  const markdown = '> [!note]\n> [x](javascript:alert(1)) ![y](JavaScript:alert(2)) [ok](https://example.com) [rel](/a)';
+  for (const render of [renderBuild, renderBrowser]) {
+    const html = await render(markdown);
+    assert.doesNotMatch(html, /javascript:/i);
+    assert.ok(html.includes('href="https://example.com"'), 'https link is kept');
+    assert.ok(html.includes('href="/a"'), 'relative link is kept');
+  }
+});
