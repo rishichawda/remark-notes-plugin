@@ -1,20 +1,8 @@
 name: Deploy Documentation
 
+# The site documents the published package, so a push never deploys it. The "Changelog" workflow
+# starts this one when a GitHub release is published; it can also be run by hand.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'site/**'
-      - 'lib/**'
-      - 'looks/**'
-      - 'index.ts'
-      - 'browser.ts'
-      - 'styles.css'
-      - 'package.json'
-      - 'CHANGELOG.md'
-      - '.github/workflows/deploy-docs.yml'
-
-  # Allow manual trigger
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages

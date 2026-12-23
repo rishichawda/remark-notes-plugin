@@ -1,6 +1,6 @@
 name: Changelog
 
-# Adds each published release to CHANGELOG.md, which the documentation site renders.
+# Adds each published release to CHANGELOG.md, which the documentation site renders, then deploys the site.
 on:
   release:
     types: [published]
@@ -40,12 +40,12 @@ jobs:
         run: |
           if git diff --quiet CHANGELOG.md; then
             echo "CHANGELOG.md already lists ${RELEASE_TAG}"
-            exit 0
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add CHANGELOG.md
+            git commit -m "Add ${RELEASE_TAG} to the changelog"
+            git push origin HEAD:main
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add CHANGELOG.md
-          git commit -m "Add ${RELEASE_TAG} to the changelog"
-          git push origin HEAD:main
-          # The documentation site renders CHANGELOG.md, so deploy it again.
+          # This is the only automatic docs deploy, so it runs for every release.
           gh workflow run deploy-docs.yml --ref main

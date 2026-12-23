@@ -67,3 +67,18 @@ test('changelog: the site shows CHANGELOG.md, not a copy of it', () => {
   const page = readFileSync(`${root}site/src/pages/reference/changelog.astro`, 'utf8');
   assert.match(page, /CHANGELOG\.md|changelog/i);
 });
+
+const workflow = (name) => readFileSync(new URL(`../../.github/workflows/${name}`, import.meta.url), 'utf8');
+
+test('deploy: the documentation is published for a release, never for a push', () => {
+  const triggers = workflow('deploy-docs.yml').split(/^permissions:/m)[0];
+  assert.doesNotMatch(triggers, /^\s+(push|pull_request|schedule):/m);
+  assert.match(triggers, /^\s+workflow_dispatch:/m);
+  assert.match(workflow('changelog.yml'), /release:\s+types: \[published\]/);
+});
+
+test('deploy: a release starts the deploy even when the changelog already lists it', () => {
+  const run = workflow('changelog.yml').split('- name: Commit and push')[1].split('run: |')[1];
+  assert.match(run, /gh workflow run deploy-docs\.yml --ref main/);
+  assert.doesNotMatch(run, /exit 0/, 'an early exit would skip the deploy');
+});
