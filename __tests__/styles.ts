@@ -279,3 +279,9 @@ test('remark-notes: sizing: nested notes do not compound', () => {
   assert.ok(nested > selectors.indexOf(':where([data-remark-note])'), 'the reset follows the note rule')
   assert.equal(valueOf(sizingRules()[nested], 'font-size'), '1em')
 })
+
+test('remark-notes: sizing: body headings are capped', () => {
+  const heading = (tags: string) => sizingRules().find((r) => r.selector === `:where([data-remark-note] [data-remark-part="content"] :is(${tags}))`)
+  assert.equal(valueOf(heading('h1, h2')!, 'font-size'), '1.125em')
+  assert.equal(valueOf(heading('h3, h4, h5, h6')!, 'font-size'), '1em')
+})
