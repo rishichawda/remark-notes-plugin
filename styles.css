@@ -139,6 +139,11 @@
       color-scheme: light;
     }
 
+    /* A dark hook inside a light one is nearer to the note, so it wins. */
+    :where(:where([data-theme="light"]) :where([data-theme="dark"], .dark) [data-remark-note]) {
+      color-scheme: dark;
+    }
+
     /* Header: icon beside the title */
     :where([data-remark-note] [data-remark-part="header"]) {
       display: flex;
