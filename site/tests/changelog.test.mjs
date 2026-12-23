@@ -114,3 +114,8 @@ test('deploy: a waiting run is never replaced by a later one', () => {
     assert.match(workflow(name), /group: docs-live\n  cancel-in-progress: false\n  queue: max/, name);
   }
 });
+
+test('deploy: the release run can commit to docs-live when main already lists the release', () => {
+  const run = workflow('changelog.yml').split('- name: Commit and push')[1];
+  assert.ok(run.indexOf('git config user.email') < run.indexOf('git diff --quiet'), 'identity is set on every path');
+});
