@@ -3,6 +3,7 @@ name: Docs now
 # Publishes documentation changes that do not wait for a release. Label a pull request
 # "docs-now": once it is merged, it is applied to docs-live, the branch the site is built from.
 # Every run applies all labelled merges that are not there yet, so a skipped run loses nothing.
+# A merge that does not apply keeps failing the run until its label is removed.
 on:
   # pull_request_target runs this file from main with a token that can push, also for forks.
   # It never checks out the pull request's own code.
@@ -14,8 +15,6 @@ on:
 permissions:
   contents: write
   pull-requests: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: docs-live
@@ -89,4 +88,8 @@ jobs:
     # A merge that did not apply fails the job above; what did apply is still published.
     # A run by hand always deploys, so it can repeat a deploy that failed.
     if: ${{ !cancelled() && (needs.pick.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch') }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     uses: ./.github/workflows/deploy-docs.yml

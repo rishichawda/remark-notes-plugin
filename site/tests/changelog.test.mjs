@@ -125,3 +125,9 @@ test('changelog: a patch on an older line goes below the newer releases', () => 
   const after = applyRelease(before, { version: '3.0.1', date: '2027-01-02', body: 'A patch.' });
   assert.deepEqual([...after.matchAll(/^## (\S+)/gm)].map((m) => m[1]), ['3.2.0', '3.0.1', '3.0.0']);
 });
+
+test('deploy: only the deploy job of docs-now may publish Pages', () => {
+  const [top, jobs] = workflow('docs-now.yml').split(/^jobs:/m);
+  assert.doesNotMatch(top, /pages: write|id-token: write/);
+  assert.match(jobs.split(/^  deploy:/m)[1], /pages: write[\s\S]*id-token: write/);
+});
