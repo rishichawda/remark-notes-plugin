@@ -12,6 +12,18 @@ function htmlFiles(dir) {
   return found;
 }
 
+/** Every URL in a page's `href`, `src` and `srcset` attributes. Script and style bodies are not markup. */
+function* urlsIn(html) {
+  const markup = html.replace(/(<(script|style)\b[^>]*>)[\s\S]*?(<\/\2>)/gi, '$1$3');
+  for (const [, name, double, single, bare] of markup.matchAll(/\s(href|src|srcset)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
+    const attr = name.toLowerCase();
+    const value = double ?? single ?? bare;
+    if (attr !== 'srcset') yield [attr, value];
+    // A data: URL holds commas of its own, so drop those before splitting the candidates.
+    else for (const candidate of value.replace(/data:\S+/g, '').split(',')) yield [attr, candidate.trim().split(/\s+/)[0]];
+  }
+}
+
 function underBase(value, base) {
   if (value === base) return true;
   if (!value.startsWith(base)) return false;
@@ -45,7 +57,7 @@ export function checkBuilt(distDir, { base, notePages }) {
       failures.push(`${name}: has ${layers.length} <style>@layer remark-notes blocks, expected at most 1`);
     }
 
-    for (const [, attr, value] of html.matchAll(/\s(href|src)=["']([^"']*)["']/g)) {
+    for (const [attr, value] of urlsIn(html)) {
       // A single leading slash is root-absolute; `//host` is protocol-relative.
       if (value.startsWith('/') && !value.startsWith('//') && !underBase(value, base)) {
         failures.push(`${name}: ${attr}="${value}" is root-absolute outside base ${base}`);
