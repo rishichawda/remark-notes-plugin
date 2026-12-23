@@ -63,6 +63,7 @@ test('renderer: raw script and onerror HTML in a note body does not appear in th
     assert.ok(html.includes('<aside'), 'the note is still rendered');
     assert.ok(html.includes('Careful'), 'the title is kept');
     assert.ok(html.includes('Safe text before.'), 'safe text before is kept');
+    assert.ok(html.includes('Safe text after.'), 'text after a dropped tag is kept');
     assert.ok(!html.includes('<script'), 'no script element');
     assert.ok(!html.includes('onerror'), 'no onerror attribute');
     assert.ok(!html.includes('<img'), 'no raw img element');
