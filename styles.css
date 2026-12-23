@@ -16,6 +16,7 @@
  *   --rn-on-rule  ink drawn on a solid --rn-rule fill (opt-in looks only)
  *   --rn-surface  the page background (opt-in looks only; white or #1b1b1f by default)
  *   --rn-ink      strong ink for borders (opt-in looks only)
+ *   --rn-font-size  text size of the whole note; 1em, the page's text size, by default
  * To theme one type, or to keep the light and dark swap, target the note and set its
  * per-type palette: [data-remark-note="tip"] { --rn-light-rule: ...; --rn-dark-rule: ... }
  * (also --rn-light-text, --rn-dark-text, --rn-light-on-rule and --rn-dark-on-rule).
@@ -47,11 +48,17 @@
       --rn-icon-body-fill: color-mix(in oklab, var(--_rn-text) 16%, transparent);
 
       margin-block: 1.5rem;
-      padding-block: 14px;
-      padding-inline: 18px;
+      padding-block: 0.933em;
+      padding-inline: 1.2em;
+      font-size: var(--rn-font-size, 1em);
       border: 1px solid color-mix(in oklab, var(--_rn-rule) var(--rn-border-mix), transparent);
       border-radius: 12px;
       background: color-mix(in oklab, var(--_rn-rule) var(--rn-bg-mix), transparent);
+    }
+
+    /* Sizes are in em, so a note inside a note keeps the outer size instead of applying it twice. */
+    :where([data-remark-note] [data-remark-note]) {
+      font-size: 1em;
     }
 
     /* Per-type colors (balanced palette) and severity: the tint grows with it. */
@@ -136,20 +143,20 @@
     :where([data-remark-note] [data-remark-part="header"]) {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      margin-block: 0 4px;
+      gap: 0.667em;
+      margin-block: 0 0.267em;
     }
 
     :where([data-remark-note] [data-remark-part="icon"]) {
       display: flex;
       align-items: center;
       flex: none;
-      height: 22px;
+      height: 1.4em;
     }
 
     :where([data-remark-note] [data-remark-part="icon"] svg) {
-      width: 18px;
-      height: 18px;
+      width: 1.2em;
+      height: 1.2em;
       flex: none;
       color: var(--_rn-text);
       stroke: currentColor;
@@ -167,16 +174,15 @@
     :where([data-remark-note] [data-remark-part="title"]) {
       color: var(--_rn-text);
       font-weight: 600;
-      font-size: 15px;
-      line-height: 22px;
+      font-size: 1em;
+      line-height: 1.4;
       letter-spacing: -0.005em;
       text-wrap: balance;
     }
 
     /* Body: flush left under the header, in the host's text color */
     :where([data-remark-note] [data-remark-part="content"]) {
-      font-size: 15px;
-      line-height: 1.55;
+      line-height: 1.6;
       text-wrap: pretty;
     }
 

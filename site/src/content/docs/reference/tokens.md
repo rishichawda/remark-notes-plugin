@@ -19,6 +19,7 @@ The stylesheet reads these and never sets them. Set one on any ancestor (`:root`
 | `--rn-on-rule` | Ink drawn on a solid `--rn-rule` fill (the warning header in `band` and `pill`, the label in `neo`). Opt-in looks only. |
 | `--rn-surface` | The page background that filled looks use (`layered`, `eyebrow`, `neo`, `gradient`). Default `#ffffff` in light and `#1b1b1f` in dark. |
 | `--rn-ink` | Strong ink for borders, used by `neo`. Default `#14181c` in light and `#f3f3f5` in dark. |
+| `--rn-font-size` | Text size of the whole note. Default `1em`, the size of the text around it. A note inside another note keeps the outer size and ignores it. |
 
 ## Per-type palette
 

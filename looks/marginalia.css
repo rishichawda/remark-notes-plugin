@@ -13,8 +13,8 @@
       --rn-icon-body-fill: color-mix(in oklab, var(--_rn-rule) 18%, transparent);
 
       position: relative;
-      padding-block: 16px 18px;
-      padding-inline: 56px 8px;
+      padding-block: 1em 1.125em;
+      padding-inline: 3.5em .5em;
       border: none;
       border-block-start: 2px solid var(--_rn-rule);
       border-block-end: 1px solid light-dark(
@@ -43,35 +43,30 @@
     :where([data-remark-note][data-variant="marginalia"] [data-remark-part="header"]) {
       align-items: center;
       gap: normal;
-      margin-block: 0 5px;
+      margin-block: 0 .312em;
     }
 
     :where([data-remark-note][data-variant="marginalia"] [data-remark-part="icon"]) {
       position: absolute;
-      inset-inline-start: 8px;
-      inset-block-start: 15px;
+      inset-inline-start: .5em;
+      inset-block-start: .938em;
       align-items: normal;
       flex: initial;
       height: auto;
     }
 
     :where([data-remark-note][data-variant="marginalia"] [data-remark-part="icon"] svg) {
-      width: 28px;
-      height: 28px;
+      width: 1.75em;
+      height: 1.75em;
       color: var(--_rn-rule);
     }
 
     :where([data-remark-note][data-variant="marginalia"] [data-remark-part="title"]) {
       font-weight: 700;
-      font-size: 11.5px;
-      line-height: 16px;
+      font-size: .75em;
+      line-height: 1.4;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-    }
-
-    :where([data-remark-note][data-variant="marginalia"] [data-remark-part="content"]) {
-      font-size: 16px;
-      line-height: 1.62;
     }
   }
 

@@ -72,6 +72,15 @@ for (const look of SHIPPED) {
     assert.deepEqual(declared, [])
   })
 
+  test(`remark-notes: sizing: ${look} has no px in text or spacing properties`, () => {
+    const px: string[] = []
+    root.walkDecls(/^(font-size|line-height|padding.*|margin.*|gap|width|height|inset.*)$/, (decl) => {
+      if (/\dpx\b/.test(decl.value)) px.push(decl.toString())
+    })
+
+    assert.deepEqual(px, [])
+  })
+
   test(`remark-notes: ${look} look handles forced colors in the modes layer`, () => {
     const outer = root.nodes.find((n): n is postcss.AtRule => n.type === 'atrule')!
     const modes = outer.nodes!.find((n): n is postcss.AtRule => n.type === 'atrule' && n.params === 'modes')
@@ -116,4 +125,41 @@ test('remark-notes: terminal text fills the width of its frame', () => {
   root.walkDecls(/^max-(inline-size|width)$/, (decl) => { capped.push(decl.toString()) })
 
   assert.deepEqual(capped, [])
+})
+
+const TITLE_SIZES: Record<string, string> = {
+  band: '.75em', eyebrow: '.75em', glass: '1em', gradient: '1em', layered: '1.0625em',
+  marginalia: '.75em', neo: '.75em', pill: '.8125em', terminal: '.8125em'
+}
+
+/** Every font-size a look declares on one part, with the selector that declares it, in source order. */
+const sizesOf = (look: string, part: string) => {
+  const found: { selector: string, size: string }[] = []
+  postcss.parse(lookSource(look)).walkDecls('font-size', (decl) => {
+    const { selector } = decl.parent as postcss.Rule
+    if (selector.includes(`[data-remark-part="${part}"]`)) found.push({ selector, size: decl.value })
+  })
+  return found
+}
+
+test('remark-notes: sizing: title ratios', () => {
+  for (const [look, size] of Object.entries(TITLE_SIZES)) {
+    assert.deepEqual(sizesOf(look, 'title').map((f) => f.size), [size], look)
+  }
+})
+
+test('remark-notes: sizing: only terminal sizes the body', () => {
+  for (const look of SHIPPED.filter((l) => l !== 'terminal')) assert.deepEqual(sizesOf(look, 'content'), [], look)
+  assert.equal(sizesOf('terminal', 'content')[0]?.size, '.875em')
+})
+
+test('remark-notes: sizing: a nested terminal note keeps the size of the outer note', () => {
+  const nested = ':where([data-remark-note][data-variant="terminal"] [data-remark-note][data-variant="terminal"])'
+  let size: string | undefined
+  postcss.parse(lookSource('terminal')).walkRules((rule) => {
+    if (rule.selector === nested) rule.walkDecls('font-size', (decl) => { size = decl.value })
+  })
+  // 1 / .875: it undoes the body ratio it sits in, so header, spacing and body all match the outer note.
+  assert.equal(size, '1.1429em')
+  assert.equal(sizesOf('terminal', 'content').filter((f) => f.selector.startsWith(nested.slice(0, -1))).length, 0)
 })
