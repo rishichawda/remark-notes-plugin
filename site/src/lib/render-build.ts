@@ -6,7 +6,7 @@ import { createRenderer } from './create-renderer'
 // folder and the build fails with ENOENT on the stylesheet. A name Vite cannot see keeps the
 // import at run time, so Node loads the package as it does when astro.config.mjs loads it.
 // A normal install (a real copy in node_modules, as a consumer has) builds without this
-// workaround, in the same Astro version (checked by the reviewer, not by this site's build).
+// workaround, in the same Astro version (this site's build does not re-check that).
 const name = 'remark-notes-plugin'
 const { default: remarkNotes } = (await import(/* @vite-ignore */ name)) as typeof import('remark-notes-plugin')
 
