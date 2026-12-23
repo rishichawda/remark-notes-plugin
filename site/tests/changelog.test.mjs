@@ -53,10 +53,11 @@ test('changelog: an empty release body still gets an entry', () => {
 test('changelog: CHANGELOG.md lists every published release, newest first, each with a date', () => {
   const versions = [...file.matchAll(/^## (\d+\.\d+\.\d+) - (\S+)$/gm)];
   assert.ok(file.includes('<!-- releases -->'), 'the marker line the workflow inserts after');
-  assert.deepEqual(
-    versions.map((m) => m[1]),
-    ['3.1.1', '3.1.0', '3.0.0', '2.1.0', '2.0.1', '2.0.0', '1.0.2', '1.0.1', '1.0.0'],
-  );
+  const listed = versions.map((m) => m[1]);
+  const history = ['3.1.1', '3.1.0', '3.0.0', '2.1.0', '2.0.1', '2.0.0', '1.0.2', '1.0.1', '1.0.0'];
+  assert.deepEqual(listed.slice(-history.length), history);
+  const newestFirst = [...listed].sort((x, y) => y.localeCompare(x, 'en', { numeric: true }));
+  assert.deepEqual(listed, [...new Set(newestFirst)], 'newest first, each once');
   for (const [, version, date] of versions) {
     assert.match(date, /^(\d{4}-\d{2}-\d{2}|Unreleased)$/, `${version} has a date`);
   }
