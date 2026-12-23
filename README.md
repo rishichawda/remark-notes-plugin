@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://rishichawda.github.io/remark-notes-plugin/logo-dark.png">
-    <img src="https://rishichawda.github.io/remark-notes-plugin/logo-light.png" alt="remark notes" width="320">
-  </picture>
+  <a href="https://rishichawda.github.io/remark-notes-plugin/logo-dark.png#gh-dark-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/logo-dark.png#gh-dark-mode-only" alt="remark notes" width="320"></a><a href="https://rishichawda.github.io/remark-notes-plugin/logo-light.png#gh-light-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/logo-light.png#gh-light-mode-only" alt="remark notes" width="320"></a>
 </p>
 
 # remark-notes-plugin
@@ -20,10 +17,7 @@ Turn markdown blockquotes into note callouts. Six types, inline titles, ten look
 > Import one extra stylesheet next to the core file and set `variant`.
 ```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png">
-  <img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png" alt="Six notes rendered by the plugin: note, tip, important, warning, quote and bonus, each with a title, an icon and a tinted background." width="720">
-</picture>
+<a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only" alt="Six notes rendered by the plugin: note, tip, important, warning, quote and bonus, each with a title, an icon and a tinted background." width="720"></a><a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only" alt="Six notes rendered by the plugin: note, tip, important, warning, quote and bonus, each with a title, an icon and a tinted background." width="720"></a>
 
 ## What is this?
 
@@ -85,10 +79,7 @@ Markers are case-insensitive. The text after the marker on the same line is the 
 
 ## Looks
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://rishichawda.github.io/remark-notes-plugin/readme-looks-dark.png">
-  <img src="https://rishichawda.github.io/remark-notes-plugin/readme-looks-light.png" alt="The ten looks, each labeled with its name: tint, band, pill, terminal, marginalia, layered, eyebrow, neo, gradient and glass." width="720">
-</picture>
+<a href="https://rishichawda.github.io/remark-notes-plugin/readme-looks-dark.png#gh-dark-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-looks-dark.png#gh-dark-mode-only" alt="The ten looks, each labeled with its name: tint, band, pill, terminal, marginalia, layered, eyebrow, neo, gradient and glass." width="720"></a><a href="https://rishichawda.github.io/remark-notes-plugin/readme-looks-light.png#gh-light-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-looks-light.png#gh-light-mode-only" alt="The ten looks, each labeled with its name: tint, band, pill, terminal, marginalia, layered, eyebrow, neo, gradient and glass." width="720"></a>
 
 The default look is `tint`. Nine more ship as opt-in stylesheets: `layered`, `marginalia`, `eyebrow`, `band`, `pill`, `neo`, `terminal`, `gradient` and `glass`. Set the option and import the file next to the core stylesheet:
 

@@ -76,11 +76,11 @@ test('brand: pages link the touch icon under the base path', () => {
 
 test('brand: the README shows the logo, light and dark, from files the docs site serves', () => {
   const readme = readFileSync(join(siteDir, '..', 'README.md'), 'utf8');
-  const picture = readme.match(/<picture>[\s\S]*?<\/picture>/)?.[0];
-  assert.ok(picture, 'README has a <picture> element');
-  const dark = picture.match(/<source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)"/)?.[1];
-  const light = picture.match(/<img [^>]*src="([^"]+)"/)?.[1];
-  assert.match(picture, /<img [^>]*alt="remark notes"/, 'the fallback image has alt text');
+  const image = (theme) => readme.match(new RegExp(
+    `<a href="([^"]+)#gh-${theme}-mode-only"><img src="\\1#gh-${theme}-mode-only" alt="remark notes"`,
+  ))?.[1];
+  const dark = image('dark');
+  const light = image('light');
   for (const [name, url] of [['dark', dark], ['light', light]]) {
     assert.ok(url?.startsWith(`${origin}/`), `${name} logo URL is on the docs site: ${url}`);
     const file = join(dist, url.slice(origin.length + 1));
