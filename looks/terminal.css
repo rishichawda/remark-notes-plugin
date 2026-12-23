@@ -68,6 +68,12 @@
       font-size: .875em;
     }
 
+    /* Code takes the body's monospace family and size, so it does not shrink a second time. */
+    :where([data-remark-note][data-variant="terminal"] [data-remark-part="content"] :is(code, pre)) {
+      font-family: inherit;
+      font-size: 1em;
+    }
+
     /* A note inside a note sits in the .875em body: undo that, so it matches the outer note. */
     :where([data-remark-note][data-variant="terminal"] [data-remark-note][data-variant="terminal"]) {
       font-size: 1.1429em;

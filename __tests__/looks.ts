@@ -153,6 +153,12 @@ test('remark-notes: sizing: only terminal sizes the body', () => {
   assert.equal(sizesOf('terminal', 'content')[0]?.size, '.875em')
 })
 
+test('remark-notes: sizing: terminal code matches its body', () => {
+  const rule = sizesOf('terminal', 'content').find((f) => f.selector.endsWith(':is(code, pre))'))
+  assert.equal(rule?.size, '1em')
+  assert.match(lookSource('terminal'), /:is\(code, pre\)\) \{\s*font-family: inherit;/)
+})
+
 test('remark-notes: sizing: a nested terminal note keeps the size of the outer note', () => {
   const nested = ':where([data-remark-note][data-variant="terminal"] [data-remark-note][data-variant="terminal"])'
   let size: string | undefined
