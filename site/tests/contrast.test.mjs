@@ -185,3 +185,9 @@ test('site tokens: note tint percentages equal the package paint (core default, 
     assert.equal(tokens[`--site-${type}-tint-mix`], want, `${type} tint mix`);
   }
 });
+
+test('checkPairs: a scheme with no token block is an error, not light data twice', () => {
+  const pairs = (scheme) => [{ fg: '--a', bg: '--a', scheme, min: 1 }];
+  assert.throws(() => checkPairs(':root { --a: #ffffff; } .dark { --a: #000000; }', pairs('dark')), /no dark tokens/);
+  assert.throws(() => checkPairs(":root[data-theme='dark'] { --a: #000000; }", pairs('light')), /no light tokens/);
+});
