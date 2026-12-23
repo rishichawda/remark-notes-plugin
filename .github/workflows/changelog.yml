@@ -54,12 +54,11 @@ jobs:
             git push origin HEAD:main
           fi
           # A prerelease, or a patch on an older line, must not move the site.
-          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
-          if [ "$PRERELEASE" != "true" ] && [ "$latest" = "$RELEASE_TAG" ]; then
+          if [ "$PRERELEASE" != "true" ] && node .github/scripts/docs-live.mjs newest "$RELEASE_TAG"; then
             git worktree add ../live docs-live
             (cd ../live && node "$GITHUB_WORKSPACE/.github/scripts/docs-live.mjs" reset "$RELEASE_TAG")
             git push --force origin docs-live
             gh workflow run deploy-docs.yml --ref main
           else
-            echo "The site stays as it is: ${RELEASE_TAG} is not the latest full release"
+            echo "The site stays as it is: ${RELEASE_TAG} is not the newest full release"
           fi

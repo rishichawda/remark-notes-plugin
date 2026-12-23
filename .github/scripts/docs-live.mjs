@@ -1,6 +1,7 @@
 // Changes the docs-live branch, which is what the documentation site shows. The workflows run
 // this from a checkout of main with the working directory set to a docs-live worktree.
 //   pick <sha...>  apply merged docs-only pull requests (their merge commits, oldest first)
+//   newest <tag>   succeed if no full release is higher
 //   reset <tag>    make the branch the released tag plus its changelog entry
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -53,6 +54,12 @@ export function pick(dir, shas) {
   return result;
 }
 
+/** Whether no full release has a higher version than this tag. */
+export function isNewest(dir, tag) {
+  const tags = run(dir, 'tag', '--list', 'v*', '--sort=-v:refname').split('\n');
+  return tags.find((name) => !name.includes('-')) === tag;
+}
+
 /**
  * @param {string} dir docs-live worktree
  * @param {string} tag released tag
@@ -75,11 +82,13 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     console.log(`applied ${applied.length}, already there ${skipped.length}, failed ${failed.length}`);
     for (const { sha, reason } of failed) console.error(`::error::${sha}: ${reason}`);
     if (failed.length) process.exitCode = 1;
+  } else if (command === 'newest') {
+    if (!isNewest(process.cwd(), args[0])) process.exitCode = 1;
   } else if (command === 'reset') {
     const { RELEASE_DATE, RELEASE_BODY = '' } = process.env;
     if (!args[0] || !RELEASE_DATE) throw new Error('a tag and RELEASE_DATE are required');
     reset(process.cwd(), args[0], { date: RELEASE_DATE, body: RELEASE_BODY });
   } else {
-    throw new Error('usage: docs-live.mjs pick <sha...> | reset <tag>');
+    throw new Error('usage: docs-live.mjs pick <sha...> | newest <tag> | reset <tag>');
   }
 }

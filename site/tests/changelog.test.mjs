@@ -105,7 +105,7 @@ test('deploy: only the latest full release resets docs-live', () => {
   const changelog = workflow('changelog.yml');
   assert.match(changelog, /group: docs-live/);
   assert.match(changelog, /docs-live\.mjs" reset/);
-  assert.match(changelog, /releases\/latest/);
+  assert.match(changelog, /docs-live\.mjs newest/);
   assert.match(changelog, /prerelease/);
 });
 

@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pick, reset } from '../../.github/scripts/docs-live.mjs';
+import { isNewest, pick, reset } from '../../.github/scripts/docs-live.mjs';
 
 /** A repository on `main` with one release, tagged, and `docs-live` at that tag. */
 function repo(t) {
@@ -101,4 +101,13 @@ test('reset: the branch is the tag plus the changelog entry', (t) => {
   assert.ok(!r.has('unreleased.md'));
   assert.match(readFileSync(join(r.dir, 'CHANGELOG.md'), 'utf8'), /## 3\.2\.0 - 2026-12-30/);
   assert.equal(r.git('rev-parse', 'HEAD^'), r.git('rev-parse', 'v3.2.0'));
+});
+
+test('newest: only the highest full version moves the site', (t) => {
+  const r = repo(t);
+  r.git('tag', 'v3.10.0');
+  r.git('tag', 'v3.2.0');
+  r.git('tag', 'v4.0.0-rc.1');
+  assert.ok(isNewest(r.dir, 'v3.10.0'));
+  assert.ok(!isNewest(r.dir, 'v3.2.0'));
 });
