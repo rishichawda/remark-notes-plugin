@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-// The five tokens a project may set (README, "Theming"). A stylesheet reads one through
+// The color tokens a project may set (README, "Theming"). A stylesheet reads one through
 // its private twin, `--_rn-<name>`, which the core file fills from the public token.
 const PUBLIC_TOKENS = ['rule', 'text', 'on-rule', 'surface', 'ink'];
 

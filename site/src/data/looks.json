@@ -58,8 +58,7 @@
     "parts": [
       "header",
       "icon",
-      "title",
-      "content"
+      "title"
     ],
     "blurb": "No box. A hanging icon between two rules.",
     "use": "Use it in long prose where a box would interrupt the reading: no box, a hanging icon between two rules."
@@ -71,8 +70,7 @@
     "parts": [
       "header",
       "icon",
-      "title",
-      "content"
+      "title"
     ],
     "blurb": "A wash, a two-layer shadow and a lit top edge.",
     "use": "Use it on calm, light pages where a note can lift off the page: a soft wash, a two-layer shadow and a lit top edge."
@@ -80,15 +78,14 @@
   {
     "id": "eyebrow",
     "name": "Eyebrow",
-    "summary": "A small-caps label, a larger body and a faint outline of the icon behind the text. The watermark always draws the built-in icon, even with a custom icons option.",
+    "summary": "A small-caps label, roomy padding and a faint outline of the icon behind the text. The watermark always draws the built-in icon, even with a custom icons option.",
     "parts": [
       "header",
       "icon",
-      "title",
-      "content"
+      "title"
     ],
     "blurb": "Small-caps label and a faint icon watermark.",
-    "use": "Use it when the label should read like a section eyebrow: small caps over a larger body, with a faint icon behind."
+    "use": "Use it when the label should read like a section eyebrow: small caps over the body text, with a faint icon behind."
   },
   {
     "id": "neo",

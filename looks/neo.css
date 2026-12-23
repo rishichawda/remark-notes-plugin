@@ -18,7 +18,7 @@
       --_rn-neo-offset: 4px;
       --_rn-neo-border: 3px;
 
-      padding: 14px 18px 16px;
+      padding: .933em 1.2em 1.067em;
       border: var(--_rn-neo-border) solid var(--_rn-ink);
       border-radius: 6px;
       background: var(--_rn-surface);
@@ -51,9 +51,9 @@
     :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin-block: 0 10px;
-      padding: 4px 10px 4px 8px;
+      gap: .4em;
+      margin-block: 0 .667em;
+      padding: .267em .667em .267em .533em;
       border: 2px solid var(--_rn-ink);
       border-radius: 4px;
       background: var(--_rn-rule);
@@ -67,24 +67,22 @@
     }
 
     :where([data-remark-note][data-variant="neo"] [data-remark-part="icon"] svg) {
-      width: 15px;
-      height: 15px;
+      width: 1em;
+      height: 1em;
       color: var(--_rn-on-rule);
     }
 
     :where([data-remark-note][data-variant="neo"] [data-remark-part="title"]) {
       color: var(--_rn-on-rule);
       font-weight: 700;
-      font-size: 12px;
-      line-height: 1.2;
+      font-size: .75em;
+      line-height: 1.4;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     :where([data-remark-note][data-variant="neo"] [data-remark-part="content"]) {
       font-weight: 500;
-      font-size: 15px;
-      line-height: 1.55;
     }
   }
 

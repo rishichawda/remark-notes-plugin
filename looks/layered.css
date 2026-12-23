@@ -13,7 +13,7 @@
       --rn-icon-sw: 1.8;
       --rn-icon-body-fill: color-mix(in oklab, var(--_rn-rule) 22%, transparent);
 
-      padding: 18px 22px 20px;
+      padding: 1.161em 1.419em 1.29em;
       border: 1px solid light-dark(
         color-mix(in oklab, var(--_rn-rule) 26%, transparent),
         color-mix(in oklab, var(--_rn-rule) 34%, transparent)
@@ -40,7 +40,7 @@
 
     :where([data-remark-note][data-variant="layered"] [data-remark-part="header"]) {
       align-items: center;
-      margin-block: 0 6px;
+      margin-block: 0 .387em;
     }
 
     :where([data-remark-note][data-variant="layered"] [data-remark-part="icon"]) {
@@ -49,21 +49,16 @@
     }
 
     :where([data-remark-note][data-variant="layered"] [data-remark-part="icon"] svg) {
-      width: 24px;
-      height: 24px;
+      width: 1.548em;
+      height: 1.548em;
       color: var(--_rn-rule);
     }
 
     :where([data-remark-note][data-variant="layered"] [data-remark-part="title"]) {
       font-weight: 700;
-      font-size: 16.5px;
-      line-height: 24px;
+      font-size: 1.0625em;
+      line-height: 1.4;
       letter-spacing: -0.01em;
-    }
-
-    :where([data-remark-note][data-variant="layered"] [data-remark-part="content"]) {
-      font-size: 15.5px;
-      line-height: 1.62;
     }
   }
 

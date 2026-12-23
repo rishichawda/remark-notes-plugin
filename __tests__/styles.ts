@@ -248,3 +248,40 @@ test('remark-notes: the styles module has no default export', async () => {
   const mod = await import('../lib/styles.js')
   assert.deepEqual(Object.keys(mod), ['styles'])
 })
+
+const SIZED_PROPS = /^(font-size|line-height|padding.*|margin.*|gap|width|height|inset.*)$/
+const sizingRules = () => rulesIn(postcss.parse(styles))
+const valueOf = (rule: postcss.Rule, prop: string) =>
+  rule.nodes.find((n): n is postcss.Declaration => n.type === 'decl' && n.prop === prop)?.value
+
+test('remark-notes: sizing: no px in text or spacing properties', () => {
+  const px: string[] = []
+  postcss.parse(styles).walkDecls(SIZED_PROPS, (decl) => { if (/\dpx\b/.test(decl.value)) px.push(decl.toString()) })
+  assert.deepEqual(px, [])
+})
+
+test('remark-notes: sizing: the note reads --rn-font-size', () => {
+  const note = sizingRules().find((r) => r.selector === ':where([data-remark-note])')!
+  assert.equal(valueOf(note, 'font-size'), 'var(--rn-font-size, 1em)')
+  const declared: string[] = []
+  postcss.parse(styles).walkDecls('--rn-font-size', (decl) => { declared.push(decl.toString()) })
+  assert.deepEqual(declared, [])
+})
+
+test('remark-notes: sizing: quote has no body size of its own', () => {
+  const sized = sizingRules().filter((r) => /quote/.test(r.selector) && /content/.test(r.selector) && (valueOf(r, 'font-size') || valueOf(r, 'line-height')))
+  assert.deepEqual(sized.map((r) => r.selector), [])
+})
+
+test('remark-notes: sizing: nested notes do not compound', () => {
+  const selectors = sizingRules().map((r) => r.selector)
+  const nested = selectors.indexOf(':where([data-remark-note] [data-remark-note])')
+  assert.ok(nested > selectors.indexOf(':where([data-remark-note])'), 'the reset follows the note rule')
+  assert.equal(valueOf(sizingRules()[nested], 'font-size'), '1em')
+})
+
+test('remark-notes: sizing: body headings are capped', () => {
+  const heading = (tags: string) => sizingRules().find((r) => r.selector === `:where([data-remark-note] [data-remark-part="content"] :is(${tags}))`)
+  assert.equal(valueOf(heading('h1, h2')!, 'font-size'), '1.125em')
+  assert.equal(valueOf(heading('h3, h4, h5, h6')!, 'font-size'), '1em')
+})
