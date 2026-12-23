@@ -15,8 +15,8 @@ const siteDir = fileURLToPath(new URL('..', import.meta.url));
 const require = createRequire(import.meta.url);
 const fontFile = (pkg, file) => pathToFileURL(join(dirname(require.resolve(`${pkg}/package.json`)), 'files', file)).href;
 
-const light = { ink: '#1d1b22', note: '#558ac3', tip: '#45882d', important: '#904baf', warning: '#a26209', quote: '#696c89', bonus: '#068b77' };
-const dark = { ink: '#f4f2f8', note: '#b0d5fe', tip: '#a9e496', important: '#ca8fe7', warning: '#faae5b' };
+const light = { ink: '#1d1b22', note: '#4c83c0', tip: '#499442', important: '#a25ec2', warning: '#cf7e00', quote: '#7c7f92', bonus: '#209385' };
+const dark = { ink: '#f4f2f8', note: '#8dc2fe', tip: '#87d47f', important: '#dfa1fe', warning: '#ffb15e' };
 const hue = light;
 const bang = (x, c = hue) => `<rect x="${x}" y="8.5" width="4.6" height="13" rx="2.3" fill="${c.important}"/><circle cx="${x + 2.3}" cy="26.4" r="2.4" fill="${c.important}"/>`;
 const line = (x, y, w, color) => `<rect x="${x}" y="${y}" width="${w}" height="4.2" rx="2.1" fill="${color}"/>`;
