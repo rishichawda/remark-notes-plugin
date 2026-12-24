@@ -4,6 +4,32 @@ All notable changes to remark-notes-plugin. The newest release is first. Each re
 
 <!-- releases -->
 
+## 3.2.0 - Unreleased
+
+### Changed
+
+- **Note text follows the page.** A note takes the text size of the text around it and follows the reader's browser font size. Before, each look used its own pixel size. On a page with 16px text most notes grow by 1px; `terminal` is 14px.
+- **One scale in every look.** Titles, icons and spacing are relative to the note's text size.
+- **`quote`** body text is the same size as the other types. ([#37](https://github.com/rishichawda/remark-notes-plugin/issues/37))
+- Headings inside a note are capped, so they no longer outrank the title.
+- The page's size now also applies to a note inside a list inside a note, without shrinking twice.
+
+### Added
+
+- `--rn-font-size` sets the text size of a whole note. `0.9375rem` gives the previous default size on a 16px page.
+
+### Fixed
+
+- A note written directly inside a note is now converted.
+- The `quote` icon and title, and the `warning` and `important` headers, no longer style notes nested inside them.
+- In `terminal`, code inside a note is now the same size as the text around it, instead of shrinking a second time.
+- A dark theme hook (`data-theme="dark"` or a `dark` class) inside a `data-theme="light"` element now makes its notes dark.
+
+### Documentation
+
+- The playground no longer renders `javascript:` links.
+- The npm page shows one set of README images, the light one.
+
 ## 3.1.1 - 2026-12-23
 
 ### Fixed
