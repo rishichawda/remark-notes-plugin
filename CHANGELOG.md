@@ -4,7 +4,7 @@ All notable changes to remark-notes-plugin. The newest release is first. Each re
 
 <!-- releases -->
 
-## 3.2.0 - Unreleased
+## 3.2.0 - 2026-12-24
 
 ### Changed
 
