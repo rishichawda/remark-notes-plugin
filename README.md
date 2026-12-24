@@ -96,7 +96,9 @@ See all ten on the [looks gallery](https://rishichawda.github.io/remark-notes-pl
 
 ## Theming
 
-Every color is a CSS custom property that the stylesheet reads and never sets, so a value on `:root` or on a wrapper applies to every note:
+Every color is a CSS custom property that the stylesheet reads and never sets, so a value on `:root` or on a wrapper applies to every note. To turn a type such as `bonus` into a callout of your own, set its per-type color tokens and give it a title and icon with the `titles` and `icons` options. You still write it with the `bonus` marker.
+
+Colors for every note:
 
 ```css
 :root {
@@ -131,9 +133,8 @@ The [options reference](https://rishichawda.github.io/remark-notes-plugin/refere
 
 ## Limits
 
-- The six types are fixed. There are no custom types.
 - Folding is not supported. A marker directly followed by `-` or `+` (`[!tip]-`) leaves the blockquote untouched.
-- The stylesheet uses `@layer`, `color-mix()` and `light-dark()`, so it needs Chrome and Edge 123, Firefox 120 or Safari 17.5. It has been tested in Chrome and WebKit, not in Firefox.
+- The stylesheet uses `@layer`, `color-mix()` and `light-dark()`, so it needs Chrome and Edge 123, Firefox 120 or Safari 17.5. It has been tested in Chrome, WebKit and Firefox.
 - `rehype-sanitize` with its default schema removes the notes. Use the exported `remarkNotesSanitizeSchema`, as the [sanitizing guide](https://rishichawda.github.io/remark-notes-plugin/guides/sanitizing/) shows.
 
 ## Upgrading from 2.x
