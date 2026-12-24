@@ -13,6 +13,8 @@ All notable changes to remark-notes-plugin. The newest release is first. Each re
 - **`quote`** body text is the same size as the other types. ([#37](https://github.com/rishichawda/remark-notes-plugin/issues/37))
 - Headings inside a note are capped, so they no longer outrank the title.
 - The page's size now also applies to a note inside a list inside a note, without shrinking twice.
+- **Line height.** Note text uses 1.6 in every look. Before, it was 1.55 or 1.62.
+- On a 16px page, `eyebrow` text is 0.5px smaller, `layered` 0.5px larger, and `marginalia` is unchanged.
 
 ### Added
 
