@@ -4,6 +4,22 @@ All notable changes to remark-notes-plugin. The newest release is first. Each re
 
 <!-- releases -->
 
+## 3.3.0 - Unreleased
+
+### Changed
+
+- **Default titles are capitalized.** A note with no title of its own shows `Note`, `Tip`, `Important`, `Warning`, `Quote` or `Bonus`, where it showed the lowercase word before. This changes the HTML output. Inline titles and `titles` values are written as you give them.
+
+### Added
+
+- **Your own note types.** The `types` option adds markers such as `[!success]`, each with an optional title, icon and aliases. A type without CSS of its own is gray.
+- `createRemarkNotesSanitizeSchema({ types })` builds the `rehype-sanitize` schema for those types.
+- The `withastro` keyword, for the Astro integrations directory.
+
+### Documentation
+
+- How to use the stylesheet with Tailwind CSS and Tailwind Typography.
+
 ## 3.2.0 - 2026-12-24
 
 ### Changed
