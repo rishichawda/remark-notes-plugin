@@ -49,6 +49,9 @@ export function resolveNoteType(name: string): ValidNoteType | undefined {
   return Object.prototype.hasOwnProperty.call(NOTE_ALIASES, lower) ? NOTE_ALIASES[lower] : undefined
 }
 
+/** The `data-remark-part` values; each is also a class suffix */
+export const NOTE_PARTS = ['header', 'icon', 'title', 'content']
+
 /**
  * Adds the types of the `types` option to the built-in ones
  *
@@ -61,12 +64,16 @@ export function resolveTypes(types: Record<string, CustomNoteType> = {}) {
 
   for (const [key, definition] of Object.entries(types)) {
     const type = key.toLowerCase()
+    if (typeof definition !== 'object' || definition === null || !Array.isArray(definition.aliases ?? [])) {
+      throw new Error(`remark-notes: "${key}" in types needs an object, with aliases as an array`)
+    }
     for (const raw of [key, ...(definition.aliases ?? [])]) {
       const marker = raw.toLowerCase()
       if (!/^\w+$/.test(marker)) {
         throw new Error(`remark-notes: "${raw}" in types can only use letters, digits and _`)
       }
-      if (resolveNoteType(marker) || markers.has(marker)) {
+      // A part name would give the note the class of that part
+      if (resolveNoteType(marker) || NOTE_PARTS.includes(marker) || markers.has(marker)) {
         throw new Error(`remark-notes: "${raw}" in types is already taken`)
       }
       markers.set(marker, type)

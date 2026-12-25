@@ -17,9 +17,7 @@ import { defaultSchema } from 'hast-util-sanitize'
 import type { Schema } from 'hast-util-sanitize'
 import { VALID_NOTE_TYPES } from './icons-hast.js'
 import { NOTE_VARIANTS, type RemarkNotesOptions } from './types/options.js'
-import { resolveTypes } from './validation.js'
-
-const PARTS = ['header', 'icon', 'title', 'content'] as const
+import { NOTE_PARTS, resolveTypes } from './validation.js'
 
 // Icon path data: path commands, numbers and separators only.
 const PATH_DATA_PATTERN = /^[MmLlHhVvCcSsQqTtAaZz0-9eE.,\s+-]+$/
@@ -33,7 +31,7 @@ const attributes = defaultSchema.attributes ?? {}
 export function createRemarkNotesSanitizeSchema({ types }: Pick<RemarkNotesOptions, 'types'> = {}): Schema {
   const names = [...VALID_NOTE_TYPES, ...resolveTypes(types).custom.keys()]
   // Plugin classes are `[<classPrefix>-]remark-note` plus an optional type or part suffix.
-  const classPattern = new RegExp(`^(?:[\\w-]+-)?remark-note(?:-(?:${[...names, ...PARTS].join('|')}))?$`)
+  const classPattern = new RegExp(`^(?:[\\w-]+-)?remark-note(?:-(?:${[...names, ...NOTE_PARTS].join('|')}))?$`)
 
   return {
     ...defaultSchema,
@@ -47,8 +45,8 @@ export function createRemarkNotesSanitizeSchema({ types }: Pick<RemarkNotesOptio
         ['dataRemarkNote', ...names],
         ['dataVariant', ...NOTE_VARIANTS]
       ],
-      div: [...(attributes.div ?? []), ['className', classPattern], ['dataRemarkPart', ...PARTS]],
-      span: [...(attributes.span ?? []), ['className', classPattern], ['dataRemarkPart', ...PARTS]],
+      div: [...(attributes.div ?? []), ['className', classPattern], ['dataRemarkPart', ...NOTE_PARTS]],
+      span: [...(attributes.span ?? []), ['className', classPattern], ['dataRemarkPart', ...NOTE_PARTS]],
       svg: [['viewBox', '0 0 24 24'], ['ariaHidden', 'true'], ['focusable', 'false']],
       path: [['d', PATH_DATA_PATTERN]]
     }

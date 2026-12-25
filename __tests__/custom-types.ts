@@ -95,3 +95,17 @@ test('custom types: the schema built from them keeps the type through rehype-san
   assert.ok(html.includes('class="p-remark-note p-remark-note-success"'))
   assert.ok(!(await sanitized('> [!success]\n> x', remarkNotesSanitizeSchema)).includes('data-remark-note="success"'))
 })
+
+test('custom types: part names and wrong shapes throw with the plugin name', () => {
+  const bad: unknown[] = [
+    { header: {} }, { icon: {} }, { title: {} }, { content: {} }, { ok: { aliases: ['title'] } },
+    { ok: { aliases: 'done' } }, { a: null }, { a: true },
+  ]
+  for (const types of bad) {
+    assert.throws(
+      () => unified().use(remarkParse).use(remarkNotes, { types: types as RemarkNotesOptions['types'] }).freeze(),
+      /remark-notes:/,
+      JSON.stringify(types)
+    )
+  }
+})
