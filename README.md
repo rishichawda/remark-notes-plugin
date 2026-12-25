@@ -4,7 +4,7 @@
 
 # remark-notes-plugin
 
-Turn markdown blockquotes into note callouts. Six types plus your own, inline titles, ten looks, light and dark mode, and an accessible `<aside>`. A remark plugin for Astro, Docusaurus, Next.js, Eleventy, Gatsby and any unified pipeline.
+Turn markdown blockquotes into note callouts. Seven types plus your own, folding, inline titles, ten looks, light and dark mode, and an accessible `<aside>`. A remark plugin for Astro, Docusaurus, Next.js, Eleventy, Gatsby and any unified pipeline.
 
 ![Test Status](https://img.shields.io/github/actions/workflow/status/rishichawda/remark-notes-plugin/test.yml?branch=main&label=tests)
 ![npm](https://img.shields.io/npm/v/remark-notes-plugin)
@@ -17,7 +17,7 @@ Turn markdown blockquotes into note callouts. Six types plus your own, inline ti
 > Import one extra stylesheet next to the core file and set `variant`.
 ```
 
-<a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only" alt="Six notes rendered by the plugin: note, tip, important, warning, quote and bonus, each with a title, an icon and a tinted background." width="720"></a><a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only" alt="Six notes rendered by the plugin: note, tip, important, warning, quote and bonus, each with a title, an icon and a tinted background." width="720"></a>
+<a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only" alt="Seven notes rendered by the plugin: note, tip, important, warning, caution, quote and bonus, each with a title, an icon and a tinted background." width="720"></a><a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only" alt="Seven notes rendered by the plugin: note, tip, important, warning, caution, quote and bonus, each with a title, an icon and a tinted background." width="720"></a>
 
 ## What is this?
 
@@ -71,11 +71,12 @@ The plugin must run before `remark-rehype`.
 | `note` | General information | `info` |
 | `tip` | Suggestions and best practices | `hint` |
 | `important` | Information the reader must not miss | |
-| `warning` | Risks and breaking behavior | `caution`, `attention`, `danger`, `error` |
+| `warning` | Risks and breaking behavior | `attention`, `danger`, `error` |
+| `caution` | Actions that can cause damage or cannot be undone | |
 | `quote` | Quotations and references | `cite` |
 | `bonus` | Optional extra material | |
 
-Markers are case-insensitive. The text after the marker on the same line is the title, and it can contain inline markdown. Without one, the title is the type name, capitalized.
+Markers are case-insensitive. A `-` or `+` after the marker makes the note [fold](https://rishichawda.github.io/remark-notes-plugin/guides/folding/). The text after the marker on the same line is the title, and it can contain inline markdown. Without one, the title is the type name, capitalized.
 
 ## Looks
 
@@ -149,7 +150,6 @@ The [options reference](https://rishichawda.github.io/remark-notes-plugin/refere
 
 ## Limits
 
-- Folding is not supported. A marker directly followed by `-` or `+` (`[!tip]-`) leaves the blockquote untouched.
 - The stylesheet uses `@layer`, `color-mix()` and `light-dark()`, so it needs Chrome and Edge 123, Firefox 120 or Safari 17.5. It has been tested in Chrome, WebKit and Firefox.
 - `rehype-sanitize` with its default schema removes the notes. Use the exported `remarkNotesSanitizeSchema`, or `createRemarkNotesSanitizeSchema({ types })` with your own types, as the [sanitizing guide](https://rishichawda.github.io/remark-notes-plugin/guides/sanitizing/) shows.
 

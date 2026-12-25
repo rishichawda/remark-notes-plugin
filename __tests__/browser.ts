@@ -34,7 +34,7 @@ const fixtureInputs = readdirSync(fixturesDir, { withFileTypes: true })
   }))
 
 test('browser entry: renders the same markup as the root entry with injectStyles false', async () => {
-  assert.equal(fixtureInputs.length, 6, 'expected six fixture inputs')
+  assert.equal(fixtureInputs.length, 7, 'expected seven fixture inputs')
 
   for (const { name, markdown } of fixtureInputs) {
     for (const variant of [undefined, ...NOTE_VARIANTS]) {

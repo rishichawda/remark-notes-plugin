@@ -13,8 +13,8 @@ Find the symptom, check the cause, apply the fix. Each section starts with what 
 The plugin leaves a blockquote alone when its marker does not match. Check these in order:
 
 1. The first line is `> [!type]`, with the exclamation mark and brackets. `> [tip]` stays a blockquote.
-2. The type is one of `note`, `tip`, `important`, `warning`, `quote` or `bonus`, an alias such as `info`, `hint`, `caution`, `danger` or `cite`, or a type declared with `types`. Case does not matter, so `[!TIP]` works.
-3. The marker is not directly followed by `-` or `+`. `> [!tip]-` is reserved for folding, so the plugin leaves it as a blockquote.
+2. The type is one of `note`, `tip`, `important`, `warning`, `caution`, `quote` or `bonus`, an alias such as `info`, `hint`, `danger` or `cite`, or a type declared with `types`. Case does not matter, so `[!TIP]` works.
+3. The marker is not followed by a doubled sign. One `-` or `+` [folds](../folding/) the note, and `[!tip]--` stays a blockquote.
 4. `remarkNotes` runs after `remarkParse` and before `remarkRehype`. See [Node and unified](../../frameworks/node/).
 
 An unknown type such as `> [!danger-zone]` is ignored without a warning. To add a type, declare it with the [`types` option](../custom-types/).

@@ -1,5 +1,5 @@
 ---
-// The home page, built from the design board's direction C home: hero, "Try it", six notes,
+// The home page, built from the design board's direction C home: hero, "Try it", seven notes,
 // ten looks, four reasons. It sits in Starlight's splash template (no sidebar), so the nav
 // and footer are the site's own. Every note on the page is the plugin's real output,
 // rendered at build time; copy and order follow the board.
@@ -17,9 +17,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <StarlightPage
   frontmatter={{
-    title: 'Six kinds of note. Ten looks. One blockquote.',
+    title: 'Seven kinds of note. Ten looks. One blockquote.',
     description:
-      'Turn markdown blockquotes such as > [!tip] into accessible note callouts. Six types, ten looks, light and dark. Works in Astro, Docusaurus and Next.js.',
+      'Turn markdown blockquotes such as > [!tip] into accessible note callouts. Seven types, ten looks, light and dark. Works in Astro, Docusaurus and Next.js.',
     head: [{ tag: 'title', content: 'remark-notes-plugin: note callouts for markdown and remark' }],
     template: 'splash',
   }}
@@ -27,13 +27,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <NoteStyles />
   <section class="hero not-content">
     <div class="wrap">
-      <div class="six6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="six6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="kicker">A remark plugin</p>
       <h1 class="display">
-        Six kinds of note. Ten looks. <span class="u">One blockquote.<svg class="squig" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 28 2, 48 14, 78 7 S 136 3, 197 8"></path></svg></span>
+        Seven kinds of note. Ten looks. <span class="u">One blockquote.<svg class="squig" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 28 2, 48 14, 78 7 S 136 3, 197 8"></path></svg></span>
       </h1>
       <p class="lede">
-        Write <code>&gt; [!tip]</code> in markdown. Get an accessible <code>&lt;aside&gt;</code>, six note types, ten looks, and the colors already worked out for light, dark, forced colors and print.
+        Write <code>&gt; [!tip]</code> in markdown. Get an accessible <code>&lt;aside&gt;</code>, seven note types, ten looks, and the colors already worked out for light, dark, forced colors and print.
       </p>
       <div class="install"><span class="pr">$</span><span>npm install remark-notes-plugin</span></div>
       <div class="cta">
@@ -53,9 +53,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <section class="sec not-content">
     <div class="wrap">
-      <div class="sec-h"><h2>Six notes</h2></div>
+      <div class="sec-h"><h2>Seven notes</h2></div>
       <p class="sec-p">
-        Aliases such as <code>info</code>, <code>hint</code> and <code>danger</code> resolve to the six canonical types. Titles are optional.
+        Aliases such as <code>info</code>, <code>hint</code> and <code>danger</code> resolve to the seven canonical types. Titles are optional.
       </p>
       <div class="six">
         {notes.map((note) => <Aside type={note.type} look="tint" />)}

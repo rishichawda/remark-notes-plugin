@@ -20,11 +20,14 @@
       background: none;
     }
 
-    :where([data-remark-note="warning"][data-variant="pill"]) {
+    :where([data-remark-note="warning"][data-variant="pill"]),
+    :where([data-remark-note="caution"][data-variant="pill"]) {
       --_rn-pill-ink: var(--_rn-on-rule);
     }
 
     :where([data-remark-note][data-variant="pill"] [data-remark-part="header"]) {
+      --_rn-mark: var(--_rn-pill-ink);
+
       display: inline-flex;
       align-items: center;
       gap: .4em;
@@ -35,7 +38,10 @@
       background: color-mix(in oklab, var(--_rn-rule) calc(var(--rn-bg-mix) + 3%), transparent);
     }
 
-    :where([data-remark-note="warning"][data-variant="pill"] > [data-remark-part="header"]) {
+    :where([data-remark-note="warning"][data-variant="pill"] > [data-remark-part="header"]),
+    :where([data-remark-note="caution"][data-variant="pill"] > [data-remark-part="header"]),
+    :where([data-remark-note="warning"][data-variant="pill"] > details > [data-remark-part="header"]),
+    :where([data-remark-note="caution"][data-variant="pill"] > details > [data-remark-part="header"]) {
       background: var(--_rn-rule);
     }
 

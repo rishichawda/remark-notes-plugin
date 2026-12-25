@@ -23,7 +23,7 @@ const sampleMarkdown = (type) => `> [!${type}] ${samples[type].title}\n${quote(s
 const countOf = (text, needle) => text.split(needle).length - 1;
 
 test('renderers: build and browser renderers give identical HTML for every sample and every look', async () => {
-  assert.equal(Object.keys(samples).length, 6, 'one sample per type');
+  assert.equal(Object.keys(samples).length, 7, 'one sample per type');
   assert.equal(looks.length, 10, 'ten looks');
   for (const look of looks) {
     for (const type of Object.keys(samples)) {
@@ -103,8 +103,8 @@ test('renderer: a 200 KB input resolves without throwing', async () => {
   }
 });
 
-test("data: notes.json covers the six types in the plugin's type list and looks.json covers every NOTE_VARIANTS entry", () => {
-  assert.equal(pluginTypes.length, 6);
+test("data: notes.json covers the seven types in the plugin's type list and looks.json covers every NOTE_VARIANTS entry", () => {
+  assert.equal(pluginTypes.length, 7);
   assert.deepEqual(notes.map((n) => n.type), pluginTypes, 'same types, same order');
   assert.deepEqual(looks.map((l) => l.id).sort(), [...pluginVariants].sort(), 'same looks');
   assert.deepEqual(Object.keys(samples).sort(), [...pluginTypes].sort(), 'a sample per type');

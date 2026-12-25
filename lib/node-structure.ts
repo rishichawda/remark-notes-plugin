@@ -27,6 +27,8 @@ export interface NoteStructureInput {
   variant?: string
   /** Icon element; omit to render the note without an icon */
   icon?: Element
+  /** Set for a note that folds: the header becomes the `<summary>` of a `<details>` */
+  fold?: 'closed' | 'open'
 }
 
 /**
@@ -46,7 +48,8 @@ export function createNoteStructure({
   children,
   classPrefix = '',
   variant,
-  icon
+  icon,
+  fold
 }: NoteStructureInput): any {
   // Build class names: prefix is prepended to standard 'remark-note' names
   // Default: 'remark-note-icon', With prefix 'my': 'my-remark-note-icon'
@@ -85,7 +88,7 @@ export function createNoteStructure({
   const headerNode: any = {
     type: 'paragraph',
     data: {
-      hName: 'div',
+      hName: fold ? 'summary' : 'div',
       hProperties: {
         className: [makeClass('header')],
         dataRemarkPart: 'header'
@@ -107,6 +110,11 @@ export function createNoteStructure({
     children: children
   }
 
+  const parts = [headerNode, contentNode]
+  const body = fold
+    ? [{ type: 'paragraph', data: { hName: 'details', hProperties: fold === 'open' ? { open: true } : {} }, children: parts }]
+    : parts
+
   // Build the structure: wrap everything in an <aside role="note"> container.
   // The shipped CSS selects the data attributes, so class names (and classPrefix)
   // never affect styling. data-variant is written only when a variant is requested.
@@ -121,7 +129,7 @@ export function createNoteStructure({
         ...(variant ? { dataVariant: variant } : {})
       }
     },
-    children: [headerNode, contentNode]
+    children: body
   }
 
   return noteContainer

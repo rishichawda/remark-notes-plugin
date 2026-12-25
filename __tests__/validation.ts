@@ -38,7 +38,7 @@ test('remark-notes: invalid note type is ignored (graceful degradation)', async 
 })
 
 test('remark-notes: valid note types are transformed', async () => {
-  const validTypes = ['note', 'tip', 'important', 'quote', 'bonus']
+  const validTypes = ['note', 'tip', 'important', 'caution', 'quote', 'bonus']
   
   for (const type of validTypes) {
     const markdown = `> [!${type}]\n> Test content`

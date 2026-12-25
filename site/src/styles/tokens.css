@@ -4,7 +4,7 @@
  * Starlight sets data-theme from its inline head script before first paint, so no
  * second mechanism (prefers-color-scheme, a class) is used here.
  *
- * The six note hues are the package's own values written out as hex, because the
+ * The seven note hues are the package's own values written out as hex, because the
  * package sets them per note element (not on :root) behind light-dark(). A test reads
  * the package stylesheet and fails when any value here drifts from it.
  *   --site-<type>          the package's -text value: the hue as text on the page
@@ -52,6 +52,7 @@
   --site-important-on-rule: #0b0b0d;
   --site-warning: #854f02;
   --site-warning-rule: #cf7e00;
+  --site-caution-rule: #d1433f;
   --site-warning-on-rule: #0b0b0d;
   --site-quote: #5a5c6f;
   --site-quote-rule: #7c7f92;
@@ -101,6 +102,7 @@
   --site-important-on-rule: #0b0b0d;
   --site-warning: #ffcd9b;
   --site-warning-rule: #ffb15e;
+  --site-caution-rule: #ff8f89;
   --site-warning-on-rule: #0b0b0d;
   --site-quote: #d3d6ec;
   --site-quote-rule: #adafc4;

@@ -65,6 +65,10 @@
         "label": "Titles and icons"
       },
       {
+        "slug": "guides/folding",
+        "label": "Folding"
+      },
+      {
         "slug": "guides/custom-types",
         "label": "Custom types"
       },
@@ -100,6 +104,10 @@
       {
         "slug": "notes/warning",
         "label": "Warning"
+      },
+      {
+        "slug": "notes/caution",
+        "label": "Caution"
       },
       {
         "slug": "notes/quote",

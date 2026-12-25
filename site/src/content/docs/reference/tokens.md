@@ -16,7 +16,7 @@ The stylesheet reads these and never sets them. Set one on any ancestor (`:root`
 |---|---|
 | `--rn-rule` | Border, tint and icon base color. |
 | `--rn-text` | Title and icon color. |
-| `--rn-on-rule` | Ink drawn on a solid `--rn-rule` fill (the warning header in `band` and `pill`, the label in `neo`). Opt-in looks only. |
+| `--rn-on-rule` | Ink drawn on a solid `--rn-rule` fill (the warning and caution headers in `band` and `pill`, the label in `neo`). Opt-in looks only. |
 | `--rn-surface` | The page background that filled looks use (`layered`, `eyebrow`, `neo`, `gradient`). Default `#ffffff` in light and `#1b1b1f` in dark. |
 | `--rn-ink` | Strong ink for borders, used by `neo`. Default `#14181c` in light and `#f3f3f5` in dark. |
 | `--rn-font-size` | Text size of the whole note. Default `1em`, the size of the text around it. A note inside another note keeps the outer size and ignores it. |
@@ -42,6 +42,7 @@ Default values:
 | `tip` | `#499442` | `#2f6e2a` | `#87d47f` | `#aaeca2` |
 | `important` | `#a25ec2` | `#7b3d97` | `#dfa1fe` | `#ecc8ff` |
 | `warning` | `#cf7e00` | `#854f02` | `#ffb15e` | `#ffcd9b` |
+| `caution` | `#d1433f` | `#b02a27` | `#ff8f89` | `#ffc4c0` |
 | `quote` | `#7c7f92` | `#5a5c6f` | `#adafc4` | `#d3d6ec` |
 | `bonus` | `#209385` | `#046d61` | `#6bd3c2` | `#96eadc` |
 
@@ -51,9 +52,9 @@ Set on each note by the stylesheet. Override them in a rule that targets the not
 
 | Token | Controls | Default |
 |---|---|---|
-| `--rn-border-mix` | Percentage of the rule color in the border. | `22%`; `18%` for `note` and `quote`, `30%` for `important`, `48%` for `warning` |
-| `--rn-bg-mix` | Percentage of the rule color in the background tint. | `8%`; `6%` for `note` and `quote`, `10%` for `important`, `12%` for `warning` |
-| `--rn-icon-sw` | Icon stroke width. | `1.75`; `1.95` for `important`, `2.2` for `warning` |
+| `--rn-border-mix` | Percentage of the rule color in the border. | `22%`; `18%` for `note` and `quote`, `30%` for `important`, `48%` for `warning` and `caution` |
+| `--rn-bg-mix` | Percentage of the rule color in the background tint. | `8%`; `6%` for `note` and `quote`, `10%` for `important`, `12%` for `warning` and `caution` |
+| `--rn-icon-sw` | Icon stroke width. | `1.75`; `1.95` for `important`, `2.2` for `warning` and `caution` |
 | `--rn-icon-cap` | Icon stroke line cap. | `round` |
 | `--rn-icon-join` | Icon stroke line join. | `round` |
 | `--rn-icon-body-fill` | Fill of the icon outline (the `body` path). | `--rn-text` at 16% |

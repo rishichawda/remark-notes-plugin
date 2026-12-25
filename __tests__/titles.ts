@@ -33,7 +33,7 @@ test('remark-notes: text after the marker is the title', async () => {
 })
 
 test('remark-notes: an alias marker accepts a title and keeps the canonical class', async () => {
-  const html = await render('> [!caution] Mind the gap\n> Body')
+  const html = await render('> [!danger] Mind the gap\n> Body')
 
   assert.ok(html.includes('remark-note-warning'))
   assert.equal(titleOf(html), 'Mind the gap')
@@ -130,7 +130,7 @@ test('remark-notes: default titles are capitalized, given titles are not changed
   const cases: [string, string, RemarkNotesOptions?][] = [
     ['[!note]', 'Note'], ['[!tip]', 'Tip'], ['[!important]', 'Important'],
     ['[!warning]', 'Warning'], ['[!quote]', 'Quote'], ['[!bonus]', 'Bonus'],
-    ['[!CAUTION]', 'Warning'], ['[!Hint]', 'Tip'],
+    ['[!CAUTION]', 'Caution'], ['[!DANGER]', 'Warning'], ['[!Hint]', 'Tip'],
     ['[!tip]', 'Tip', { titles: { tip: '' } }],
     ['[!tip]', 'astuce', { titles: { tip: 'astuce' } }],
     ['[!note] iOS', 'iOS'],

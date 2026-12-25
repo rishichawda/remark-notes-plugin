@@ -35,7 +35,7 @@ export function createRemarkNotesSanitizeSchema({ types }: Pick<RemarkNotesOptio
 
   return {
     ...defaultSchema,
-    tagNames: [...(defaultSchema.tagNames ?? []), 'aside', 'svg', 'path'],
+    tagNames: [...(defaultSchema.tagNames ?? []), 'aside', 'details', 'summary', 'svg', 'path'],
     strip: [...(defaultSchema.strip ?? []), 'style'],
     attributes: {
       ...attributes,
@@ -47,6 +47,8 @@ export function createRemarkNotesSanitizeSchema({ types }: Pick<RemarkNotesOptio
       ],
       div: [...(attributes.div ?? []), ['className', classPattern], ['dataRemarkPart', ...NOTE_PARTS]],
       span: [...(attributes.span ?? []), ['className', classPattern], ['dataRemarkPart', ...NOTE_PARTS]],
+      details: [...(attributes.details ?? []), 'open'],
+      summary: [...(attributes.summary ?? []), ['className', classPattern], ['dataRemarkPart', ...NOTE_PARTS]],
       svg: [['viewBox', '0 0 24 24'], ['ariaHidden', 'true'], ['focusable', 'false']],
       path: [['d', PATH_DATA_PATTERN]]
     }

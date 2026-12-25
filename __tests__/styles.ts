@@ -5,7 +5,7 @@ import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import rehypeStringify from 'rehype-stringify'
 import postcss from 'postcss'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import remarkNotes from '../index.js'
 import { styles } from '../lib/styles.js'
 
@@ -117,6 +117,7 @@ const PALETTE = {
   tip: { light: ['#499442', '#2f6e2a'], dark: ['#87d47f', '#aaeca2'] },
   important: { light: ['#a25ec2', '#7b3d97'], dark: ['#dfa1fe', '#ecc8ff'] },
   warning: { light: ['#cf7e00', '#854f02'], dark: ['#ffb15e', '#ffcd9b'] },
+  caution: { light: ['#d1433f', '#b02a27'], dark: ['#ff8f89', '#ffc4c0'] },
   quote: { light: ['#7c7f92', '#5a5c6f'], dark: ['#adafc4', '#d3d6ec'] },
   bonus: { light: ['#209385', '#046d61'], dark: ['#6bd3c2', '#96eadc'] }
 }
@@ -165,6 +166,7 @@ test('remark-notes: the tint percentages grow with severity', () => {
   assert.deepEqual(tokens('tip'), ['22%', '8%'])
   assert.deepEqual(tokens('important'), ['30%', '10%'])
   assert.deepEqual(tokens('warning'), ['48%', '12%'])
+  assert.deepEqual(tokens('caution'), ['48%', '12%'])
 })
 
 test('remark-notes: --rn-rule and --rn-text are host inputs the stylesheet never declares', () => {
@@ -232,7 +234,7 @@ test('remark-notes: surface, ink and on-rule are host inputs with a scheme defau
 test('remark-notes: every type defines the ink for solid fills in both schemes', () => {
   const INK = {
     note: ['#0b0b0d', '#0b0b0d'], tip: ['#0b0b0d', '#0b0b0d'], important: ['#0b0b0d', '#0b0b0d'],
-    warning: ['#0b0b0d', '#0b0b0d'], quote: ['#0b0b0d', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
+    warning: ['#0b0b0d', '#0b0b0d'], quote: ['#0b0b0d', '#0b0b0d'], caution: ['#ffffff', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
   }
   for (const [type, [light, dark]] of Object.entries(INK)) {
     const rule = rulesIn(root).find((r) => r.selector === `:where([data-remark-note="${type}"])`)!
@@ -307,4 +309,38 @@ test('remark-notes: a type with no rules of its own gets the quote palette and t
   const watermark = declsOf('looks/eyebrow.css', ':where([data-remark-note][data-variant="eyebrow"])::after')
   const note = declsOf('looks/eyebrow.css', ':where([data-remark-note="note"][data-variant="eyebrow"])::after')
   assert.equal(watermark.get('mask-image'), note.get('mask-image'))
+})
+
+test('remark-notes: eyebrow draws a caution watermark from the octagon icon', () => {
+  const eyebrow = readFileSync(new URL('../looks/eyebrow.css', import.meta.url), 'utf8')
+  assert.match(eyebrow, /data-remark-note="caution"\]\[data-variant="eyebrow"\]\)::after \{[^}]*M8\.3%202\.8h7\.4/)
+})
+
+const sheets = ['styles.css', ...readdirSync(new URL('../looks', import.meta.url)).map((f) => `looks/${f}`)]
+const sheet = (name: string) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8')
+
+test('folding styles: every rule for a note\'s own header also reaches a folding note\'s header', () => {
+  const child = / > \[data-remark-part="header"\]/
+  for (const name of sheets) {
+    postcss.parse(sheet(name)).walkRules((rule) => {
+      const direct = rule.selectors.filter((s) => child.test(s) && !s.includes('details'))
+      if (direct.length === 0) return
+      assert.equal(rule.selectors.length, direct.length * 2, `${name}: ${rule.selector}`)
+      assert.equal(rule.selectors.filter((s) => s.includes(' > details > [data-remark-part="header"]')).length, direct.length, name)
+    })
+  }
+})
+
+test('folding styles: summary draws a chevron that turns, and a focus ring', () => {
+  const css = sheet('styles.css')
+  assert.ok(css.includes('summary)::-webkit-details-marker'))
+  assert.match(css, /summary\)::after \{[^}]*content: "";[^}]*margin-inline-start: auto;/)
+  assert.match(css, /details\[open\] > summary\)::after \{[^}]*rotate\(45deg\)/)
+  assert.match(css, /summary:focus-visible\) \{[^}]*outline: 2px solid/)
+  assert.match(css, /prefers-reduced-motion: no-preference/)
+})
+
+test('folding styles: the focus ring sits outside the label, so it takes the title color', () => {
+  assert.match(sheet('styles.css'), /summary:focus-visible\) \{[^}]*outline: 2px solid var\(--_rn-text\)/)
+  assert.match(sheet('looks/band.css'), /summary:focus-visible\) \{[^}]*outline-color: var\(--_rn-mark/)
 })

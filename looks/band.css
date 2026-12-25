@@ -29,7 +29,8 @@
       --rn-border-mix: 50%;
     }
 
-    :where([data-remark-note="warning"][data-variant="band"]) {
+    :where([data-remark-note="warning"][data-variant="band"]),
+    :where([data-remark-note="caution"][data-variant="band"]) {
       --rn-border-mix: 75%;
       --_rn-band-ink: var(--_rn-on-rule);
 
@@ -37,6 +38,8 @@
     }
 
     :where([data-remark-note][data-variant="band"] [data-remark-part="header"]) {
+      --_rn-mark: var(--_rn-band-ink);
+
       align-items: center;
       gap: .533em;
       margin: 0;
@@ -45,8 +48,20 @@
       border-bottom: 1px solid color-mix(in oklab, var(--_rn-rule) 28%, transparent);
     }
 
-    :where([data-remark-note="warning"][data-variant="band"] > [data-remark-part="header"]) {
+    :where([data-remark-note="warning"][data-variant="band"] > [data-remark-part="header"]),
+    :where([data-remark-note="caution"][data-variant="band"] > [data-remark-part="header"]),
+    :where([data-remark-note="warning"][data-variant="band"] > details > [data-remark-part="header"]),
+    :where([data-remark-note="caution"][data-variant="band"] > details > [data-remark-part="header"]) {
       background: var(--_rn-rule);
+    }
+
+    :where([data-remark-note][data-variant="band"] > details:not([open]) > summary) {
+      border-bottom: 0;
+    }
+
+    :where([data-remark-note][data-variant="band"] > details > summary:focus-visible) {
+      outline-color: var(--_rn-mark, var(--_rn-text));
+      outline-offset: -4px;
     }
 
     :where([data-remark-note][data-variant="band"] [data-remark-part="icon"]) {

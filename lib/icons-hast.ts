@@ -13,7 +13,7 @@ import type { Element } from 'hast'
 /**
  * Canonical note types supported by the plugin
  */
-export const VALID_NOTE_TYPES = ['note', 'tip', 'important', 'warning', 'quote', 'bonus'] as const
+export const VALID_NOTE_TYPES = ['note', 'tip', 'important', 'warning', 'caution', 'quote', 'bonus'] as const
 
 /**
  * Type for valid note type strings
@@ -39,6 +39,10 @@ const ICON_PATHS: Record<ValidNoteType, { body: string; mark: string }> = {
   warning: {
     body: 'M12 3.5 21.2 19.5H2.8L12 3.5Z',
     mark: 'M12 9.8v3.6M12 16.4h.01'
+  },
+  caution: {
+    body: 'M8.3 2.8h7.4l5.5 5.5v7.4l-5.5 5.5H8.3l-5.5-5.5V8.3Z',
+    mark: 'M12 7.6v5M12 16.2h.01'
   },
   quote: {
     body: 'M3 13c0-3.4 1.9-5.8 5.3-6.6l.7 1.7c-1.8.6-2.7 1.7-2.8 3.3H9.4V17H3v-4ZM14 13c0-3.4 1.9-5.8 5.3-6.6l.7 1.7c-1.8.6-2.7 1.7-2.8 3.3H20.4V17H14v-4Z',

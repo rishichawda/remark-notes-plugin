@@ -36,7 +36,8 @@
       border-block-start-width: 3px;
     }
 
-    :where([data-remark-note="warning"][data-variant="marginalia"]) {
+    :where([data-remark-note="warning"][data-variant="marginalia"]),
+    :where([data-remark-note="caution"][data-variant="marginalia"]) {
       border-block-start-width: 4px;
     }
 

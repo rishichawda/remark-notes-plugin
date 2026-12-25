@@ -62,3 +62,42 @@ export function takeTitle(paragraph: Paragraph, markerLength: number): PhrasingC
 function withoutEmptyText(nodes: PhrasingContent[]): PhrasingContent[] {
   return nodes.filter((node) => node.type !== 'text' || node.value !== '')
 }
+
+// Elements that are controls themselves, so they cannot sit inside a `<summary>`
+const CONTROLS = ['a', 'button', 'input', 'select', 'textarea', 'label']
+const CONTROL_TAG = new RegExp(`^</?(?:${CONTROLS.join('|')})[\\s/>]`, 'i')
+
+/**
+ * Makes a title safe to put in a `<summary>`: links and other controls, raw or JSX, give
+ * way to their text. Footnote references are returned apart, because dropping one would
+ * drop its footnote from the page.
+ */
+export function takeControls(nodes: PhrasingContent[]): { title: PhrasingContent[], footnotes: PhrasingContent[] } {
+  const footnotes: PhrasingContent[] = []
+  const walk = (list: PhrasingContent[]): PhrasingContent[] => list.flatMap((node): PhrasingContent[] => {
+    if (node.type === 'footnoteReference') {
+      footnotes.push(node)
+      return []
+    }
+    if (node.type === 'html') return CONTROL_TAG.test(node.value) ? [] : [node]
+    if (!('children' in node)) return [node]
+
+    const children = walk(node.children as PhrasingContent[])
+    const jsx = node as { type: string, name?: string }
+    const isControl = node.type === 'link' || node.type === 'linkReference' ||
+      (jsx.type === 'mdxJsxTextElement' && CONTROLS.includes(jsx.name ?? ''))
+    return isControl ? children : [{ ...node, children } as PhrasingContent]
+  })
+
+  return { title: walk(nodes), footnotes }
+}
+
+/**
+ * Whether a body node shows anything: definitions and comments leave the note empty
+ */
+export function rendersSomething(node: { type: string, value?: string }): boolean {
+  if (node.type === 'definition' || node.type === 'footnoteDefinition') return false
+  if (node.type === 'html') return !/^(?:\s*<!--[\s\S]*?-->)+\s*$/.test(node.value ?? '')
+  if (node.type === 'mdxFlowExpression') return !/^\s*\/\*[\s\S]*\*\/\s*$/.test(node.value ?? '')
+  return true
+}

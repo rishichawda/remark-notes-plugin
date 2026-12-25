@@ -4,7 +4,7 @@ import type { Blockquote, PhrasingContent, Text } from 'mdast'
 import { createNoteStructure } from './node-structure.js'
 import { createIcon, createIconMap, type ValidNoteType } from './icons-hast.js'
 import { resolveTypes } from './validation.js'
-import { takeTitle } from './title.js'
+import { takeTitle, takeControls, rendersSomething } from './title.js'
 import type { Element } from 'hast'
 import type { RemarkNotesOptions } from './types/options.js'
 
@@ -61,9 +61,9 @@ export function createRemarkNotes(styles: string | undefined) {
 
         const textNode = firstChild as Text
 
-        // Match the [!type] marker. A fold sign right after it ([!tip]- or [!tip]+) is
-        // reserved for a future fold feature, so those blockquotes stay untouched.
-        const match = textNode.value.match(/^\[!(\w+)\](?![-+])/)
+        // Match the [!type] marker and an optional fold sign: - starts closed, + starts open.
+        // A doubled sign ([!tip]--) is not a marker, so that blockquote stays untouched.
+        const match = textNode.value.match(/^\[!(\w+)\]([-+])?(?![-+])/)
         if (!match) return
 
         // Resolve aliases to the canonical type; skip transformation if unknown (graceful degradation)
@@ -87,8 +87,26 @@ export function createRemarkNotes(styles: string | undefined) {
           ? titleNodes
           : [{ type: 'text', value: fallback || noteType[0].toUpperCase() + noteType.slice(1) }]
 
+        // A fold sign on a note with no body has nothing to hide
+        const fold = match[2] && children.some(rendersSomething) ? (match[2] === '-' ? 'closed' : 'open') : undefined
+
+        // A link inside <summary> would be a control inside a control. A footnote reference
+        // taken out of the title moves to the start of the body, so its footnote stays.
+        const safe = fold ? takeControls(title) : { title, footnotes: [] }
+        if (safe.footnotes.length > 0) {
+          children.unshift({ type: 'paragraph', children: safe.footnotes })
+        }
+
         // Create the note structure using proper mdast nodes (with hast-converted SVG icons)
-        const noteContainer = createNoteStructure({ noteType, title, children, classPrefix, variant, icon: icons?.[noteType] });
+        const noteContainer = createNoteStructure({
+          noteType,
+          title: safe.title,
+          children,
+          classPrefix,
+          variant,
+          icon: icons?.[noteType],
+          fold
+        });
 
         // Replace the blockquote with the container
         (parent as Parent).children[index] = noteContainer;
