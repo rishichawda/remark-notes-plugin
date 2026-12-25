@@ -15,7 +15,7 @@ const siteDir = fileURLToPath(new URL('..', import.meta.url));
 const require = createRequire(import.meta.url);
 const fontFile = (pkg, file) => pathToFileURL(join(dirname(require.resolve(`${pkg}/package.json`)), 'files', file)).href;
 
-const light = { ink: '#1d1b22', note: '#4c83c0', tip: '#499442', important: '#a25ec2', warning: '#cf7e00', quote: '#7c7f92', bonus: '#209385' };
+const light = { ink: '#1d1b22', note: '#4c83c0', tip: '#499442', important: '#a25ec2', warning: '#cf7e00', caution: '#d1433f', quote: '#7c7f92', bonus: '#209385' };
 const dark = { ink: '#f4f2f8', note: '#8dc2fe', tip: '#87d47f', important: '#dfa1fe', warning: '#ffb15e' };
 const hue = light;
 const bang = (x, c = hue) => `<rect x="${x}" y="8.5" width="4.6" height="13" rx="2.3" fill="${c.important}"/><circle cx="${x + 2.3}" cy="26.4" r="2.4" fill="${c.important}"/>`;
@@ -38,11 +38,11 @@ const card = `<body style="margin:0;width:1200px;height:630px;box-sizing:border-
   <div style="display:flex;align-items:center;gap:22px">${wide(72)}<span style="font-weight:700;font-size:54px;line-height:1;letter-spacing:-0.01em">remark notes</span></div>
   <div>
     <div style="font-size:26px;font-weight:600;color:#5d5a68;margin-bottom:18px">A remark plugin</div>
-    <div style="font-weight:800;font-size:76px;line-height:1.05;letter-spacing:-0.02em">Six kinds of note.<br>Ten looks.<br>One blockquote.</div>
+    <div style="font-weight:800;font-size:76px;line-height:1.05;letter-spacing:-0.02em">Seven kinds of note.<br>Ten looks.<br>One blockquote.</div>
   </div>
   <div style="display:flex;align-items:center;gap:30px">
     <div style="font-family:'Mono',monospace;font-size:28px;background:#f4f4f7;border-radius:12px;padding:14px 22px">$ npm install remark-notes-plugin</div>
-    <div style="display:flex;gap:6px;flex:1">${['note', 'tip', 'important', 'warning', 'quote', 'bonus'].map((t) => `<i style="flex:1;height:10px;background:${hue[t]}"></i>`).join('')}</div>
+    <div style="display:flex;gap:6px;flex:1">${['note', 'tip', 'important', 'warning', 'caution', 'quote', 'bonus'].map((t) => `<i style="flex:1;height:10px;background:${hue[t]}"></i>`).join('')}</div>
   </div>
 </body>`;
 
