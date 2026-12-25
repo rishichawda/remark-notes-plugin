@@ -43,20 +43,7 @@ Every attribute value is restricted to what the plugin can write, so author-writ
 
 ## Your own types
 
-With the `types` option, build the schema from the same list, or the sanitizer removes their `data-remark-note` value:
-
-```javascript
-import remarkNotes, { createRemarkNotesSanitizeSchema } from 'remark-notes-plugin'
-
-const types = { success: {} }
-
-const processor = unified()
-  .use(remarkParse)
-  .use(remarkNotes, { types, injectStyles: false })
-  .use(remarkRehype)
-  .use(rehypeSanitize, createRemarkNotesSanitizeSchema({ types }))
-  .use(rehypeStringify)
-```
+With the `types` option, use `createRemarkNotesSanitizeSchema({ types })` instead. See [Custom types](../custom-types/#sanitizing).
 
 ## Next steps
 
