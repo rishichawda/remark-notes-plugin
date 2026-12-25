@@ -62,14 +62,6 @@ test('remark-notes: aliases are case-insensitive', async () => {
   assert.ok((await render('> [!CAUTION]\n> Body')).includes('remark-note-caution'))
 })
 
-for (const sign of ['-', '+']) {
-  test(`remark-notes: a fold sign (${sign}) after the marker leaves the blockquote untouched`, async () => {
-    const html = await render(`> [!tip]${sign} Title\n> Body`)
-
-    assert.ok(html.includes('<blockquote>'), 'should stay a plain blockquote')
-    assert.ok(!html.includes('remark-note'), 'should not be transformed')
-  })
-}
 
 for (const type of TYPES) {
   test(`remark-notes: ${type} icon uses the expected geometry on a 24 grid`, async () => {

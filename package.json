@@ -55,6 +55,7 @@
     "test:edge-cases": "node --loader ts-node/esm __tests__/edge-cases.ts",
     "test:types": "node --loader ts-node/esm __tests__/types.ts",
     "test:custom-types": "node --loader ts-node/esm __tests__/custom-types.ts",
+    "test:folding": "node --loader ts-node/esm __tests__/folding.ts",
     "test:titles": "node --loader ts-node/esm __tests__/titles.ts",
     "test:markup": "node --loader ts-node/esm __tests__/markup.ts",
     "test:sanitize": "node --loader ts-node/esm __tests__/sanitize.ts",
@@ -65,7 +66,7 @@
     "test:consumer": "node --loader ts-node/esm __tests__/consumer.ts",
     "test:package-deps": "node --loader ts-node/esm __tests__/package-deps.ts",
     "test:npm-readme": "node --loader ts-node/esm __tests__/npm-readme.ts",
-    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:custom-types && yarn test:markup && yarn test:sanitize && yarn test:icons && yarn test:looks && yarn test:browser && yarn test:dist-css && yarn test:consumer && yarn test:npm-readme",
+    "test:all": "yarn test && yarn test:styles && yarn test:custom-prefix && yarn test:validation && yarn test:edge-cases && yarn test:package-deps && yarn test:types && yarn test:titles && yarn test:custom-types && yarn test:folding && yarn test:markup && yarn test:sanitize && yarn test:icons && yarn test:looks && yarn test:browser && yarn test:dist-css && yarn test:consumer && yarn test:npm-readme",
     "generate:fixtures": "node --loader ts-node/esm __tests__/generate-fixtures.ts"
   },
   "keywords": [

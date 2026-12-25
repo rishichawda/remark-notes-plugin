@@ -62,3 +62,15 @@ export function takeTitle(paragraph: Paragraph, markerLength: number): PhrasingC
 function withoutEmptyText(nodes: PhrasingContent[]): PhrasingContent[] {
   return nodes.filter((node) => node.type !== 'text' || node.value !== '')
 }
+
+/**
+ * Replaces every link in a title with its text, raw `<a>` tags included
+ */
+export function withoutLinks(nodes: PhrasingContent[]): PhrasingContent[] {
+  return nodes.flatMap((node): PhrasingContent[] => {
+    if (node.type === 'link' || node.type === 'linkReference') return withoutLinks(node.children)
+    if (node.type === 'html' && /^<\/?a[\s/>]/i.test(node.value)) return []
+    if ('children' in node) return [{ ...node, children: withoutLinks(node.children as PhrasingContent[]) } as PhrasingContent]
+    return [node]
+  })
+}
