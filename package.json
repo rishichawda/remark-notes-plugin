@@ -76,7 +76,8 @@
     "callout",
     "admonition",
     "blockquote",
-    "astro"
+    "astro",
+    "withastro"
   ],
   "dependencies": {
     "@types/hast": "^3.0.4",

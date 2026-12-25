@@ -35,3 +35,7 @@ test('package: mdast types are available for the build', () => {
     '@types/mdast should be declared'
   )
 })
+
+test('package: the keywords the Astro integrations directory reads are present', () => {
+  assert.ok(pkg.keywords.includes('withastro'))
+})
