@@ -2,9 +2,10 @@ import { visit } from 'unist-util-visit'
 import type { Node, Parent } from 'unist'
 import type { Blockquote, PhrasingContent, Text } from 'mdast'
 import { createNoteStructure } from './node-structure.js'
-import { createIconMap } from './icons-hast.js'
-import { resolveNoteType } from './validation.js'
+import { createIcon, createIconMap, type ValidNoteType } from './icons-hast.js'
+import { resolveTypes } from './validation.js'
 import { takeTitle } from './title.js'
+import type { Element } from 'hast'
 import type { RemarkNotesOptions } from './types/options.js'
 
 /**
@@ -18,7 +19,12 @@ export function createRemarkNotes(styles: string | undefined) {
     const injectStyles = options.injectStyles ?? true
     const titles = options.titles ?? {}
     const variant = options.variant
-    const icons = options.icons === false ? undefined : createIconMap(options.icons)
+    const { custom, resolve } = resolveTypes(options.types)
+    const icons: Record<string, Element> | undefined = options.icons === false ? undefined : createIconMap(options.icons)
+    if (icons) {
+      // A custom type without its own icon takes the note icon
+      for (const [type, { icon }] of custom) icons[type] = icon ? createIcon(icon) : icons.note
+    }
 
     return (tree: Node) => {
       // Inject styles at the beginning of every document (once per document) if enabled.
@@ -61,7 +67,7 @@ export function createRemarkNotes(styles: string | undefined) {
         if (!match) return
 
         // Resolve aliases to the canonical type; skip transformation if unknown (graceful degradation)
-        const noteType = resolveNoteType(match[1])
+        const noteType = resolve(match[1])
         if (!noteType) return
 
         // Keep the same array: the walk goes on inside this blockquote, so a note written
@@ -75,9 +81,11 @@ export function createRemarkNotes(styles: string | undefined) {
         }
 
         // No inline title: use the configured default for the type, else the capitalized type name
+        const definition = custom.get(noteType)
+        const fallback = definition ? definition.title : titles[noteType as ValidNoteType]
         const title: PhrasingContent[] = titleNodes.length > 0
           ? titleNodes
-          : [{ type: 'text', value: titles[noteType] || noteType[0].toUpperCase() + noteType.slice(1) }]
+          : [{ type: 'text', value: fallback || noteType[0].toUpperCase() + noteType.slice(1) }]
 
         // Create the note structure using proper mdast nodes (with hast-converted SVG icons)
         const noteContainer = createNoteStructure({ noteType, title, children, classPrefix, variant, icon: icons?.[noteType] });

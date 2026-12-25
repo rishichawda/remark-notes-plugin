@@ -10,14 +10,13 @@
 import type { Node } from 'unist'
 import type { PhrasingContent } from 'mdast'
 import type { Element } from 'hast'
-import type { ValidNoteType } from './icons-hast.js'
 
 /**
  * What a note needs to be built
  */
 export interface NoteStructureInput {
-  /** Canonical note type (note, tip, important, warning, quote, bonus) */
-  noteType: ValidNoteType
+  /** Canonical note type: built-in or declared with `types` */
+  noteType: string
   /** Inline nodes shown as the note title */
   title: PhrasingContent[]
   /** Content nodes (markdown) to include in the note */
