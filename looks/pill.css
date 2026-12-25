@@ -26,6 +26,8 @@
     }
 
     :where([data-remark-note][data-variant="pill"] [data-remark-part="header"]) {
+      --_rn-mark: var(--_rn-pill-ink);
+
       display: inline-flex;
       align-items: center;
       gap: .4em;
@@ -37,7 +39,9 @@
     }
 
     :where([data-remark-note="warning"][data-variant="pill"] > [data-remark-part="header"]),
-    :where([data-remark-note="caution"][data-variant="pill"] > [data-remark-part="header"]) {
+    :where([data-remark-note="caution"][data-variant="pill"] > [data-remark-part="header"]),
+    :where([data-remark-note="warning"][data-variant="pill"] > details > [data-remark-part="header"]),
+    :where([data-remark-note="caution"][data-variant="pill"] > details > [data-remark-part="header"]) {
       background: var(--_rn-rule);
     }
 

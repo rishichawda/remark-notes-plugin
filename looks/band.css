@@ -38,6 +38,8 @@
     }
 
     :where([data-remark-note][data-variant="band"] [data-remark-part="header"]) {
+      --_rn-mark: var(--_rn-band-ink);
+
       align-items: center;
       gap: .533em;
       margin: 0;
@@ -47,8 +49,18 @@
     }
 
     :where([data-remark-note="warning"][data-variant="band"] > [data-remark-part="header"]),
-    :where([data-remark-note="caution"][data-variant="band"] > [data-remark-part="header"]) {
+    :where([data-remark-note="caution"][data-variant="band"] > [data-remark-part="header"]),
+    :where([data-remark-note="warning"][data-variant="band"] > details > [data-remark-part="header"]),
+    :where([data-remark-note="caution"][data-variant="band"] > details > [data-remark-part="header"]) {
       background: var(--_rn-rule);
+    }
+
+    :where([data-remark-note][data-variant="band"] > details:not([open]) > summary) {
+      border-bottom: 0;
+    }
+
+    :where([data-remark-note][data-variant="band"] > details > summary:focus-visible) {
+      outline-offset: -4px;
     }
 
     :where([data-remark-note][data-variant="band"] [data-remark-part="icon"]) {

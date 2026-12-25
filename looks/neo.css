@@ -37,7 +37,10 @@
     /* The label tilt is playful: urgent notes sit square. */
     :where([data-remark-note="important"][data-variant="neo"] > [data-remark-part="header"]),
     :where([data-remark-note="warning"][data-variant="neo"] > [data-remark-part="header"]),
-    :where([data-remark-note="caution"][data-variant="neo"] > [data-remark-part="header"]) {
+    :where([data-remark-note="caution"][data-variant="neo"] > [data-remark-part="header"]),
+    :where([data-remark-note="important"][data-variant="neo"] > details > [data-remark-part="header"]),
+    :where([data-remark-note="warning"][data-variant="neo"] > details > [data-remark-part="header"]),
+    :where([data-remark-note="caution"][data-variant="neo"] > details > [data-remark-part="header"]) {
       transform: none;
     }
 
@@ -51,6 +54,8 @@
     }
 
     :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
+      --_rn-mark: var(--_rn-on-rule);
+
       display: inline-flex;
       align-items: center;
       gap: .4em;
@@ -97,6 +102,8 @@
       }
 
       :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
+        --_rn-mark: CanvasText;
+
         border-color: CanvasText;
         background: Canvas;
       }
@@ -114,6 +121,8 @@
       }
 
       :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
+        --_rn-mark: var(--_rn-text);
+
         background: none;
       }
 

@@ -5,7 +5,7 @@ import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import rehypeStringify from 'rehype-stringify'
 import postcss from 'postcss'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import remarkNotes from '../index.js'
 import { styles } from '../lib/styles.js'
 
@@ -314,4 +314,28 @@ test('remark-notes: a type with no rules of its own gets the quote palette and t
 test('remark-notes: eyebrow draws a caution watermark from the octagon icon', () => {
   const eyebrow = readFileSync(new URL('../looks/eyebrow.css', import.meta.url), 'utf8')
   assert.match(eyebrow, /data-remark-note="caution"\]\[data-variant="eyebrow"\]\)::after \{[^}]*M8\.3%202\.8h7\.4/)
+})
+
+const sheets = ['styles.css', ...readdirSync(new URL('../looks', import.meta.url)).map((f) => `looks/${f}`)]
+const sheet = (name: string) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8')
+
+test('folding styles: every rule for a note\'s own header also reaches a folding note\'s header', () => {
+  const child = / > \[data-remark-part="header"\]/
+  for (const name of sheets) {
+    postcss.parse(sheet(name)).walkRules((rule) => {
+      const direct = rule.selectors.filter((s) => child.test(s) && !s.includes('details'))
+      if (direct.length === 0) return
+      assert.equal(rule.selectors.length, direct.length * 2, `${name}: ${rule.selector}`)
+      assert.equal(rule.selectors.filter((s) => s.includes(' > details > [data-remark-part="header"]')).length, direct.length, name)
+    })
+  }
+})
+
+test('folding styles: summary draws a chevron that turns, and a focus ring', () => {
+  const css = sheet('styles.css')
+  assert.ok(css.includes('summary)::-webkit-details-marker'))
+  assert.match(css, /summary\)::after \{[^}]*content: "";[^}]*margin-inline-start: auto;/)
+  assert.match(css, /details\[open\] > summary\)::after \{[^}]*rotate\(45deg\)/)
+  assert.match(css, /summary:focus-visible\) \{[^}]*outline: 2px solid/)
+  assert.match(css, /prefers-reduced-motion: no-preference/)
 })

@@ -171,6 +171,49 @@
       margin-block: 0 0.267em;
     }
 
+    /* Folding: the header is a <summary>, with a chevron at its end that turns when open. */
+    :where([data-remark-note] > details > summary) {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    :where([data-remark-note] > details > summary)::-webkit-details-marker {
+      display: none;
+    }
+
+    :where([data-remark-note] > details > summary)::after {
+      content: "";
+      box-sizing: border-box;
+      flex: none;
+      width: 0.5em;
+      height: 0.5em;
+      margin-inline-start: auto;
+      margin-inline-end: 0.15em;
+      align-self: center;
+      border-right: 2px solid var(--_rn-mark, var(--_rn-text));
+      border-bottom: 2px solid var(--_rn-mark, var(--_rn-text));
+      transform: rotate(-45deg);
+    }
+
+    :where([data-remark-note]:dir(rtl) > details > summary)::after {
+      transform: rotate(135deg);
+    }
+
+    :where([data-remark-note] > details[open] > summary)::after {
+      transform: rotate(45deg);
+    }
+
+    :where([data-remark-note] > details > summary:focus-visible) {
+      outline: 2px solid var(--_rn-mark, var(--_rn-text));
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :where([data-remark-note] > details > summary)::after {
+        transition: transform 0.15s;
+      }
+    }
+
     :where([data-remark-note] [data-remark-part="icon"]) {
       display: flex;
       align-items: center;
@@ -244,13 +287,15 @@
     }
 
     /* The quote icon is two solid quotation marks, drawn by the fill, not an outline. */
-    :where([data-remark-note="quote"] > [data-remark-part="header"] > [data-remark-part="icon"] svg path) {
+    :where([data-remark-note="quote"] > [data-remark-part="header"] > [data-remark-part="icon"] svg path),
+    :where([data-remark-note="quote"] > details > [data-remark-part="header"] > [data-remark-part="icon"] svg path) {
       fill: currentColor;
       stroke-width: 0.6;
     }
 
     /* Looks that set the title in the note color mute it for quote, so it reads as a speaker, not a label. */
-    :where([data-remark-note="quote"]:is([data-variant="tint"], [data-variant="marginalia"], [data-variant="layered"], [data-variant="gradient"], [data-variant="glass"], [data-variant="eyebrow"]) > [data-remark-part="header"] > [data-remark-part="title"]) {
+    :where([data-remark-note="quote"]:is([data-variant="tint"], [data-variant="marginalia"], [data-variant="layered"], [data-variant="gradient"], [data-variant="glass"], [data-variant="eyebrow"]) > [data-remark-part="header"] > [data-remark-part="title"]),
+    :where([data-remark-note="quote"]:is([data-variant="tint"], [data-variant="marginalia"], [data-variant="layered"], [data-variant="gradient"], [data-variant="glass"], [data-variant="eyebrow"]) > details > [data-remark-part="header"] > [data-remark-part="title"]) {
       color: color-mix(in oklab, var(--_rn-ink) 70%, transparent);
       font-weight: 500;
     }
@@ -258,6 +303,11 @@
 
   /* Modes come last so no look can override them. */
   @layer modes {
+    /* A closed note is only its header, whatever space a look puts under it. */
+    :where([data-remark-note] > details:not([open]) > summary) {
+      margin-block-end: 0;
+    }
+
     /* Forced colors: keep the border and use system colors. */
     @media (forced-colors: active) {
       :where([data-remark-note]) {
@@ -267,6 +317,14 @@
 
         border-color: CanvasText;
         background: Canvas;
+      }
+    }
+
+    /* Print shows what a closed note holds, where the browser can style the hidden part. */
+    @media print {
+      :where([data-remark-note] > details)::details-content {
+        display: block;
+        content-visibility: visible;
       }
     }
 
