@@ -31,8 +31,8 @@ test('remark-notes: empty note block (only marker)', async () => {
   // Should have the note structure
   assert.ok(output.includes('remark-note-header'), 
     'Empty note should have header')
-  assert.ok(output.includes('remark-note-content'), 
-    'Empty note should have content container')
+  assert.ok(!output.includes('class="remark-note-content"'), 
+    'Empty note should have no content container')
 })
 
 test('remark-notes: note with only marker and whitespace', async () => {

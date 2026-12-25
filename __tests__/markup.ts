@@ -85,3 +85,12 @@ test('remark-notes: every mdast node the plugin writes has a children array, so 
 
   assert.deepEqual(missing, [], 'paragraph nodes without children')
 })
+
+test('remark-notes: a note with no body has no content element', async () => {
+  for (const markdown of ['> [!note]', '> [!tip] Only a title']) {
+    assert.ok(!(await render(markdown)).includes('data-remark-part="content"'), markdown)
+  }
+  const referenced = await render('> [!note]\n>\n> [d]: https://example.com\n\n[link][d]')
+  assert.ok(!referenced.includes('data-remark-part="content"'))
+  assert.ok(referenced.includes('href="https://example.com"'), 'a definition inside the note still resolves')
+})
