@@ -117,6 +117,7 @@ const PALETTE = {
   tip: { light: ['#499442', '#2f6e2a'], dark: ['#87d47f', '#aaeca2'] },
   important: { light: ['#a25ec2', '#7b3d97'], dark: ['#dfa1fe', '#ecc8ff'] },
   warning: { light: ['#cf7e00', '#854f02'], dark: ['#ffb15e', '#ffcd9b'] },
+  caution: { light: ['#d1433f', '#b02a27'], dark: ['#ff8f89', '#ffc4c0'] },
   quote: { light: ['#7c7f92', '#5a5c6f'], dark: ['#adafc4', '#d3d6ec'] },
   bonus: { light: ['#209385', '#046d61'], dark: ['#6bd3c2', '#96eadc'] }
 }
@@ -165,6 +166,7 @@ test('remark-notes: the tint percentages grow with severity', () => {
   assert.deepEqual(tokens('tip'), ['22%', '8%'])
   assert.deepEqual(tokens('important'), ['30%', '10%'])
   assert.deepEqual(tokens('warning'), ['48%', '12%'])
+  assert.deepEqual(tokens('caution'), ['48%', '12%'])
 })
 
 test('remark-notes: --rn-rule and --rn-text are host inputs the stylesheet never declares', () => {
@@ -232,7 +234,7 @@ test('remark-notes: surface, ink and on-rule are host inputs with a scheme defau
 test('remark-notes: every type defines the ink for solid fills in both schemes', () => {
   const INK = {
     note: ['#0b0b0d', '#0b0b0d'], tip: ['#0b0b0d', '#0b0b0d'], important: ['#0b0b0d', '#0b0b0d'],
-    warning: ['#0b0b0d', '#0b0b0d'], quote: ['#0b0b0d', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
+    warning: ['#0b0b0d', '#0b0b0d'], quote: ['#0b0b0d', '#0b0b0d'], caution: ['#ffffff', '#0b0b0d'], bonus: ['#0b0b0d', '#0b0b0d']
   }
   for (const [type, [light, dark]] of Object.entries(INK)) {
     const rule = rulesIn(root).find((r) => r.selector === `:where([data-remark-note="${type}"])`)!
@@ -307,4 +309,9 @@ test('remark-notes: a type with no rules of its own gets the quote palette and t
   const watermark = declsOf('looks/eyebrow.css', ':where([data-remark-note][data-variant="eyebrow"])::after')
   const note = declsOf('looks/eyebrow.css', ':where([data-remark-note="note"][data-variant="eyebrow"])::after')
   assert.equal(watermark.get('mask-image'), note.get('mask-image'))
+})
+
+test('remark-notes: eyebrow draws a caution watermark from the octagon icon', () => {
+  const eyebrow = readFileSync(new URL('../looks/eyebrow.css', import.meta.url), 'utf8')
+  assert.match(eyebrow, /data-remark-note="caution"\]\[data-variant="eyebrow"\]\)::after \{[^}]*M8\.3%202\.8h7\.4/)
 })

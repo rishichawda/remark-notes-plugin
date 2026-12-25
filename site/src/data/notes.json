@@ -2,14 +2,18 @@
   {
     "type": "note",
     "title": "Note",
-    "aliases": ["info"],
+    "aliases": [
+      "info"
+    ],
     "whenToUse": "General information the reader should know.",
     "defaultTitle": "Note"
   },
   {
     "type": "tip",
     "title": "Tip",
-    "aliases": ["hint"],
+    "aliases": [
+      "hint"
+    ],
     "whenToUse": "Suggestions and best practices.",
     "defaultTitle": "Tip"
   },
@@ -23,14 +27,27 @@
   {
     "type": "warning",
     "title": "Warning",
-    "aliases": ["caution", "attention", "danger", "error"],
+    "aliases": [
+      "attention",
+      "danger",
+      "error"
+    ],
     "whenToUse": "Risks and breaking behavior.",
     "defaultTitle": "Warning"
   },
   {
+    "type": "caution",
+    "title": "Caution",
+    "aliases": [],
+    "whenToUse": "Actions that can cause damage or cannot be undone.",
+    "defaultTitle": "Caution"
+  },
+  {
     "type": "quote",
     "title": "Quote",
-    "aliases": ["cite"],
+    "aliases": [
+      "cite"
+    ],
     "whenToUse": "Quotations and references.",
     "defaultTitle": "Quote"
   },

@@ -65,6 +65,10 @@
       mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203.5%2021.2%2019.5H2.8L12%203.5Z%27%2F%3E%3Cpath%20d%3D%27M12%209.8v3.6M12%2016.4h.01%27%2F%3E%3C%2Fsvg%3E");
     }
 
+    :where([data-remark-note="caution"][data-variant="eyebrow"])::after {
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8.3%202.8h7.4l5.5%205.5v7.4l-5.5%205.5H8.3l-5.5-5.5V8.3Z%27%2F%3E%3Cpath%20d%3D%27M12%207.6v5M12%2016.2h.01%27%2F%3E%3C%2Fsvg%3E");
+    }
+
     :where([data-remark-note="quote"][data-variant="eyebrow"])::after {
       mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2013c0-3.4%201.9-5.8%205.3-6.6l.7%201.7c-1.8.6-2.7%201.7-2.8%203.3H9.4V17H3v-4ZM14%2013c0-3.4%201.9-5.8%205.3-6.6l.7%201.7c-1.8.6-2.7%201.7-2.8%203.3H20.4V17H14v-4Z%27%2F%3E%3C%2Fsvg%3E");
     }

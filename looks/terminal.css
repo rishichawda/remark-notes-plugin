@@ -24,7 +24,8 @@
       border: 1px solid var(--_rn-rule);
     }
 
-    :where([data-remark-note="warning"][data-variant="terminal"]) {
+    :where([data-remark-note="warning"][data-variant="terminal"]),
+    :where([data-remark-note="caution"][data-variant="terminal"]) {
       border: 4px double var(--_rn-rule);
     }
 

@@ -31,7 +31,8 @@
         inset 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.07));
     }
 
-    :where([data-remark-note="warning"][data-variant="layered"]) {
+    :where([data-remark-note="warning"][data-variant="layered"]),
+    :where([data-remark-note="caution"][data-variant="layered"]) {
       border-color: light-dark(
         color-mix(in oklab, var(--_rn-rule) 40%, transparent),
         color-mix(in oklab, var(--_rn-rule) 48%, transparent)

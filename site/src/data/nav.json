@@ -102,6 +102,10 @@
         "label": "Warning"
       },
       {
+        "slug": "notes/caution",
+        "label": "Caution"
+      },
+      {
         "slug": "notes/quote",
         "label": "Quote"
       },

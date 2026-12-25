@@ -30,7 +30,6 @@ export function isValidNoteType(type: string): type is ValidNoteType {
 export const NOTE_ALIASES: Record<string, ValidNoteType> = {
   info: 'note',
   hint: 'tip',
-  caution: 'warning',
   attention: 'warning',
   danger: 'warning',
   error: 'warning',

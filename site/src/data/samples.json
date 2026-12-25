@@ -11,6 +11,10 @@
     "title": "Order does not matter",
     "body": "Looks live in a cascade layer, so either import order gives the same result."
   },
+  "caution": {
+    "title": "Cannot be undone",
+    "body": "Deleting a release removes its files for every reader."
+  },
   "warning": {
     "title": "Breaking in 3.0",
     "body": "Notes now render as `<aside>` instead of `<blockquote>`."

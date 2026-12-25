@@ -109,3 +109,7 @@ test('custom types: part names and wrong shapes throw with the plugin name', () 
     )
   }
 })
+
+test('custom types: caution is built in, so declaring it throws', () => {
+  assert.throws(() => remarkNotes({ types: { caution: {} } }), /already taken/)
+})

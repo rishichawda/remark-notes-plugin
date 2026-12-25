@@ -41,7 +41,7 @@ test('remark-notes: the note is an aside with role="note"', async () => {
 })
 
 test('remark-notes: the aside carries the canonical type in data-remark-note', async () => {
-  const html = await render('> [!caution]\n> Body')
+  const html = await render('> [!danger]\n> Body')
 
   assert.equal(firstElement(html, 'aside').properties.dataRemarkNote, 'warning')
 })

@@ -112,6 +112,17 @@
       --rn-bg-mix: 12%;
     }
 
+    :where([data-remark-note="caution"]) {
+      --rn-light-rule: #d1433f;
+      --rn-light-text: #b02a27;
+      --rn-light-on-rule: #ffffff;
+      --rn-dark-rule: #ff8f89;
+      --rn-dark-text: #ffc4c0;
+      --rn-dark-on-rule: #0b0b0d;
+      --rn-border-mix: 48%;
+      --rn-bg-mix: 12%;
+    }
+
     :where([data-remark-note="quote"]) {
       --rn-light-rule: #7c7f92;
       --rn-light-text: #5a5c6f;
@@ -227,7 +238,8 @@
       --rn-icon-sw: 1.95;
     }
 
-    :where([data-remark-note="warning"]) {
+    :where([data-remark-note="warning"]),
+    :where([data-remark-note="caution"]) {
       --rn-icon-sw: 2.2;
     }
 

@@ -38,7 +38,7 @@ test('snippets: importLine names the look file, and tint has none', () => {
   assert.equal(importLine('tint'), null);
 });
 
-test('look page: each look has its own page with the six notes in that look, its usage and its facts', async () => {
+test('look page: each look has its own page with the seven notes in that look, its usage and its facts', async () => {
   const { lookModes, lookTokens, readLookCss } = await import('../src/lib/look-facts.mjs');
   assert.equal(looks.length, 10);
   for (const look of looks) {
@@ -72,8 +72,8 @@ test('guide: Choosing a look compares all ten looks and links each look page', (
   assert.ok(textOf(html).includes('Reduced transparency'), 'modes table');
 });
 
-test('note page: each of the six types has a built page with aliases and default title', () => {
-  assert.equal(notes.length, 6);
+test('note page: each of the seven types has a built page with aliases and default title', () => {
+  assert.equal(notes.length, 7);
   for (const note of notes) {
     const html = builtPage('notes', note.type);
     const text = textOf(html);
