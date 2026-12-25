@@ -17,7 +17,7 @@ The plugin leaves a blockquote alone when its marker does not match. Check these
 3. The marker is not directly followed by `-` or `+`. `> [!tip]-` is reserved for folding, so the plugin leaves it as a blockquote.
 4. `remarkNotes` runs after `remarkParse` and before `remarkRehype`. See [Node and unified](../../frameworks/node/).
 
-An unknown type such as `> [!danger-zone]` is ignored without a warning. To add a type, declare it with the [`types` option](../titles-and-icons/#your-own-types).
+An unknown type such as `> [!danger-zone]` is ignored without a warning. To add a type, declare it with the [`types` option](../custom-types/).
 
 ## The note has no styles
 
