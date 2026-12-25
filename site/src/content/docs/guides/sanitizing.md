@@ -30,7 +30,7 @@ Then load `remark-notes-plugin/styles.css` (and a look, if you use one) through 
 `remarkNotesSanitizeSchema` extends the `hast-util-sanitize` default schema with exactly what the plugin writes:
 
 - The tags `aside`, `svg` and `path`.
-- On `aside`: `className`, `role="note"`, `data-remark-note` (the six types and yours) and `data-variant` (the ten looks).
+- On `aside`: `className`, `role="note"`, `data-remark-note` (the six types) and `data-variant` (the ten looks).
 - On `div` and `span`: `className` and `data-remark-part` (`header`, `icon`, `title`, `content`).
 - On `svg`: `viewBox="0 0 24 24"`, `aria-hidden="true"` and `focusable="false"`. On `path`: `d`, limited to path-data characters.
 

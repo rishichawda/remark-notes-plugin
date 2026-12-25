@@ -44,7 +44,9 @@ unified().use(remarkNotes, {
 })
 ```
 
-A name or alias uses letters, digits and `_`, in any case. One that is already taken stops the plugin with an error. Without a `title` the note shows the capitalized name, and without an `icon` it uses the `note` icon. A custom type is gray until you [give it colors](../theming/#colors-for-your-own-types). An undeclared marker stays a plain blockquote.
+A name or alias uses letters, digits and `_`, in any case. One that is already taken, or is `header`, `icon`, `title` or `content`, stops the plugin with an error.
+
+Set the title and icon of a custom type here: the `titles` and `icons` options cover only the built-in types. Without a `title` the note shows the capitalized name, and without an `icon` it uses the `note` icon. A custom type is gray until you [give it colors](../theming/#colors-for-your-own-types). An undeclared marker stays a plain blockquote.
 
 ## Replace icons
 
