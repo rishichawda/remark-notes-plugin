@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: What remark notes does, the six note types, and where to go next.
+description: What remark notes does, the seven note types, and where to go next.
 head:
   - tag: title
     content: remark notes, styled note callouts from markdown blockquotes
@@ -24,7 +24,8 @@ The plugin writes an `<aside role="note">` with a header (icon and title) and a 
 
 ## What you get
 
-- Six note types: `note`, `tip`, `important`, `warning`, `quote` and `bonus`, with aliases such as `info`, `hint` and `danger`, plus [types of your own](../../guides/custom-types/).
+- Seven note types: `note`, `tip`, `important`, `warning`, `caution`, `quote` and `bonus`, with aliases such as `info`, `hint` and `danger`, plus [types of your own](../../guides/custom-types/).
+- [Folding notes](../../guides/folding/) with `[!tip]-` or `[!tip]+`, with no script.
 - An inline title: the text after the marker on the same line.
 - Ten looks, set with the `variant` option. See [Choosing a look](../../guides/choosing-a-look/).
 - Light and dark colors that follow the OS preference or your site's theme hook.

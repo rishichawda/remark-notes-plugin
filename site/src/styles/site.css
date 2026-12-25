@@ -48,6 +48,7 @@
   --h-tip: var(--site-tip-rule);
   --h-important: var(--site-important-rule);
   --h-warning: var(--site-warning-rule);
+  --h-caution: var(--site-caution-rule);
   --h-quote: var(--site-quote-rule);
   --h-bonus: var(--site-bonus-rule);
   /* The package's looks read these two for their fills and the neo border. */
@@ -301,6 +302,7 @@ body {
 .six6 i:nth-child(4) { background: var(--h-warning); }
 .six6 i:nth-child(5) { background: var(--h-quote); }
 .six6 i:nth-child(6) { background: var(--h-bonus); }
+.six6 i:nth-child(7) { background: var(--h-caution); }
 .kicker {
   display: inline-block;
   font: 500 13px var(--font-mono);

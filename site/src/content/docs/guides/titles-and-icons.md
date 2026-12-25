@@ -21,7 +21,7 @@ The title can contain inline markdown such as `**bold**`, code and links. The re
 
 ## Default titles
 
-A note with no inline title shows the canonical type name, capitalized. An alias shows the name of the type it resolves to, so `[!caution]` shows `Warning`. Use `titles` to change the defaults, for example to translate them:
+A note with no inline title shows the canonical type name, capitalized. An alias shows the name of the type it resolves to, so `[!danger]` shows `Warning`. Use `titles` to change the defaults, for example to translate them:
 
 ```javascript
 unified().use(remarkNotes, {
@@ -33,7 +33,7 @@ Types you leave out keep the capitalized type name. Aliases use the title of the
 
 ## Your own types
 
-The `types` option adds markers beyond the six built-in ones, each with its own title and icon. See [Custom types](../custom-types/).
+The `types` option adds markers beyond the seven built-in ones, each with its own title and icon. See [Custom types](../custom-types/).
 
 ## Replace icons
 

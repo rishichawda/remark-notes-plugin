@@ -11,6 +11,8 @@ A note is an `<aside role="note">`. A plain `<aside>` is a `complementary` landm
 
 The icon is an `<svg>` with `aria-hidden="true"` and `focusable="false"`, so assistive technology skips it.
 
+A [folding note](../folding/) uses the native `<details>` element, so it works from the keyboard and reports its open state without script.
+
 ## Contrast
 
 For the default look, on a white page in light mode and a `#1b1b1f` page in dark mode, with each type's tint (6 to 12% of the rule color) over the page:

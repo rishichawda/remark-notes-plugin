@@ -32,7 +32,7 @@ The shipped CSS selects these attributes and never class names, so `classPrefix`
 
 | Attribute | On | Value |
 |---|---|---|
-| `data-remark-note` | the `<aside>` | The canonical type: `note`, `tip`, `important`, `warning`, `quote` or `bonus`, or a type declared with `types`. |
+| `data-remark-note` | the `<aside>` | The canonical type: `note`, `tip`, `important`, `warning`, `caution`, `quote` or `bonus`, or a type declared with `types`. |
 | `data-variant` | the `<aside>` | The look name. Written only when the `variant` option is set. |
 | `data-remark-part` | the four children | See the parts below. |
 
@@ -40,7 +40,7 @@ The shipped CSS selects these attributes and never class names, so `classPrefix`
 
 | Value | Element | Holds |
 |---|---|---|
-| `header` | `<div>` | The icon and the title. |
+| `header` | `<div>`, or `<summary>` in a folding note | The icon and the title. |
 | `icon` | `<span>` | The icon `<svg>`. Absent when `icons` is `false`. |
 | `title` | `<span>` | The title, which may contain inline markup. |
 | `content` | `<div>` | The body blocks of the note. |

@@ -32,7 +32,7 @@ unified().use(remarkNotes, {
 ## Types
 
 ```typescript
-type ValidNoteType = 'note' | 'tip' | 'important' | 'warning' | 'quote' | 'bonus'
+type ValidNoteType = 'note' | 'tip' | 'important' | 'warning' | 'caution' | 'quote' | 'bonus'
 
 interface CustomNoteType {
   title?: string
@@ -51,7 +51,7 @@ Markers are case-insensitive. These aliases resolve to a canonical type, and the
 |---|---|
 | `info` | `note` |
 | `hint` | `tip` |
-| `caution`, `attention`, `danger`, `error` | `warning` |
+| `attention`, `danger`, `error` | `warning` |
 | `cite` | `quote` |
 
 ## Exports
