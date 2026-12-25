@@ -60,6 +60,7 @@
     }
 
     :where([data-remark-note][data-variant="band"] > details > summary:focus-visible) {
+      outline-color: var(--_rn-mark, var(--_rn-text));
       outline-offset: -4px;
     }
 

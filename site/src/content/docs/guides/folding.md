@@ -13,6 +13,9 @@ Add a sign right after the marker to let readers open and close a note. `-` star
 > Deleting a release removes its files.
 ```
 
+> [!tip]- Try it
+> This note is closed until you open it.
+
 ## Rules
 
 - A title can follow the sign. Without one, the header shows the default title.

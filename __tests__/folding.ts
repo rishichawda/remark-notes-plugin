@@ -8,6 +8,7 @@ import rehypeStringify from 'rehype-stringify'
 import rehypeSanitize from 'rehype-sanitize'
 import remarkNotes, { createRemarkNotesSanitizeSchema } from '../index.js'
 import type { RemarkNotesOptions } from '../index.js'
+import { takeControls, rendersSomething } from '../lib/title.js'
 
 async function render(markdown: string, options: RemarkNotesOptions = {}, sanitize = false): Promise<string> {
   const processor = unified()
@@ -83,4 +84,32 @@ test('folding: the sanitize schema keeps details, summary and open, with classPr
   assert.ok(html.includes('<details open>'))
   assert.ok(html.includes('<summary class="docs-remark-note-header" data-remark-part="header">'))
   assert.ok(html.includes('data-remark-note="done"'))
+})
+
+test('folding: a footnote in a foldable title is taken out of the title, not dropped', () => {
+  const ref = { type: 'footnoteReference', identifier: '1' }
+  const { title, footnotes } = takeControls([{ type: 'text', value: 'T' }, ref] as never)
+
+  assert.deepEqual(title, [{ type: 'text', value: 'T' }])
+  assert.deepEqual(footnotes, [ref])
+})
+
+test('folding: raw and MDX controls in a foldable title are flattened', async () => {
+  const html = await render('> [!tip]- <button>Go</button> <input> <label>Name</label>\n> Body')
+  const summary = html.slice(html.indexOf('<summary'), html.indexOf('</summary>'))
+  assert.ok(!/<(button|input|label)\b/.test(summary), summary)
+  assert.ok(summary.includes('Go') && summary.includes('Name'))
+
+  const jsx = { type: 'mdxJsxTextElement', name: 'a', attributes: [], children: [{ type: 'text', value: 'docs' }] }
+  assert.deepEqual(takeControls([jsx as never]).title, [{ type: 'text', value: 'docs' }])
+})
+
+test('folding: a body that renders nothing gives no details', async () => {
+  for (const body of ['[d]: https://example.com', '<!-- hidden -->']) {
+    const html = await render(`> [!tip]- T\n>\n> ${body}`)
+    assert.ok(!html.includes('<details'), body)
+  }
+  for (const node of [{ type: 'footnoteDefinition' }, { type: 'mdxFlowExpression', value: '/* hidden */' }]) {
+    assert.ok(!rendersSomething(node as never), node.type)
+  }
 })

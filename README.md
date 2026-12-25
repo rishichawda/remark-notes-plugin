@@ -17,7 +17,7 @@ Turn markdown blockquotes into note callouts. Seven types plus your own, folding
 > Import one extra stylesheet next to the core file and set `variant`.
 ```
 
-<a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only" alt="Six notes rendered by the plugin: note, tip, important, warning, quote and bonus, each with a title, an icon and a tinted background." width="720"></a><a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only" alt="Six notes rendered by the plugin: note, tip, important, warning, quote and bonus, each with a title, an icon and a tinted background." width="720"></a>
+<a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-dark.png#gh-dark-mode-only" alt="Seven notes rendered by the plugin: note, tip, important, warning, caution, quote and bonus, each with a title, an icon and a tinted background." width="720"></a><a href="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only"><img src="https://rishichawda.github.io/remark-notes-plugin/readme-notes-light.png#gh-light-mode-only" alt="Seven notes rendered by the plugin: note, tip, important, warning, caution, quote and bonus, each with a title, an icon and a tinted background." width="720"></a>
 
 ## What is this?
 

@@ -39,7 +39,7 @@ Notes now take the text size of the page. Before 3.2 each look had its own pixel
 
 ## Upgrading to 4.0
 
-- `[!caution]` is its own red type. Before 4.0 it was an alias of `warning`. Write `[!warning]` where you want the old look, and add `caution` to any CSS or `titles` entry that expected it.
+- `[!caution]` is its own red type. Before 4.0 it was an alias of `warning`. Its `data-remark-note` value, class name and default title change from `warning` to `caution`. Write `[!warning]` where you want the old look, and add `caution` to any CSS or `titles` entry that expected it.
 - A `-` or `+` after the marker now [folds](../../guides/folding/) the note. In 3.x the blockquote stayed as written.
 - A `types` entry named `caution` now throws, because the name is taken. Rename or remove it.
 

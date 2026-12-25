@@ -204,7 +204,8 @@
     }
 
     :where([data-remark-note] > details > summary:focus-visible) {
-      outline: 2px solid var(--_rn-mark, var(--_rn-text));
+      /* Drawn outside the header, on the note's own ground, so never in a label's ink */
+      outline: 2px solid var(--_rn-text);
       outline-offset: 2px;
     }
 
@@ -325,6 +326,10 @@
       :where([data-remark-note] > details)::details-content {
         display: block;
         content-visibility: visible;
+      }
+
+      :where([data-remark-note] > details > summary)::after {
+        transform: rotate(45deg);
       }
     }
 

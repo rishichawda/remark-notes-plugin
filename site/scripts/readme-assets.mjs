@@ -1,4 +1,4 @@
-// Renders the README's two example images, each light and dark, from the real plugin: the six
+// Renders the README's two example images, each light and dark, from the real plugin: the seven
 // notes in src/data/samples.json (public/readme-notes-*.png) and the ten looks in
 // src/data/looks.json (public/readme-looks-*.png). The notes go through remark-notes-plugin and
 // the built stylesheets (../dist, so run `yarn build` at the repository root first), and
@@ -39,7 +39,7 @@ async function render(markdown, options = {}) {
 
 const notes = await render(Object.keys(samples).map(noteMarkdown).join('\n\n'));
 
-// Ten tiles, one per look, cycling through the six types. Each look is labeled with its name.
+// Ten tiles, one per look, cycling through the seven types. Each look is labeled with its name.
 const types = Object.keys(samples);
 const tiles = await Promise.all(
   looks.map(async (look, i) => {
