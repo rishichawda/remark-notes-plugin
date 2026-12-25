@@ -74,10 +74,10 @@ export function createRemarkNotes(styles: string | undefined) {
           children.shift()
         }
 
-        // No inline title: use the configured default for the type, else the type name
+        // No inline title: use the configured default for the type, else the capitalized type name
         const title: PhrasingContent[] = titleNodes.length > 0
           ? titleNodes
-          : [{ type: 'text', value: titles[noteType] || noteType }]
+          : [{ type: 'text', value: titles[noteType] || noteType[0].toUpperCase() + noteType.slice(1) }]
 
         // Create the note structure using proper mdast nodes (with hast-converted SVG icons)
         const noteContainer = createNoteStructure({ noteType, title, children, classPrefix, variant, icon: icons?.[noteType] });
