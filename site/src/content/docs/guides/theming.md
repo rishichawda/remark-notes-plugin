@@ -83,6 +83,21 @@ Inside `remark-notes` the sublayers run `core`, `looks`, `types`, `modes`, so a 
 
 If another layered stylesheet sits ahead of yours, declare the layer order yourself: `@layer base, remark-notes, overrides;`.
 
+## Colors for your own types
+
+A type declared with `types` starts gray. Set its palette on the note:
+
+```css
+[data-remark-note="success"] {
+  --rn-light-rule: #1a7f37;
+  --rn-light-text: #116329;
+  --rn-dark-rule: #3fb950;
+  --rn-dark-text: #7ee787;
+}
+```
+
+The `eyebrow` watermark of a custom type is the `note` icon, whatever icon you gave it.
+
 ## Tailwind CSS
 
 With Tailwind CSS v4, import the note styles after Tailwind, and set `injectStyles: false` so the file is included once:
