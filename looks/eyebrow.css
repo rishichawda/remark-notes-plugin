@@ -31,6 +31,8 @@
 
     /* The watermark is the icon outline as a mask, filled with the rule color so it follows the scheme. */
     :where([data-remark-note][data-variant="eyebrow"])::after {
+      /* A type with no watermark of its own shows the note one. */
+      mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%202.5h7.5l5%205V19a2.5%202.5%200%200%201-2.5%202.5H7A2.5%202.5%200%200%201%204.5%2019V5A2.5%202.5%200%200%201%207%202.5Z%27%2F%3E%3Cpath%20d%3D%27M14.5%202.5v3.5a1.5%201.5%200%200%200%201.5%201.5h3.5M8.5%2012.5h7M8.5%2016.5h4%27%2F%3E%3C%2Fsvg%3E");
       content: "" / "";
       position: absolute;
       inset-inline-end: -.364em;

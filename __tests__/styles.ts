@@ -5,6 +5,7 @@ import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import rehypeStringify from 'rehype-stringify'
 import postcss from 'postcss'
+import { readFileSync } from 'node:fs'
 import remarkNotes from '../index.js'
 import { styles } from '../lib/styles.js'
 
@@ -284,4 +285,26 @@ test('remark-notes: sizing: body headings are capped', () => {
   const heading = (tags: string) => sizingRules().find((r) => r.selector === `:where([data-remark-note] [data-remark-part="content"] :is(${tags}))`)
   assert.equal(valueOf(heading('h1, h2')!, 'font-size'), '1.125em')
   assert.equal(valueOf(heading('h3, h4, h5, h6')!, 'font-size'), '1em')
+})
+
+test('remark-notes: a type with no rules of its own gets the quote palette and the note watermark', async () => {
+  const declsOf = (file: string, selector: string) => {
+    const found = new Map<string, string>()
+    postcss.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')).walkRules((rule) => {
+      if (rule.selector === selector) rule.walkDecls((d) => { found.set(d.prop, d.value) })
+    })
+    return found
+  }
+  const base = declsOf('styles.css', ':where([data-remark-note])')
+  const quote = declsOf('styles.css', ':where([data-remark-note="quote"])')
+  for (const mode of ['light', 'dark']) {
+    for (const part of ['rule', 'text', 'on-rule']) {
+      const token = `--rn-${mode}-${part}`
+      assert.ok(quote.get(token), token)
+      assert.equal(base.get(token), quote.get(token), token)
+    }
+  }
+  const watermark = declsOf('looks/eyebrow.css', ':where([data-remark-note][data-variant="eyebrow"])::after')
+  const note = declsOf('looks/eyebrow.css', ':where([data-remark-note="note"][data-variant="eyebrow"])::after')
+  assert.equal(watermark.get('mask-image'), note.get('mask-image'))
 })
