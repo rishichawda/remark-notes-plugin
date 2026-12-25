@@ -83,6 +83,26 @@ Inside `remark-notes` the sublayers run `core`, `looks`, `types`, `modes`, so a 
 
 If another layered stylesheet sits ahead of yours, declare the layer order yourself: `@layer base, remark-notes, overrides;`.
 
+## Tailwind CSS
+
+With Tailwind CSS v4, import the note styles after Tailwind, and set `injectStyles: false` so the file is included once:
+
+```css
+@import "tailwindcss";
+@import "remark-notes-plugin/styles.css";
+```
+
+In the other order, Tailwind's reset wins over the note styles and notes lose their padding, margins and borders. In Tailwind CSS v3, the reset removes note borders in either order.
+
+Inside a `prose` container from Tailwind Typography, notes keep their spacing, and the text in them takes the Typography colors, line height, lists and links. Typography also draws backticks around inline code. To remove them inside notes:
+
+```css
+[data-remark-note] code::before,
+[data-remark-note] code::after {
+  content: none;
+}
+```
+
 ## Browser support
 
 The stylesheet uses `@layer`, `color-mix()` and `light-dark()`. `light-dark()` is the newest of the three, so the floor is Chrome and Edge 123, Firefox 120 and Safari 17.5 (from the web-features data).
