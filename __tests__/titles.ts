@@ -42,14 +42,14 @@ test('remark-notes: an alias marker accepts a title and keeps the canonical clas
 test('remark-notes: a marker alone gets the default title', async () => {
   const html = await render('> [!tip]\n> Body')
 
-  assert.equal(titleOf(html), 'tip')
+  assert.equal(titleOf(html), 'Tip')
   assert.equal(contentOf(html), '<p>Body</p>')
 })
 
 test('remark-notes: a marker with two trailing spaces gets the default title and no stray break', async () => {
   const html = await render('> [!note]  \n> Body')
 
-  assert.equal(titleOf(html), 'note')
+  assert.equal(titleOf(html), 'Note')
   assert.equal(contentOf(html), '<p>Body</p>')
 })
 
@@ -91,7 +91,7 @@ test('remark-notes: a title that ends before inline markup on the next line keep
 test('remark-notes: a whitespace-only title falls back to the default title', async () => {
   const html = await render('> [!tip] \t \n> Body')
 
-  assert.equal(titleOf(html), 'tip')
+  assert.equal(titleOf(html), 'Tip')
   assert.equal(contentOf(html), '<p>Body</p>')
 })
 
@@ -123,5 +123,19 @@ test('remark-notes: an inline title overrides the titles option', async () => {
 test('remark-notes: types missing from the titles option keep the type name', async () => {
   const html = await render('> [!note]\n> Body', { titles: { tip: 'Astuce' } })
 
-  assert.equal(titleOf(html), 'note')
+  assert.equal(titleOf(html), 'Note')
+})
+
+test('remark-notes: default titles are capitalized, given titles are not changed', async () => {
+  const cases: [string, string, RemarkNotesOptions?][] = [
+    ['[!note]', 'Note'], ['[!tip]', 'Tip'], ['[!important]', 'Important'],
+    ['[!warning]', 'Warning'], ['[!quote]', 'Quote'], ['[!bonus]', 'Bonus'],
+    ['[!CAUTION]', 'Warning'], ['[!Hint]', 'Tip'],
+    ['[!tip]', 'Tip', { titles: { tip: '' } }],
+    ['[!tip]', 'astuce', { titles: { tip: 'astuce' } }],
+    ['[!note] iOS', 'iOS'],
+  ]
+  for (const [marker, expected, options] of cases) {
+    assert.equal(titleOf(await render(`> ${marker}\n> Body`, options)), expected, marker)
+  }
 })

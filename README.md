@@ -75,7 +75,7 @@ The plugin must run before `remark-rehype`.
 | `quote` | Quotations and references | `cite` |
 | `bonus` | Optional extra material | |
 
-Markers are case-insensitive. The text after the marker on the same line is the title, and it can contain inline markdown. Without one, the title is the type name.
+Markers are case-insensitive. The text after the marker on the same line is the title, and it can contain inline markdown. Without one, the title is the type name, capitalized.
 
 ## Looks
 
