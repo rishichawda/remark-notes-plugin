@@ -43,6 +43,7 @@ Notes now take the text size of the page. Before 3.2 each look had its own pixel
 - A `-` or `+` after the marker now [folds](../../guides/folding/) the note. In 3.x the blockquote stayed as written.
 - A `types` entry named `caution` now throws, because the name is taken. Rename or remove it.
 - An unknown `variant` now throws. In 3.x it rendered the default look.
+- The package declares Node.js 22 or later in `engines`. Some package managers refuse to install it on an older Node.js.
 
 ## Next steps
 
