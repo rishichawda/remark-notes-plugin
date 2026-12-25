@@ -39,3 +39,7 @@ test('package: mdast types are available for the build', () => {
 test('package: the keywords the Astro integrations directory reads are present', () => {
   assert.ok(pkg.keywords.includes('withastro'))
 })
+
+test('package: the supported Node floor is declared', () => {
+  assert.equal(pkg.engines?.node, '>=22')
+})

@@ -150,3 +150,10 @@ test('remark-notes: typos in note types are not transformed', async () => {
 })
 
 console.log('All validation tests completed!')
+
+test('remark-notes: an unknown variant throws at setup and names the looks', () => {
+  assert.throws(() => remarkNotes({ variant: 'Neo' as never }), /variant "Neo".*tint.*glass/)
+  assert.throws(() => remarkNotes({ variant: '' as never }), /variant/)
+  assert.doesNotThrow(() => remarkNotes({ variant: 'glass' }))
+  assert.doesNotThrow(() => remarkNotes({ variant: undefined }))
+})

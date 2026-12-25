@@ -6,7 +6,7 @@ import { createIcon, createIconMap, type ValidNoteType } from './icons-hast.js'
 import { resolveTypes } from './validation.js'
 import { takeTitle, takeControls, rendersSomething } from './title.js'
 import type { Element } from 'hast'
-import type { RemarkNotesOptions } from './types/options.js'
+import { NOTE_VARIANTS, type RemarkNotesOptions } from './types/options.js'
 
 /**
  * Build the plugin around a stylesheet. Pass `undefined` for an entry that never injects
@@ -19,6 +19,10 @@ export function createRemarkNotes(styles: string | undefined) {
     const injectStyles = options.injectStyles ?? true
     const titles = options.titles ?? {}
     const variant = options.variant
+    // A typo would otherwise render the default look with no sign of why
+    if (variant !== undefined && !(NOTE_VARIANTS as readonly string[]).includes(variant)) {
+      throw new Error(`remark-notes: unknown variant "${variant}". Use one of: ${NOTE_VARIANTS.join(', ')}`)
+    }
     const { custom, resolve } = resolveTypes(options.types)
     const icons: Record<string, Element> | undefined = options.icons === false ? undefined : createIconMap(options.icons)
     if (icons) {
@@ -87,8 +91,10 @@ export function createRemarkNotes(styles: string | undefined) {
           ? titleNodes
           : [{ type: 'text', value: fallback || noteType[0].toUpperCase() + noteType.slice(1) }]
 
+        const hasBody = children.some(rendersSomething)
+
         // A fold sign on a note with no body has nothing to hide
-        const fold = match[2] && children.some(rendersSomething) ? (match[2] === '-' ? 'closed' : 'open') : undefined
+        const fold = match[2] && hasBody ? (match[2] === '-' ? 'closed' : 'open') : undefined
 
         // A link inside <summary> would be a control inside a control. A footnote reference
         // taken out of the title moves to the start of the body, so its footnote stays.
@@ -105,7 +111,8 @@ export function createRemarkNotes(styles: string | undefined) {
           classPrefix,
           variant,
           icon: icons?.[noteType],
-          fold
+          fold,
+          hasBody
         });
 
         // Replace the blockquote with the container

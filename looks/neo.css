@@ -54,8 +54,6 @@
     }
 
     :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
-      --_rn-mark: var(--_rn-on-rule);
-
       display: inline-flex;
       align-items: center;
       gap: .4em;
@@ -65,6 +63,23 @@
       border-radius: 4px;
       background: var(--_rn-rule);
       transform: rotate(-1deg);
+    }
+
+    /* Folding: the label hugs its text, so the chevron moves out to the edge of the note */
+    :where([data-remark-note][data-variant="neo"] > details) {
+      position: relative;
+    }
+
+    :where([data-remark-note][data-variant="neo"] > details > summary) {
+      margin-inline-end: 2em;
+      transform: none;
+    }
+
+    :where([data-remark-note][data-variant="neo"] > details > summary)::after {
+      position: absolute;
+      inset-inline-end: 0;
+      top: .55em;
+      border-color: var(--_rn-text);
     }
 
     :where([data-remark-note][data-variant="neo"] [data-remark-part="icon"]) {
@@ -102,8 +117,6 @@
       }
 
       :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
-        --_rn-mark: CanvasText;
-
         border-color: CanvasText;
         background: Canvas;
       }
@@ -121,8 +134,6 @@
       }
 
       :where([data-remark-note][data-variant="neo"] [data-remark-part="header"]) {
-        --_rn-mark: var(--_rn-text);
-
         background: none;
       }
 

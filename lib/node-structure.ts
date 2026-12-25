@@ -29,6 +29,8 @@ export interface NoteStructureInput {
   icon?: Element
   /** Set for a note that folds: the header becomes the `<summary>` of a `<details>` */
   fold?: 'closed' | 'open'
+  /** False when the body renders nothing: no content element is written */
+  hasBody?: boolean
 }
 
 /**
@@ -49,7 +51,8 @@ export function createNoteStructure({
   classPrefix = '',
   variant,
   icon,
-  fold
+  fold,
+  hasBody = true
 }: NoteStructureInput): any {
   // Build class names: prefix is prepended to standard 'remark-note' names
   // Default: 'remark-note-icon', With prefix 'my': 'my-remark-note-icon'
@@ -110,7 +113,8 @@ export function createNoteStructure({
     children: children
   }
 
-  const parts = [headerNode, contentNode]
+  // Without a body, its nodes stay in the tree (definitions must still resolve) but get no wrapper
+  const parts = hasBody ? [headerNode, contentNode] : [headerNode, ...children]
   const body = fold
     ? [{ type: 'paragraph', data: { hName: 'details', hProperties: fold === 'open' ? { open: true } : {} }, children: parts }]
     : parts
