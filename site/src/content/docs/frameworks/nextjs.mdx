@@ -66,6 +66,12 @@ Nextra 4 on Next.js 16 needs webpack for this option. Turbopack, the Next.js 16 
 }
 ```
 
+If the build fails with `TypeScript 7.1 is not supported by the synchronous API`, install TypeScript 5. The error comes from Nextra's code highlighting and appears without this plugin too.
+
+```bash
+npm install -D typescript@5
+```
+
 ## Write a note
 
 Use the marker in any MDX page:
