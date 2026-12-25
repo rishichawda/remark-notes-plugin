@@ -16,35 +16,41 @@
 import { defaultSchema } from 'hast-util-sanitize'
 import type { Schema } from 'hast-util-sanitize'
 import { VALID_NOTE_TYPES } from './icons-hast.js'
-import { NOTE_VARIANTS } from './types/options.js'
-
-const PARTS = ['header', 'icon', 'title', 'content'] as const
-
-// Plugin classes are `[<classPrefix>-]remark-note` plus an optional type or part suffix.
-const CLASS_PATTERN = new RegExp(
-  `^(?:[\\w-]+-)?remark-note(?:-(?:${[...VALID_NOTE_TYPES, ...PARTS].join('|')}))?$`
-)
+import { NOTE_VARIANTS, type RemarkNotesOptions } from './types/options.js'
+import { NOTE_PARTS, resolveTypes } from './validation.js'
 
 // Icon path data: path commands, numbers and separators only.
 const PATH_DATA_PATTERN = /^[MmLlHhVvCcSsQqTtAaZz0-9eE.,\s+-]+$/
 
 const attributes = defaultSchema.attributes ?? {}
 
-export const remarkNotesSanitizeSchema: Schema = {
-  ...defaultSchema,
-  tagNames: [...(defaultSchema.tagNames ?? []), 'aside', 'svg', 'path'],
-  strip: [...(defaultSchema.strip ?? []), 'style'],
-  attributes: {
-    ...attributes,
-    aside: [
-      ['className', CLASS_PATTERN],
-      ['role', 'note'],
-      ['dataRemarkNote', ...VALID_NOTE_TYPES],
-      ['dataVariant', ...NOTE_VARIANTS]
-    ],
-    div: [...(attributes.div ?? []), ['className', CLASS_PATTERN], ['dataRemarkPart', ...PARTS]],
-    span: [...(attributes.span ?? []), ['className', CLASS_PATTERN], ['dataRemarkPart', ...PARTS]],
-    svg: [['viewBox', '0 0 24 24'], ['ariaHidden', 'true'], ['focusable', 'false']],
-    path: [['d', PATH_DATA_PATTERN]]
+/**
+ * The sanitize schema for a site that declares its own note types: pass the same `types`
+ * as to the plugin
+ */
+export function createRemarkNotesSanitizeSchema({ types }: Pick<RemarkNotesOptions, 'types'> = {}): Schema {
+  const names = [...VALID_NOTE_TYPES, ...resolveTypes(types).custom.keys()]
+  // Plugin classes are `[<classPrefix>-]remark-note` plus an optional type or part suffix.
+  const classPattern = new RegExp(`^(?:[\\w-]+-)?remark-note(?:-(?:${[...names, ...NOTE_PARTS].join('|')}))?$`)
+
+  return {
+    ...defaultSchema,
+    tagNames: [...(defaultSchema.tagNames ?? []), 'aside', 'svg', 'path'],
+    strip: [...(defaultSchema.strip ?? []), 'style'],
+    attributes: {
+      ...attributes,
+      aside: [
+        ['className', classPattern],
+        ['role', 'note'],
+        ['dataRemarkNote', ...names],
+        ['dataVariant', ...NOTE_VARIANTS]
+      ],
+      div: [...(attributes.div ?? []), ['className', classPattern], ['dataRemarkPart', ...NOTE_PARTS]],
+      span: [...(attributes.span ?? []), ['className', classPattern], ['dataRemarkPart', ...NOTE_PARTS]],
+      svg: [['viewBox', '0 0 24 24'], ['ariaHidden', 'true'], ['focusable', 'false']],
+      path: [['d', PATH_DATA_PATTERN]]
+    }
   }
 }
+
+export const remarkNotesSanitizeSchema: Schema = createRemarkNotesSanitizeSchema()

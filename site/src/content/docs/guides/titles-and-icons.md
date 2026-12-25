@@ -31,6 +31,23 @@ unified().use(remarkNotes, {
 
 Types you leave out keep the capitalized type name. Aliases use the title of their type: `[!hint]` uses the `tip` title. An inline title always wins.
 
+## Your own types
+
+`types` adds markers beyond the six built-in ones:
+
+```javascript
+unified().use(remarkNotes, {
+  types: {
+    success: { title: 'It worked', aliases: ['done'] },
+    bug: { icon: { body: 'M12 3l9 18H3L12 3Z', mark: 'M12 10v4' } },
+  },
+})
+```
+
+A name or alias uses letters, digits and `_`, in any case. One that is already taken, or is `header`, `icon`, `title` or `content`, stops the plugin with an error.
+
+Set the title and icon of a custom type here: the `titles` and `icons` options cover only the built-in types. Without a `title` the note shows the capitalized name, and without an `icon` it uses the `note` icon. A custom type is gray until you [give it colors](../theming/#colors-for-your-own-types). An undeclared marker stays a plain blockquote.
+
 ## Replace icons
 
 `icons` maps a canonical type to two SVG path strings on a 24 by 24 grid. `body` is the outline, tinted by the stylesheet. `mark` is the glyph drawn over it and is optional.

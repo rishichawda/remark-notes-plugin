@@ -27,11 +27,18 @@ unified().use(remarkNotes, {
 | `titles` | `Partial<Record<ValidNoteType, string>>` | `{}` | Default title for each canonical type. An inline title wins. See [Titles and icons](../../guides/titles-and-icons/). |
 | `variant` | `NoteVariant` | none | Sets `data-variant` on each note. `'tint'` is the default look in the core stylesheet. Every other look needs its stylesheet from `remark-notes-plugin/looks/`. With no value, no attribute is written. |
 | `icons` | `false` or `Partial<Record<ValidNoteType, { body: string; mark?: string }>>` | built in | Replace icons per type, or `false` to leave the icon element out. `body` is the outline and `mark` the optional glyph, both SVG path data on a 24 by 24 grid. |
+| `types` | `Record<string, CustomNoteType>` | `{}` | Your own note types, keyed by marker name. See [Titles and icons](../../guides/titles-and-icons/#your-own-types). |
 
 ## Types
 
 ```typescript
 type ValidNoteType = 'note' | 'tip' | 'important' | 'warning' | 'quote' | 'bonus'
+
+interface CustomNoteType {
+  title?: string
+  icon?: { body: string; mark?: string }
+  aliases?: string[]
+}
 
 type NoteVariant =
   | 'tint' | 'layered' | 'marginalia' | 'eyebrow' | 'band'
@@ -56,7 +63,8 @@ Markers are case-insensitive. These aliases resolve to a canonical type, and the
 | stylesheet | `remark-notes-plugin/styles.css` | The core stylesheet, for when you set `injectStyles: false`. |
 | stylesheet | `remark-notes-plugin/looks/<name>.css` | One opt-in look: `layered`, `marginalia`, `eyebrow`, `band`, `pill`, `neo`, `terminal`, `gradient` or `glass`. |
 | `remarkNotesSanitizeSchema` | both | A `rehype-sanitize` schema. See [Sanitizing](../../guides/sanitizing/). |
-| `RemarkNotesOptions`, `NoteVariant`, `ValidNoteType` | both | Types. |
+| `createRemarkNotesSanitizeSchema` | both | Builds that schema for your `types`. |
+| `RemarkNotesOptions`, `CustomNoteType`, `NoteVariant`, `ValidNoteType` | both | Types. |
 
 ## Related
 

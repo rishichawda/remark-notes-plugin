@@ -54,7 +54,7 @@ function path(d: string): Element {
   return { type: 'element', tagName: 'path', properties: { d }, children: [] }
 }
 
-function createIcon({ body, mark }: { body: string; mark?: string }): Element {
+export function createIcon({ body, mark }: { body: string; mark?: string }): Element {
   return {
     type: 'element',
     tagName: 'svg',

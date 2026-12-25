@@ -24,7 +24,7 @@ The plugin writes an `<aside role="note">` with a header (icon and title) and a 
 
 ## What you get
 
-- Six note types: `note`, `tip`, `important`, `warning`, `quote` and `bonus`, with aliases such as `info`, `hint` and `danger`.
+- Six note types: `note`, `tip`, `important`, `warning`, `quote` and `bonus`, with aliases such as `info`, `hint` and `danger`, plus [types of your own](../../guides/titles-and-icons/#your-own-types).
 - An inline title: the text after the marker on the same line.
 - Ten looks, set with the `variant` option. See [Choosing a look](../../guides/choosing-a-look/).
 - Light and dark colors that follow the OS preference or your site's theme hook.

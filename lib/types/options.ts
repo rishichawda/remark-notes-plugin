@@ -14,6 +14,16 @@ export const NOTE_VARIANTS = ['tint', 'layered', 'marginalia', 'eyebrow', 'band'
 
 export type NoteVariant = typeof NOTE_VARIANTS[number]
 
+/** A note type of your own, declared with the `types` option */
+export interface CustomNoteType {
+    /** Default title; the capitalized type name when missing */
+    title?: string
+    /** Two SVG path strings on a 24 by 24 grid; the note icon when missing */
+    icon?: { body: string; mark?: string }
+    /** Other marker names that render as this type */
+    aliases?: string[]
+}
+
 /**
  * Options for configuring the remark-notes plugin behavior
  * 
@@ -38,6 +48,21 @@ export type NoteVariant = typeof NOTE_VARIANTS[number]
  * ```
  */
 export interface RemarkNotesOptions {
+    /**
+     * Your own note types, keyed by marker name
+     *
+     * A name or alias uses letters, digits and `_`, is case-insensitive and is
+     * written lowercase. One that is already taken throws when the plugin is set up.
+     *
+     * @default {}
+     *
+     * @example
+     * ```typescript
+     * { types: { success: { aliases: ['done'] } } }
+     * ```
+     */
+    types?: Record<string, CustomNoteType>
+
     /**
      * Custom prefix for all generated CSS class names
      * 

@@ -4,7 +4,7 @@
 
 # remark-notes-plugin
 
-Turn markdown blockquotes into note callouts. Six types, inline titles, ten looks, light and dark mode, and an accessible `<aside>`. A remark plugin for Astro, Docusaurus, Next.js, Eleventy, Gatsby and any unified pipeline.
+Turn markdown blockquotes into note callouts. Six types plus your own, inline titles, ten looks, light and dark mode, and an accessible `<aside>`. A remark plugin for Astro, Docusaurus, Next.js, Eleventy, Gatsby and any unified pipeline.
 
 ![Test Status](https://img.shields.io/github/actions/workflow/status/rishichawda/remark-notes-plugin/test.yml?branch=main&label=tests)
 ![npm](https://img.shields.io/npm/v/remark-notes-plugin)
@@ -96,7 +96,22 @@ See all ten on the [looks gallery](https://rishichawda.github.io/remark-notes-pl
 
 ## Theming
 
-Every color is a CSS custom property that the stylesheet reads and never sets, so a value on `:root` or on a wrapper applies to every note. To turn a type such as `bonus` into a callout of your own, set its per-type color tokens and give it a title and icon with the `titles` and `icons` options. You still write it with the `bonus` marker.
+Every color is a CSS custom property that the stylesheet reads and never sets, so a value on `:root` or on a wrapper applies to every note. To add a type of your own, declare it with the `types` option and give it colors:
+
+```javascript
+remarkPlugins: [[remarkNotes, { types: { success: { aliases: ['done'] } } }]]
+```
+
+```css
+[data-remark-note="success"] {
+  --rn-light-rule: #1a7f37;
+  --rn-light-text: #116329;
+  --rn-dark-rule: #3fb950;
+  --rn-dark-text: #7ee787;
+}
+```
+
+`> [!success]` then renders as a note. Without the CSS it is gray.
 
 Colors for every note:
 
@@ -126,6 +141,7 @@ unified().use(remarkNotes, {
 | `titles` | `Partial<Record<Type, string>>` | `{}` | Default title for each type. An inline title wins. |
 | `variant` | `'tint'` or a look name | none | Sets `data-variant` on each note. Looks other than `tint` need their stylesheet. |
 | `icons` | `false` or per-type SVG paths | built in | Replace the icons, or `false` to remove them. |
+| `types` | `Record<string, CustomNoteType>` | `{}` | Your own note types, each with an optional `title`, `icon` and `aliases`. |
 | `injectStyles` | `boolean` | `true` | Inject the core stylesheet into each document. Set `false` to import `remark-notes-plugin/styles.css` yourself. |
 | `classPrefix` | `string` | `''` | Prepended to every generated class name. The shipped CSS selects data attributes, so the prefix does not affect styling. |
 
@@ -135,7 +151,7 @@ The [options reference](https://rishichawda.github.io/remark-notes-plugin/refere
 
 - Folding is not supported. A marker directly followed by `-` or `+` (`[!tip]-`) leaves the blockquote untouched.
 - The stylesheet uses `@layer`, `color-mix()` and `light-dark()`, so it needs Chrome and Edge 123, Firefox 120 or Safari 17.5. It has been tested in Chrome, WebKit and Firefox.
-- `rehype-sanitize` with its default schema removes the notes. Use the exported `remarkNotesSanitizeSchema`, as the [sanitizing guide](https://rishichawda.github.io/remark-notes-plugin/guides/sanitizing/) shows.
+- `rehype-sanitize` with its default schema removes the notes. Use the exported `remarkNotesSanitizeSchema`, or `createRemarkNotesSanitizeSchema({ types })` with your own types, as the [sanitizing guide](https://rishichawda.github.io/remark-notes-plugin/guides/sanitizing/) shows.
 
 ## Upgrading from 2.x
 

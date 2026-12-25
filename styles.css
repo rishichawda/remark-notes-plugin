@@ -35,6 +35,14 @@
     :where([data-remark-note]) {
       color-scheme: light;
 
+      /* Fallback palette (the quote grays) for a type declared with the types option. */
+      --rn-light-rule: #7c7f92;
+      --rn-light-text: #5a5c6f;
+      --rn-light-on-rule: #0b0b0d;
+      --rn-dark-rule: #adafc4;
+      --rn-dark-text: #d3d6ec;
+      --rn-dark-on-rule: #0b0b0d;
+
       --_rn-rule: var(--rn-rule, light-dark(var(--rn-light-rule), var(--rn-dark-rule)));
       --_rn-text: var(--rn-text, light-dark(var(--rn-light-text), var(--rn-dark-text)));
       --_rn-on-rule: var(--rn-on-rule, light-dark(var(--rn-light-on-rule), var(--rn-dark-on-rule)));
