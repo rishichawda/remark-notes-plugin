@@ -4,7 +4,8 @@ import { unified } from 'unified'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import rehypeStringify from 'rehype-stringify'
-import remarkNotes from '../index.js'
+import rehypeSanitize from 'rehype-sanitize'
+import remarkNotes, { createRemarkNotesSanitizeSchema, remarkNotesSanitizeSchema } from '../index.js'
 import type { RemarkNotesOptions } from '../index.js'
 
 async function render(markdown: string, options: RemarkNotesOptions = {}): Promise<string> {
@@ -75,4 +76,22 @@ test('custom types: an undeclared marker stays a blockquote', async () => {
 test('custom types: nesting with a built-in type keeps both', async () => {
   assert.deepEqual(typesOf(await render('> [!tip]\n> > [!success]\n> > x', success)), ['tip', 'success'])
   assert.deepEqual(typesOf(await render('> [!success]\n> > [!tip]\n> > x', success)), ['success', 'tip'])
+})
+
+async function sanitized(markdown: string, schema: typeof remarkNotesSanitizeSchema): Promise<string> {
+  const file = await unified()
+    .use(remarkParse)
+    .use(remarkNotes, { ...success, injectStyles: false, classPrefix: 'p' })
+    .use(remarkRehype)
+    .use(rehypeSanitize, schema)
+    .use(rehypeStringify)
+    .process(markdown)
+  return String(file)
+}
+
+test('custom types: the schema built from them keeps the type through rehype-sanitize', async () => {
+  const html = await sanitized('> [!success]\n> x', createRemarkNotesSanitizeSchema(success))
+  assert.ok(html.includes('data-remark-note="success"'))
+  assert.ok(html.includes('class="p-remark-note p-remark-note-success"'))
+  assert.ok(!(await sanitized('> [!success]\n> x', remarkNotesSanitizeSchema)).includes('data-remark-note="success"'))
 })
