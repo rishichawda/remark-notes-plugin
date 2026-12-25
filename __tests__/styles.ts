@@ -344,3 +344,13 @@ test('folding styles: the focus ring sits outside the label, so it takes the tit
   assert.match(sheet('styles.css'), /summary:focus-visible\) \{[^}]*outline: 2px solid var\(--_rn-text\)/)
   assert.match(sheet('looks/band.css'), /summary:focus-visible\) \{[^}]*outline-color: var\(--_rn-mark/)
 })
+
+test('folding styles: pill and neo put the chevron at the note edge, outside the label', () => {
+  for (const look of ['pill', 'neo']) {
+    const css = sheet(`looks/${look}.css`)
+    assert.match(css, /summary\)::after \{[^}]*position: absolute;[^}]*inset-inline-end: 0;[^}]*border-color: var\(--_rn-text\)/, look)
+    assert.ok(!css.includes('--_rn-mark'), `${look}: the chevron no longer takes the label ink`)
+  }
+  // A transform makes the label the containing block, which would pull the chevron back into it
+  assert.match(sheet('looks/neo.css'), /> details > summary\) \{[^}]*transform: none/)
+})

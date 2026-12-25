@@ -26,8 +26,6 @@
     }
 
     :where([data-remark-note][data-variant="pill"] [data-remark-part="header"]) {
-      --_rn-mark: var(--_rn-pill-ink);
-
       display: inline-flex;
       align-items: center;
       gap: .4em;
@@ -43,6 +41,22 @@
     :where([data-remark-note="warning"][data-variant="pill"] > details > [data-remark-part="header"]),
     :where([data-remark-note="caution"][data-variant="pill"] > details > [data-remark-part="header"]) {
       background: var(--_rn-rule);
+    }
+
+    /* Folding: the label hugs its text, so the chevron moves out to the edge of the note */
+    :where([data-remark-note][data-variant="pill"] > details) {
+      position: relative;
+    }
+
+    :where([data-remark-note][data-variant="pill"] > details > summary) {
+      margin-inline-end: 2em;
+    }
+
+    :where([data-remark-note][data-variant="pill"] > details > summary)::after {
+      position: absolute;
+      inset-inline-end: 0;
+      top: .55em;
+      border-color: var(--_rn-text);
     }
 
     :where([data-remark-note][data-variant="pill"] [data-remark-part="icon"]) {
