@@ -6,7 +6,7 @@ import { createIcon, createIconMap, type ValidNoteType } from './icons-hast.js'
 import { resolveTypes } from './validation.js'
 import { takeTitle, takeControls, rendersSomething } from './title.js'
 import type { Element } from 'hast'
-import type { RemarkNotesOptions } from './types/options.js'
+import { NOTE_VARIANTS, type RemarkNotesOptions } from './types/options.js'
 
 /**
  * Build the plugin around a stylesheet. Pass `undefined` for an entry that never injects
@@ -19,6 +19,10 @@ export function createRemarkNotes(styles: string | undefined) {
     const injectStyles = options.injectStyles ?? true
     const titles = options.titles ?? {}
     const variant = options.variant
+    // A typo would otherwise render the default look with no sign of why
+    if (variant !== undefined && !(NOTE_VARIANTS as readonly string[]).includes(variant)) {
+      throw new Error(`remark-notes: unknown variant "${variant}". Use one of: ${NOTE_VARIANTS.join(', ')}`)
+    }
     const { custom, resolve } = resolveTypes(options.types)
     const icons: Record<string, Element> | undefined = options.icons === false ? undefined : createIconMap(options.icons)
     if (icons) {
