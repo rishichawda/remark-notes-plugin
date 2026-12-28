@@ -204,8 +204,10 @@
       margin-inline-start: auto;
       margin-inline-end: 0.15em;
       align-self: center;
-      border-right: 2px solid var(--_rn-mark, var(--_rn-text));
-      border-bottom: 2px solid var(--_rn-mark, var(--_rn-text));
+      /* The color stands apart: without light-dark() it is void, and a shorthand would go with it */
+      border: solid;
+      border-width: 0 2px 2px 0;
+      border-color: var(--_rn-mark, var(--_rn-text));
       transform: rotate(-45deg);
     }
 
@@ -219,7 +221,8 @@
 
     :where([data-remark-note] > details > summary:focus-visible) {
       /* Drawn outside the header, on the note's own ground, so never in a label's ink */
-      outline: 2px solid var(--_rn-text);
+      outline: 2px solid;
+      outline-color: var(--_rn-text);
       outline-offset: 2px;
     }
 

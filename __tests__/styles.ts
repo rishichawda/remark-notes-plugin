@@ -341,7 +341,7 @@ test('folding styles: summary draws a chevron that turns, and a focus ring', () 
 })
 
 test('folding styles: the focus ring sits outside the label, so it takes the title color', () => {
-  assert.match(sheet('styles.css'), /summary:focus-visible\) \{[^}]*outline: 2px solid var\(--_rn-text\)/)
+  assert.match(sheet('styles.css'), /summary:focus-visible\) \{[^}]*outline-color: var\(--_rn-text\)/)
   assert.match(sheet('looks/band.css'), /summary:focus-visible\) \{[^}]*outline-color: var\(--_rn-mark/)
 })
 
