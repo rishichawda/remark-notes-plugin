@@ -94,3 +94,21 @@ test('remark-notes: a note with no body has no content element', async () => {
   assert.ok(!referenced.includes('data-remark-part="content"'))
   assert.ok(referenced.includes('href="https://example.com"'), 'a definition inside the note still resolves')
 })
+
+test('remark-notes: a later plugin that rewrites text leaves the injected stylesheet alone', async () => {
+  // What typographic plugins such as remark-smartypants do to every text node
+  const dashes = () => (tree: any) => {
+    const walk = (node: any) => {
+      if (node.type === 'text') node.value = node.value.replaceAll('--', '\u2014')
+      for (const child of node.children ?? []) walk(child)
+    }
+    walk(tree)
+  }
+  const file = await unified().use(remarkParse).use(remarkNotes).use(dashes).use(remarkRehype).use(rehypeStringify)
+    .process('> [!tip]\n> a -- b')
+  const html = String(file)
+
+  assert.match(html, /^<style>[^<]*--rn-light-rule:/)
+  assert.ok(!/<style>[^<]*\u2014/.test(html), 'the stylesheet lost its custom properties')
+  assert.ok(html.includes('a \u2014 b'), 'the note text is still rewritten')
+})

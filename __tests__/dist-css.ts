@@ -72,3 +72,19 @@ test('dist css: the glass look keeps -webkit-backdrop-filter for browsers older 
   const glass = readFileSync(join(root, 'dist', 'looks', 'glass.css'), 'utf8')
   assert.ok(glass.includes('-webkit-backdrop-filter'), 'dist/looks/glass.css lost -webkit-backdrop-filter')
 })
+
+test('dist css: folding keeps its chevron and focus ring where light-dark() is unsupported', () => {
+  // A var() that resolves to an unsupported light-dark() voids the whole declaration. In a
+  // shorthand that takes the width and style along, so the chevron and the ring disappear.
+  const css = readFileSync(join(root, 'dist', 'styles.css'), 'utf8')
+  const voided: string[] = []
+  let seen = 0
+  postcss.parse(css).walkRules(/details.*summary/, (rule) => {
+    rule.walkDecls(/^(border(-(top|right|bottom|left))?|outline)$/, (decl) => {
+      seen++
+      if (decl.value.includes('var(')) voided.push(decl.toString())
+    })
+  })
+  assert.ok(seen >= 2, 'expected a chevron border and a focus outline')
+  assert.deepEqual(voided, [])
+})

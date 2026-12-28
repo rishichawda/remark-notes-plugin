@@ -6,6 +6,8 @@ import remarkRehype from 'remark-rehype'
 import rehypeRaw from 'rehype-raw'
 import rehypeStringify from 'rehype-stringify'
 import rehypeSanitize from 'rehype-sanitize'
+import remarkMdx from 'remark-mdx'
+import { compile } from '@mdx-js/mdx'
 import remarkNotes, { createRemarkNotesSanitizeSchema } from '../index.js'
 import type { RemarkNotesOptions } from '../index.js'
 import { takeControls, rendersSomething } from '../lib/title.js'
@@ -112,4 +114,33 @@ test('folding: a body that renders nothing gives no details', async () => {
   for (const node of [{ type: 'footnoteDefinition' }, { type: 'mdxFlowExpression', value: '/* hidden */' }]) {
     assert.ok(!rendersSomething(node as never), node.type)
   }
+})
+
+// Which elements MDX hands to the site's component map: `_components.x` in the compiled code
+async function mdxMapped(markdown: string, options: RemarkNotesOptions = {}) {
+  const code = String(await compile(markdown, { jsx: true, remarkPlugins: [[remarkNotes, { injectStyles: false, icons: false, ...options }]] }))
+  return { code, mapped: new Set([...code.matchAll(/<_components\.(\w+)/g)].map((match) => match[1])) }
+}
+
+test('folding: in MDX the fold elements stay native, so a theme cannot replace them', async () => {
+  const { code, mapped } = await mdxMapped('> [!tip]- Title\n> Body')
+
+  assert.ok(!mapped.has('details') && !mapped.has('summary'), [...mapped].join())
+  assert.match(code, /<details>\s*<summary className="remark-note-header" data-remark-part="header">/)
+  assert.ok(mapped.has('aside') && mapped.has('p'), 'the rest of the note still goes through the map')
+})
+
+test('folding: in MDX, + is open, notes nest, and classPrefix and variant apply', async () => {
+  const { code } = await mdxMapped('> [!note]+ Outer\n> Text\n>\n> > [!tip]- Inner\n> > Body', { classPrefix: 'docs', variant: 'band' })
+
+  assert.equal(count(code, '<details'), 2)
+  assert.equal(count(code, '<details open>'), 1)
+  assert.equal(count(code, '<summary className="docs-remark-note-header"'), 2)
+  assert.equal(count(code, 'data-variant="band"'), 2)
+})
+
+test('folding: MDX is recognized when its plugin is added after this one', async () => {
+  const processor = unified().use(remarkParse).use(remarkNotes, { injectStyles: false, icons: false }).use(remarkMdx)
+  const tree = await processor.run(processor.parse('> [!tip]- Title\n> Body'))
+  assert.ok(JSON.stringify(tree).includes('"mdxJsxFlowElement"'))
 })

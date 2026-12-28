@@ -72,6 +72,29 @@ If the build fails with `TypeScript 7.1 is not supported by the synchronous API`
 npm install -D typescript@5
 ```
 
+If it fails with `Invalid input: expected nonoptional, received undefined`, Nextra got a version of `zod` it cannot use. This also appears without the plugin. With npm, pin `zod` in `package.json`, then reinstall:
+
+```json
+{
+  "overrides": { "zod": "4.1.12" }
+}
+```
+
+### Folding notes in Nextra
+
+Nextra draws every `<details>` as its own box, which puts a second box inside a [folding](../../guides/folding/) note. Use the plain elements instead:
+
+```javascript
+// mdx-components.js
+import { useMDXComponents as getThemeComponents } from 'nextra-theme-docs'
+
+export function useMDXComponents(components) {
+  return { ...getThemeComponents(), details: 'details', summary: 'summary', ...components }
+}
+```
+
+This applies to every `<details>` on the site.
+
 ## Write a note
 
 Use the marker in any MDX page:

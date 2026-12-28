@@ -3,17 +3,27 @@ import type { Node, Parent } from 'unist'
 import type { Blockquote, PhrasingContent, Text } from 'mdast'
 import { createNoteStructure } from './node-structure.js'
 import { createIcon, createIconMap, type ValidNoteType } from './icons-hast.js'
-import { resolveTypes } from './validation.js'
+import { checkTypeKeys, resolveTypes } from './validation.js'
 import { takeTitle, takeControls, rendersSomething } from './title.js'
 import type { Element } from 'hast'
 import { NOTE_VARIANTS, type RemarkNotesOptions } from './types/options.js'
+
+/**
+ * Whether the processor reads MDX. Asked per document, because the MDX plugin can be added
+ * after this one. Without a processor (the plugin called by hand) the answer is no.
+ */
+function isMdx(processor: any): boolean {
+  const extensions = processor?.data?.().fromMarkdownExtensions ?? []
+  return extensions.flat(Infinity).some((extension: any) => extension.enter?.mdxJsxFlowTag)
+}
 
 /**
  * Build the plugin around a stylesheet. Pass `undefined` for an entry that never injects
  * styles (the browser entry), whatever `injectStyles` says.
  */
 export function createRemarkNotes(styles: string | undefined) {
-  return function remarkNotes(options: RemarkNotesOptions = {}) {
+  return function remarkNotes(this: unknown, options: RemarkNotesOptions = {}) {
+    const processor = this
     // Extract options with defaults
     const classPrefix = options.classPrefix ?? ''
     const injectStyles = options.injectStyles ?? true
@@ -23,6 +33,8 @@ export function createRemarkNotes(styles: string | undefined) {
     if (variant !== undefined && !(NOTE_VARIANTS as readonly string[]).includes(variant)) {
       throw new Error(`remark-notes: unknown variant "${variant}". Use one of: ${NOTE_VARIANTS.join(', ')}`)
     }
+    checkTypeKeys('titles', titles)
+    checkTypeKeys('icons', options.icons || {})
     const { custom, resolve } = resolveTypes(options.types)
     const icons: Record<string, Element> | undefined = options.icons === false ? undefined : createIconMap(options.icons)
     if (icons) {
@@ -31,6 +43,8 @@ export function createRemarkNotes(styles: string | undefined) {
     }
 
     return (tree: Node) => {
+      const mdx = isMdx(processor)
+
       // Inject styles at the beginning of every document (once per document) if enabled.
       // The transformer runs per document, so a processor reused across documents
       // (a static site build, for example) still gives each document its styles.
@@ -43,12 +57,12 @@ export function createRemarkNotes(styles: string | undefined) {
             type: 'paragraph',
             data: {
               hName: 'style',
-              hProperties: {}
+              hProperties: {},
+              // Output only, not a text node of the document: a later plugin that rewrites text
+              // (typographic dashes) would turn the `--` of every custom property into a dash
+              hChildren: [{ type: 'text', value: styles }]
             },
-            children: [{
-              type: 'text',
-              value: styles
-            }]
+            children: []
           } as any)
         }
       }
@@ -112,7 +126,8 @@ export function createRemarkNotes(styles: string | undefined) {
           variant,
           icon: icons?.[noteType],
           fold,
-          hasBody
+          hasBody,
+          mdx
         });
 
         // Replace the blockquote with the container

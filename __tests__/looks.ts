@@ -104,6 +104,9 @@ test('remark-notes: gradient keeps a solid border where oklch gradients are unsu
   root.walkAtRules('supports', (rule) => {
     supports++
     assert.match(rule.params, /oklch/)
+    // Chrome 119 to 130 accept `from red` but cannot derive from a light-dark() value: 123 and
+    // 124 hang on it. Deriving from currentcolor arrived in 131, together with the working case.
+    assert.match(rule.params, /oklch\(from currentcolor l c h\)/)
     assert.match(rule.toString(), /border-color: transparent/)
   })
   assert.equal(supports, 1)

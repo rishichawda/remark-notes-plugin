@@ -35,6 +35,8 @@ Types you leave out keep the capitalized type name. Aliases use the title of the
 
 The `types` option adds markers beyond the seven built-in ones, each with its own title and icon. See [Custom types](../custom-types/).
 
+`titles` and `icons` take only the seven built-in types. Any other key, such as an alias, a typo or a type of your own, throws when the plugin is set up.
+
 ## Replace icons
 
 `icons` maps a canonical type to two SVG path strings on a 24 by 24 grid. `body` is the outline, tinted by the stylesheet. `mark` is the glyph drawn over it and is optional.

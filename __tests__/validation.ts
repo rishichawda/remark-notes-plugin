@@ -157,3 +157,24 @@ test('remark-notes: an unknown variant throws at setup and names the looks', () 
   assert.doesNotThrow(() => remarkNotes({ variant: 'glass' }))
   assert.doesNotThrow(() => remarkNotes({ variant: undefined }))
 })
+
+test('remark-notes: an unknown key in titles or icons throws at setup and names the types', () => {
+  assert.throws(() => remarkNotes({ titles: { tpi: 'Astuce' } as never }), /unknown type "tpi" in titles.*note, tip.*bonus/)
+  assert.throws(() => remarkNotes({ icons: { tpi: { body: 'M0 0' } } as never }), /unknown type "tpi" in icons/)
+  // An alias takes the title of its type, so a title for the alias would never show
+  assert.throws(() => remarkNotes({ titles: { hint: 'Astuce' } as never }), /"hint"/)
+  assert.throws(() => remarkNotes({ titles: { toString: 'x' } as never }), /"toString"/)
+})
+
+test('remark-notes: titles and icons for a custom type throw and point to types', () => {
+  const types = { success: {} }
+  assert.throws(() => remarkNotes({ types, titles: { success: 'Nice!' } as never }), /"success" in titles.*title.*types/)
+  assert.throws(() => remarkNotes({ types, icons: { success: { body: 'M0 0' } } as never }), /"success" in icons.*icon.*types/)
+})
+
+test('remark-notes: every built-in type is accepted in titles and icons, and icons can be false', () => {
+  const all = ['note', 'tip', 'important', 'warning', 'caution', 'quote', 'bonus']
+  assert.doesNotThrow(() => remarkNotes({ titles: Object.fromEntries(all.map((type) => [type, 'T'])) }))
+  assert.doesNotThrow(() => remarkNotes({ icons: Object.fromEntries(all.map((type) => [type, { body: 'M0 0' }])) }))
+  assert.doesNotThrow(() => remarkNotes({ icons: false }))
+})

@@ -341,7 +341,7 @@ test('folding styles: summary draws a chevron that turns, and a focus ring', () 
 })
 
 test('folding styles: the focus ring sits outside the label, so it takes the title color', () => {
-  assert.match(sheet('styles.css'), /summary:focus-visible\) \{[^}]*outline: 2px solid var\(--_rn-text\)/)
+  assert.match(sheet('styles.css'), /summary:focus-visible\) \{[^}]*outline-color: var\(--_rn-text\)/)
   assert.match(sheet('looks/band.css'), /summary:focus-visible\) \{[^}]*outline-color: var\(--_rn-mark/)
 })
 
@@ -353,4 +353,20 @@ test('folding styles: pill and neo put the chevron at the note edge, outside the
   }
   // A transform makes the label the containing block, which would pull the chevron back into it
   assert.match(sheet('looks/neo.css'), /> details > summary\) \{[^}]*transform: none/)
+})
+
+test('folding styles: resets what docs themes put on every details and summary', () => {
+  const css = sheet('styles.css')
+  const rule = (selector: string) => {
+    let found: Record<string, string> = {}
+    postcss.parse(css).walkRules((node) => {
+      if (node.selector === selector) node.walkDecls((decl) => { found = { ...found, [decl.prop]: decl.value } })
+    })
+    return found
+  }
+  const details = rule(':where([data-remark-note] > details)')
+  assert.deepEqual([details.margin, details.padding, details.border, details.background], ['0', '0', '0', 'none'])
+  const summary = rule(':where([data-remark-note] > details > summary)')
+  assert.deepEqual([summary['margin-inline'], summary.padding], ['0', '0'])
+  assert.equal(rule(':where([data-remark-note] > details > summary)::before').content, 'none')
 })

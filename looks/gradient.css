@@ -21,8 +21,12 @@
       background: var(--_rn-surface);
     }
 
-    /* Without gradient interpolation in oklch, or without relative color syntax, the note keeps the solid border above. */
-    @supports (background: linear-gradient(135deg in oklch, red, blue)) and (color: oklch(from red l c h)) {
+    /*
+     * Without gradient interpolation in oklch, or without relative color syntax, the note keeps the solid border above.
+     * The test derives from currentcolor because Chrome 119 to 130 pass it with a plain color but cannot
+     * derive from a light-dark() value: the look had no edge there, and 123 and 124 hung.
+     */
+    @supports (background: linear-gradient(135deg in oklch, red, blue)) and (color: oklch(from currentcolor l c h)) {
       :where([data-remark-note][data-variant="gradient"]) {
         --_rn-partner: oklch(from var(--_rn-rule) l c calc(h + 38));
 

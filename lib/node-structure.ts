@@ -31,6 +31,8 @@ export interface NoteStructureInput {
   fold?: 'closed' | 'open'
   /** False when the body renders nothing: no content element is written */
   hasBody?: boolean
+  /** True in MDX: the fold elements are written as JSX */
+  mdx?: boolean
 }
 
 /**
@@ -52,7 +54,8 @@ export function createNoteStructure({
   variant,
   icon,
   fold,
-  hasBody = true
+  hasBody = true,
+  mdx = false
 }: NoteStructureInput): any {
   // Build class names: prefix is prepended to standard 'remark-note' names
   // Default: 'remark-note-icon', With prefix 'my': 'my-remark-note-icon'
@@ -115,9 +118,15 @@ export function createNoteStructure({
 
   // Without a body, its nodes stay in the tree (definitions must still resolve) but get no wrapper
   const parts = hasBody ? [headerNode, contentNode] : [headerNode, ...children]
-  const body = fold
-    ? [{ type: 'paragraph', data: { hName: 'details', hProperties: fold === 'open' ? { open: true } : {} }, children: parts }]
-    : parts
+  let body = parts
+  if (fold && mdx) {
+    body = [explicitJsx('details', fold === 'open' ? { open: null } : {}, [
+      explicitJsx('summary', { className: makeClass('header'), 'data-remark-part': 'header' }, headerNode.children),
+      contentNode
+    ])]
+  } else if (fold) {
+    body = [{ type: 'paragraph', data: { hName: 'details', hProperties: fold === 'open' ? { open: true } : {} }, children: parts }]
+  }
 
   // Build the structure: wrap everything in an <aside role="note"> container.
   // The shipped CSS selects the data attributes, so class names (and classPrefix)
@@ -137,4 +146,18 @@ export function createNoteStructure({
   }
 
   return noteContainer
+}
+
+/**
+ * An element MDX leaves as written. MDX hands markdown elements to the component map of the
+ * site, where docs themes replace `details` with a box of their own.
+ */
+function explicitJsx(name: string, attributes: Record<string, string | null>, children: any[]): any {
+  return {
+    type: 'mdxJsxFlowElement',
+    name,
+    attributes: Object.entries(attributes).map(([key, value]) => ({ type: 'mdxJsxAttribute', name: key, value })),
+    children,
+    data: { _mdxExplicitJsx: true }
+  }
 }
