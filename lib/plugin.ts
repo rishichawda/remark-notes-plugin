@@ -55,12 +55,12 @@ export function createRemarkNotes(styles: string | undefined) {
             type: 'paragraph',
             data: {
               hName: 'style',
-              hProperties: {}
+              hProperties: {},
+              // Output only, not a text node of the document: a later plugin that rewrites text
+              // (typographic dashes) would turn the `--` of every custom property into a dash
+              hChildren: [{ type: 'text', value: styles }]
             },
-            children: [{
-              type: 'text',
-              value: styles
-            }]
+            children: []
           } as any)
         }
       }
