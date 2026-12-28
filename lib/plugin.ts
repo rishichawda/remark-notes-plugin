@@ -3,7 +3,7 @@ import type { Node, Parent } from 'unist'
 import type { Blockquote, PhrasingContent, Text } from 'mdast'
 import { createNoteStructure } from './node-structure.js'
 import { createIcon, createIconMap, type ValidNoteType } from './icons-hast.js'
-import { resolveTypes } from './validation.js'
+import { checkTypeKeys, resolveTypes } from './validation.js'
 import { takeTitle, takeControls, rendersSomething } from './title.js'
 import type { Element } from 'hast'
 import { NOTE_VARIANTS, type RemarkNotesOptions } from './types/options.js'
@@ -33,6 +33,8 @@ export function createRemarkNotes(styles: string | undefined) {
     if (variant !== undefined && !(NOTE_VARIANTS as readonly string[]).includes(variant)) {
       throw new Error(`remark-notes: unknown variant "${variant}". Use one of: ${NOTE_VARIANTS.join(', ')}`)
     }
+    checkTypeKeys('titles', titles)
+    checkTypeKeys('icons', options.icons || {})
     const { custom, resolve } = resolveTypes(options.types)
     const icons: Record<string, Element> | undefined = options.icons === false ? undefined : createIconMap(options.icons)
     if (icons) {

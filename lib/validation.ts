@@ -48,6 +48,22 @@ export function resolveNoteType(name: string): ValidNoteType | undefined {
   return Object.prototype.hasOwnProperty.call(NOTE_ALIASES, lower) ? NOTE_ALIASES[lower] : undefined
 }
 
+/**
+ * Checks the keys of an option that is set per built-in type
+ *
+ * @throws Error for a key that is not a built-in type: the value would never be used
+ */
+export function checkTypeKeys(option: 'titles' | 'icons', values: object): void {
+  for (const key of Object.keys(values)) {
+    if (!isValidNoteType(key)) {
+      throw new Error(
+        `remark-notes: unknown type "${key}" in ${option}. Use one of: ${VALID_NOTE_TYPES.join(', ')}. ` +
+        `For a type of your own, set ${option === 'titles' ? 'title' : 'icon'} in types`
+      )
+    }
+  }
+}
+
 /** The `data-remark-part` values; each is also a class suffix */
 export const NOTE_PARTS = ['header', 'icon', 'title', 'content']
 

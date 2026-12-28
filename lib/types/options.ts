@@ -134,7 +134,7 @@ export interface RemarkNotesOptions {
      * A note whose marker line has no text after it shows this title, or the capitalized type
      * name when the type is missing here. Aliases use the title of the type they
      * resolve to (`[!hint]` uses the `tip` title). A title written after the marker
-     * (`> [!tip] Pro tip`) always wins.
+     * (`> [!tip] Pro tip`) always wins. Any other key throws when the plugin is set up.
      *
      * @default {}
      *
@@ -168,7 +168,8 @@ export interface RemarkNotesOptions {
      * An object maps a canonical type to two SVG path strings on a 24 by 24 grid:
      * `body` is the outline (tinted by the stylesheet) and `mark` is the glyph drawn
      * over it (optional). Types you leave out keep their built-in icon. `false`
-     * removes every icon. Aliases use the icon of the type they resolve to.
+     * removes every icon. Aliases use the icon of the type they resolve to. Any other
+     * key throws when the plugin is set up.
      *
      * @default built-in icons
      *
