@@ -171,8 +171,22 @@
       margin-block: 0 0.267em;
     }
 
+    /* Docs themes style every details and summary on a page; the note draws its own */
+    :where([data-remark-note] > details) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    :where([data-remark-note] > details > summary)::before {
+      content: none;
+    }
+
     /* Folding: the header is a <summary>, with a chevron at its end that turns when open. */
     :where([data-remark-note] > details > summary) {
+      margin-inline: 0;
+      padding: 0;
       cursor: pointer;
       list-style: none;
     }

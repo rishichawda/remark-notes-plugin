@@ -72,6 +72,21 @@ If the build fails with `TypeScript 7.1 is not supported by the synchronous API`
 npm install -D typescript@5
 ```
 
+### Folding notes in Nextra
+
+Nextra draws every `<details>` as its own box, which puts a second box inside a [folding](../../guides/folding/) note. Use the plain elements instead:
+
+```javascript
+// mdx-components.js
+import { useMDXComponents as getThemeComponents } from 'nextra-theme-docs'
+
+export function useMDXComponents(components) {
+  return { ...getThemeComponents(), details: 'details', summary: 'summary', ...components }
+}
+```
+
+This applies to every `<details>` on the site.
+
 ## Write a note
 
 Use the marker in any MDX page:

@@ -46,4 +46,5 @@ Print shows the content of closed notes in browsers that support `::details-cont
 ## Next steps
 
 - [Parts](../../reference/parts/) lists the attributes to style.
+- [Next.js](../../frameworks/nextjs/#folding-notes-in-nextra) covers the setting that folding needs in Nextra.
 - [Sanitizing](../sanitizing/) keeps folding notes when you use `rehype-sanitize`.

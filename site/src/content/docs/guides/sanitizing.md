@@ -42,6 +42,10 @@ Every attribute value is restricted to what the plugin can write, so author-writ
 > [!warning] The schema removes `<style>`
 > The schema adds `style` to the stripped elements, which removes the element and its text. An author-written `<style>` in untrusted markdown would otherwise be a CSS injection. This is why a sanitizing pipeline sets `injectStyles: false`.
 
+## In MDX
+
+`rehype-sanitize` removes all JSX from an MDX page. A [folding](../folding/) note is written as JSX there, so its content goes too. Sanitize Markdown, not MDX: an MDX page runs its own code when it is built.
+
 ## Your own types
 
 With the `types` option, use `createRemarkNotesSanitizeSchema({ types })` instead. See [Custom types](../custom-types/#sanitizing).

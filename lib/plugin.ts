@@ -9,11 +9,21 @@ import type { Element } from 'hast'
 import { NOTE_VARIANTS, type RemarkNotesOptions } from './types/options.js'
 
 /**
+ * Whether the processor reads MDX. Asked per document, because the MDX plugin can be added
+ * after this one. Without a processor (the plugin called by hand) the answer is no.
+ */
+function isMdx(processor: any): boolean {
+  const extensions = processor?.data?.().fromMarkdownExtensions ?? []
+  return extensions.flat(Infinity).some((extension: any) => extension.enter?.mdxJsxFlowTag)
+}
+
+/**
  * Build the plugin around a stylesheet. Pass `undefined` for an entry that never injects
  * styles (the browser entry), whatever `injectStyles` says.
  */
 export function createRemarkNotes(styles: string | undefined) {
-  return function remarkNotes(options: RemarkNotesOptions = {}) {
+  return function remarkNotes(this: unknown, options: RemarkNotesOptions = {}) {
+    const processor = this
     // Extract options with defaults
     const classPrefix = options.classPrefix ?? ''
     const injectStyles = options.injectStyles ?? true
@@ -31,6 +41,8 @@ export function createRemarkNotes(styles: string | undefined) {
     }
 
     return (tree: Node) => {
+      const mdx = isMdx(processor)
+
       // Inject styles at the beginning of every document (once per document) if enabled.
       // The transformer runs per document, so a processor reused across documents
       // (a static site build, for example) still gives each document its styles.
@@ -112,7 +124,8 @@ export function createRemarkNotes(styles: string | undefined) {
           variant,
           icon: icons?.[noteType],
           fold,
-          hasBody
+          hasBody,
+          mdx
         });
 
         // Replace the blockquote with the container
