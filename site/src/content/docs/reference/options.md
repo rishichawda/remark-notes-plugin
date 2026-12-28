@@ -27,7 +27,7 @@ unified().use(remarkNotes, {
 | `titles` | `Partial<Record<ValidNoteType, string>>` | `{}` | Default title for each canonical type. An inline title wins. Any other key throws. See [Titles and icons](../../guides/titles-and-icons/). |
 | `variant` | `NoteVariant` | none | Sets `data-variant` on each note. `'tint'` is the default look in the core stylesheet. Every other look needs its stylesheet from `remark-notes-plugin/looks/`. With no value, no attribute is written. Any other string throws. |
 | `icons` | `false` or `Partial<Record<ValidNoteType, { body: string; mark?: string }>>` | built in | Replace icons per type, or `false` to leave the icon element out. `body` is the outline and `mark` the optional glyph, both SVG path data on a 24 by 24 grid. Any other key throws. |
-| `types` | `Record<string, CustomNoteType>` | `{}` | Your own note types, keyed by marker name. See [Titles and icons](../../guides/custom-types/). |
+| `types` | `Record<string, CustomNoteType>` | `{}` | Your own note types, keyed by marker name. See [Custom types](../../guides/custom-types/). |
 
 ## Types
 

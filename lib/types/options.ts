@@ -90,8 +90,8 @@ export interface RemarkNotesOptions {
      * ```
      * 
      * @remarks
-     * The shipped CSS uses attribute selectors (e.g., `[class*="remark-note-icon"]`)
-     * and will work with any prefix automatically.
+     * The shipped CSS selects the data attributes (`data-remark-note`, `data-remark-part`),
+     * so it works with any prefix.
      */
     classPrefix?: string
 
